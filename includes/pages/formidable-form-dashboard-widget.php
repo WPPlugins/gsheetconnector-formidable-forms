@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	?>
 	<div class="main-content">
 		<div>
-		<h3><?php echo esc_html( __( 'Formidable Forms connected with Google Sheets', 'gsheetconnector-for-formidable-forms' ) ); ?></h3>
+		<h3><?php echo esc_html( __( 'Formidable Forms connected with Google Sheets', 'gsheetconnector-formidable-forms' ) ); ?></h3>
 		<ul class="contact-form-list">
 			<?php
 			$forms_list = FrmForm::getAll();
@@ -45,7 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				}
 			} else {
 				?>
-				<li><span><?php echo esc_html( wp_kses( __( 'No Formidable Forms are connected with Google Sheets.', 'gsheetconnector-for-formidable-forms' ), array() ) ); ?></span></li>
+				<li><span><?php echo esc_html( wp_kses( __( 'No Formidable Forms are connected with Google Sheets.', 'gsheetconnector-formidable-forms' ), array() ) ); ?></span></li>
 				<?php
 			}
 			?>

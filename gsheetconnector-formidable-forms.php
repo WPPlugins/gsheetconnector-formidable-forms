@@ -1,13 +1,12 @@
 <?php
 
 /**
- * Plugin Name:  GSheetConnector for Formidable Forms
- * Plugin URI:   https://wordpress.org/plugins/gsheetconnector-formidable-forms
+ * Plugin Name:  GSheetConnector Formidable Forms
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.0
- * Text Domain:  gsheetconnector-for-formidable-forms
+ * Version:      1.0.1
+ * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
  * License URI:  https://www.gnu.org/licenses/gpl-3.0.html
@@ -19,16 +18,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.0' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.0' );
+if ( ! function_exists( 'gscfrmd_fs' ) ) {
+    // Create a helper function for easy SDK access.
+    function gscfrmd_fs() {
+        global $gscfrmd_fs;
+
+        if ( ! isset( $gscfrmd_fs ) ) {
+            // Include Freemius SDK.
+            require_once dirname(__FILE__) . '/freemius/start.php';
+
+            $gscfrmd_fs = fs_dynamic_init( array(
+                'id'                  => '14964',
+                'slug'                => 'gsheetconnector-formidable-forms',
+                'type'                => 'plugin',
+                'public_key'          => 'pk_06ccb5af830e734f40245361e1abc',
+                'is_premium'          => false,
+                'has_addons'          => false,
+                'has_paid_plans'      => false,
+                'menu'                => array(
+                    'slug'           => 'gsheetconnector-formidable-forms',
+                    'first-path'     => 'admin.php?page=formidable-form-google-sheet-config',
+                    'account'        => false,
+                    'support'        => false,
+                ),
+            ) );
+        }
+
+        return $gscfrmd_fs;
+    }
+
+    // Init Freemius.
+    gscfrmd_fs();
+    // Signal that SDK was initiated.
+    do_action( 'gscfrmd_fs_loaded' );
+}
+
+/* End Customizing the Opt Message Freemius  */
+
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.1' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.1' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
-define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-for-formidable-forms.php' );
+define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
 define( 'GSCFRMDFORM_VERSION_BASE_NAME', plugin_basename( __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_PATH', plugin_dir_path( __FILE__ ) ); // use for include files to other files.
-define( 'GSCFRMDFORM_VERSION_PRODUCT_NAME', 'GSheetConnector for Formidable Forms' );
+define( 'GSCFRMDFORM_VERSION_PRODUCT_NAME', 'GSheetConnector Formidable Forms' );
+define( 'GSCFRMDFORM_LOAD_TEXTDOMAIN', 'gsheetconnector-formidable-forms' );
 define( 'GSCFRMDFORM_VERSION_CURRENT_THEME', get_stylesheet_directory() );
-load_plugin_textdomain( 'gsheetconnector-for-formidable-forms', false, basename( __DIR__ ) . '/languages' );
+load_plugin_textdomain( 'gsheetconnector-formidable-forms', false, basename( __DIR__ ) . '/languages' );
 
 
 /*
@@ -77,6 +114,18 @@ class GSCFRMDFORM_Main {
 		// deactivate auth token manual api.
 		add_action( 'wp_ajax_deactivate_auth_token_gapi_manual_gscfrmdform', array( $this, 'deactivate_auth_token_gapi_manual_gscfrmdform' ) );
 
+		// verify the spreadsheet connection
+		add_action( 'wp_ajax_verify_frmdforms_gs_integation', array( $this, 'verify_frmdforms_gs_integation' ) );
+
+		// activation n deactivation ajax call
+		add_action( 'wp_ajax_deactivate_wp_integation', array( $this, 'deactivate_wp_integation' ) );
+
+		//Save integration method using ajax
+	    add_action('wp_ajax_save_method_api_gscfrmdform', array($this, 'save_method_api_gscfrmdform'));
+
+	    // clear debug log data
+	    add_action( 'wp_ajax_gscfrmd_forms_clear_logs', array( $this, 'gscfrmd_forms_clear_logs' ) );
+
 		// run on activation of plugin.
 		register_activation_hook( __FILE__, array( $this, 'gscfrmdform_activate' ) );
 
@@ -103,6 +152,116 @@ class GSCFRMDFORM_Main {
 
 		// For register action in FF form.
 		add_filter( 'frm_registered_form_actions', array( $this, 'gscfrmdform_register_actions' ) );
+	}
+
+	 /**
+     * AJAX function - clear log file
+     * @since 1.0
+     */
+    public function gscfrmd_forms_clear_logs() {
+		// nonce check
+		check_ajax_referer( 'gs-ajax-nonce', 'security' );
+
+		 $frmexistdebugfile = get_option('frmgsc_debug_log_file');
+	      $clear_file_msg ='';
+	      // check if debug unique log file exist or not then exists to clear file
+	      if (!empty($frmexistdebugfile) && file_exists($frmexistdebugfile)) {
+	       $handle = fopen ( $frmexistdebugfile, 'w');
+	        
+	        fclose( $handle );
+	        $clear_file_msg ='Logs are cleared.';
+	       }
+	       else{
+	        $clear_file_msg = 'No log file exists as no clear logs.';
+	       }
+	     
+	     wp_send_json_success($clear_file_msg);
+	}
+
+	/**
+	 * AJAX function - save activation
+	 *
+	 * @since 1.0
+	 */
+	 public function save_method_api_gscfrmdform(){
+
+        try {
+            $msg = array();
+            // nonce check
+            check_ajax_referer('gs-ajax-nonce', 'security');
+            
+            if($_POST['method_api_gscfrmdform'] == "gscfrmdform_manual")
+                update_option('gscfrmdform_manual_setting', '1');
+            else
+                update_option('gscfrmdform_manual_setting', '0');
+
+            wp_send_json_success();
+            
+        } catch ( Exception $e ) {
+	        throw new LogicException( "Auth, Error fetching OAuth2 access token, message: " . $e->getMessage() );
+	        exit();
+	    }
+
+    }
+
+	/**
+	 * AJAX function - deactivate activation
+	 *
+	 * @since 1.0
+	 */
+	public function deactivate_wp_integation() {
+		// nonce check
+		check_ajax_referer( 'gs-ajax-nonce', 'security' );
+
+		if ( get_option( 'frmgsc_gs_token' ) != '' ) {
+
+			$accesstoken = get_option( 'frmgsc_gs_token' );
+			$client      = new GSCFRMDFORM_Lib();
+			$client->revokeToken_auto( $accesstoken );
+
+			delete_option( 'frmgsc_gs_token' );
+			delete_option( 'frmgsc_gs_access_code' );
+			delete_option( 'gscfrmdform_verify' );
+			wp_send_json_success();
+		} else {
+			wp_send_json_error();
+		}
+	}
+
+	/**
+	 * AJAX function - verifies the token
+	 *
+	 * @param string $Code The code to be verified.
+	 *
+	 * @since 1.0
+	 */
+	public function verify_frmdforms_gs_integation( $Code = '' ) {
+		try {
+			// nonce checksave_gs_settings
+			check_ajax_referer( 'gs-ajax-nonce', 'security' );
+
+			/* sanitize incoming data */
+			$Code = isset( $_POST['code'] ) ? wp_unslash( $_POST['code'] ) : '';
+
+			if ( ! empty( $Code ) ) {
+				update_option( 'frmgsc_gs_access_code', $Code );
+			} else {
+				return;
+			}
+
+			if ( get_option( 'frmgsc_gs_access_code' ) != '' ) {
+				include_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
+				GSCFRMDFORM_Lib::preauth( get_option( 'frmgsc_gs_access_code' ) );
+				// update_option(''gscfrmdform_verify'', 'valid');
+				wp_send_json_success();
+			} else {
+				update_option( 'gscfrmdform_verify', 'invalid' );
+				wp_send_json_error();
+			}
+		} catch ( Exception $e ) {
+          throw new LogicException( "Auth, Error fetching OAuth2 access token, message: " . $e->getMessage() );
+          exit();
+        }
 	}
 
 	/**
@@ -203,7 +362,7 @@ class GSCFRMDFORM_Main {
 			// for non-network sites only.
 			$this->run_for_site();
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::gs_debug_log( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -237,8 +396,10 @@ class GSCFRMDFORM_Main {
 	 *  @since 1.0
 	 */
 	public static function gscfrmdform_uninstall() {
-		// Not like register_uninstall_hook(), you do NOT have to use a static function.
-		gs_FFfree()->add_action( 'after_uninstall', 'gscfrmdform_uninstall_cleanup' );
+		if ( ! defined( 'ABSPATH' ) && ! defined( 'WP_UNINSTALL_PLUGIN' ) )
+           exit();
+
+        delete_site_option( 'gscfrmdform_info' );
 	}
 
 	/**
@@ -275,7 +436,7 @@ class GSCFRMDFORM_Main {
 		$plugin_error = Gscfrmdform_Connector_Utility::instance()->admin_notice(
 			array(
 				'type'    => 'error',
-				'message' => __( 'GSheetConnector Add-on requires Formidable Form plugin to be installed and activated.', 'gsheetconnector-for-formidable-forms' ),
+				'message' => __( 'GSheetConnector Add-on requires Formidable Form plugin to be installed and activated.', 'gsheetconnector-formidable-forms' ),
 			)
 		);
 		// issues to after approve.
@@ -330,7 +491,7 @@ class GSCFRMDFORM_Main {
 			unset( $links['edit'] );
 
 			// Add a 'Settings' link.
-			$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=formidable-form-google-sheet-config' ) ) . '">' . esc_html__( 'Settings', 'gsheetconnector-for-formidable-forms' ) . '</a>';
+			$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=formidable-form-google-sheet-config' ) ) . '">' . esc_html__( 'Settings', 'gsheetconnector-formidable-forms' ) . '</a>';
 
 			// Add the 'Settings' link to the returned array value.
 			array_unshift( $links, $settings_link );
@@ -365,7 +526,7 @@ class GSCFRMDFORM_Main {
 			$redirect_url = esc_url( admin_url( 'admin.php?page=formidable-form-google-sheet-config' ) );
 			wp_redirect( $redirect_url );
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::gs_debug_log( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -398,17 +559,17 @@ class GSCFRMDFORM_Main {
 			if ( ! get_option( 'gscfrmdform_access_manual_code' ) ) {
 				update_option( 'gscfrmdform_access_manual_code', '' );
 			}
-			if ( ! get_option( 'gscfrmdform_verify' ) ) {
-				update_option( 'gscfrmdform_verify', 'invalid' );
+			if ( ! get_option( 'frmgsc_gs_token' ) ) {
+				update_option( 'frmgsc_gs_token', '' );
 			}
 			if ( ! get_option( 'gscfrmdform_verify' ) ) {
 				update_option( 'gscfrmdform_verify', '' );
 			}
-			if ( ! get_option( 'gscfrmdform_verify' ) ) {
-				update_option( 'gscfrmdform_verify', 'false' );
+			if ( ! get_option( 'frmgsc_gs_access_code' ) ) {
+				update_option( 'frmgsc_gs_access_code', '' );
 			}
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::gs_debug_log( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -422,9 +583,11 @@ class GSCFRMDFORM_Main {
 			delete_option( 'gscfrmdform_access_manual_code' );
 			delete_option( 'gscfrmdform_verify' );
 			delete_option( 'gscfrmdform_token_manual' );
+			delete_option( 'frmgsc_gs_token' );
+			delete_option( 'frmgsc_gs_access_code' );
 			delete_post_meta_by_key( 'gscfrmdform_settings' );
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::gs_debug_log( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -457,7 +620,7 @@ class GSCFRMDFORM_Main {
 	 * @since 1.0
 	 */
 	public function add_gscfrmdform_summary_widget() {
-		wp_add_dashboard_widget( 'gscfrmdform_dashboard', __( 'Formidable Forms -  GSheetConnector', 'gsheetconnector-for-formidable-forms' ), array( $this, 'gscfrmdform_summary_dashboard' ) );
+		wp_add_dashboard_widget( 'gscfrmdform_dashboard', __( 'Formidable Forms -  GSheetConnector', 'gsheetconnector-formidable-forms' ), array( $this, 'gscfrmdform_summary_dashboard' ) );
 	}
 
 	/**
@@ -885,7 +1048,7 @@ class gscfrmdform_onsubmit_data {
 				// Log any errors that occur during the Google Sheets update.
 				$meta_values['ERROR_MSG'] = $e->getMessage();
 				$meta_values['TRACE_STK'] = $e->getTraceAsString();
-				Gscfrmdform_Connector_Utility::gs_debug_log( $meta_values );
+				Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( $meta_values );
 			}
 		}
 	}

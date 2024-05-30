@@ -1,101 +1,346 @@
-.loading{
-   background-image: url( "../img/ajax-loader.gif");
-   background-position: 50% 80%;
-   background-repeat: no-repeat;
-   width:10px;
-}
-.wrap {
-    margin: 10px 10px 0 2px;
-}
-.loading-select{
-	background-image: url( "../img/ajax-loader.gif");
-   background-position: 50% 80%;
-   background-repeat: no-repeat;
-   width:10px;
-}
-/* Style for .ffforms-setting-field p label */
-.ffforms-setting-field p label {
-    margin-right: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #242628;
-    padding: 5px; /* Add some padding to the labels */
-    border-radius: 4px; /* Add rounded corners */
+/* Loading spinner */
+.loading,
+.loading-select {
+    background-image: url("../img/ajax-loader.gif");
+    background-position: 50% 80%;
+    background-repeat: no-repeat;
+    width: 10px; /* Adjusted width for responsiveness */
+    height: 10px; /* Adjusted height for responsiveness */
 }
 
-/*.ffforms-setting-field label {
-    padding: 8px
+/* Tooltip container */
+.tooltip {
+    position: relative;
+    display: inline-block;
 }
-*/
-.log-setting {
-    padding-top: 0px;
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 180px;
+    background-color: #464646;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 7px 7px;
+    position: absolute;
+    z-index: 1;
+    font-size: 14px; /* Adjusted font size for responsiveness */
 }
-.gs-tab{
-	margin-top:40px;
+
+/* Tooltip position - right */
+.tooltip-right {
+    top: -77px;
+    left: 125%;
 }
-.gs-tab label {
-    font-size: 14px;
+
+/* Tooltip arrow */
+.tooltip-right::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent #555 transparent transparent;
 }
-input#ffforms-setting-google-access-code {
-    width: 25em;
-/*    height: 3em;*/
-    min-height:42px;
+
+/* Show tooltip on hover */
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Help icon */
+.help-icon {
+    width: 18px; /* Adjusted width for responsiveness */
+    vertical-align: middle;
+}
+
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    /* Adjust styles for smaller screens */
+    .loading,
+    .loading-select {
+        width: 8px; /* Adjusted width for smaller screens */
+        height: 8px; /* Adjusted height for smaller screens */
+    }
+
+    .tooltip .tooltiptext {
+        width: 150px; /* Adjusted width for smaller screens */
+        font-size: 12px; /* Adjusted font size for smaller screens */
+    }
+
+    .tooltip-right {
+        top: -67px; /* Adjusted top position for smaller screens */
+    }
+
+    .help-icon {
+        width: 16px; /* Adjusted width for smaller screens */
+    }
+}
+
+/* ---------- end tooltip for deactivate msg ----------*/
+
+/*Manual and existing Select dropwdown Css*/
+/* Style for card container */
+.card-wp.dropdownoption {
+    display: flex;
+    align-items: center; /* Align items vertically in the center */
+    margin-bottom: 20px; /* Adjust as needed */
+    padding: 10px; /* Padding */
+    height: 48px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+/* Label inside card container */
+.card-wp.dropdownoption label {
+    margin-right: 10px;
+    color: #242628;
     font-weight: 500;
+    font-size: 1rem; /* Adjusted font size for responsiveness */
 }
-.ffform-gs-alert-kk {
-   color: #0073b1;
-    font-size: 15px;
-    padding-bottom: 15px;
-	font-weight: 500;
+
+/* Select dropdown inside card container */
+.card-wp.dropdownoption select {
+    flex: 1; /* Take up remaining space */
+    padding: 5px 15px; /* Adjusted padding for responsiveness */
+    border: 1px solid #ccc; /* Border */
+    border-radius: 3px; /* Border radius */
 }
-.gs-valid-message {
-   font-weight: bold;
-   color: green;
+
+/* Button container */
+.int-meth-btn-gscfrmdform {
+    display: flex;
+    align-items: center;
 }
-.ffform-debug-view,
-.debug-clear-kk {
-   text-decoration: none;
+
+/* Button style */
+.int-meth-btn-gscfrmdform input[type="button"] {
+    margin-left: 8px;
+    background-color: #10AC84;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    padding: 8px 20px; /* Adjusted padding for responsiveness */
+    cursor: pointer;
+}
+
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    /* Adjust styles for smaller screens */
+    .card-wp.dropdownoption {
+        flex-direction: column; /* Change direction to stack vertically */
+        height: auto; /* Reset height */
+    }
+    
+    .card-wp.dropdownoption label {
+        margin-bottom: 5px; /* Add margin bottom for spacing */
+    }
+    
+    .card-wp.dropdownoption select {
+        width: 100%; /* Make select full width */
+    }
+    
+    .int-meth-btn-gscfrmdform {
+        flex-direction: column; /* Change direction to stack vertically */
+        align-items: flex-start; /* Align items to start */
+        margin-top: 10px; /* Add margin top for spacing */
+    }
+    
+    .int-meth-btn-gscfrmdform input[type="button"] {
+        margin-left: 0; /* Reset margin left */
+    }
+}
+
+
+/*Auto Integration Css*/
+/* Card container */
+.card-wp.api_existing_setting_gscfrmdfrm {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+/* Title */
+.card-wp.api_existing_setting_gscfrmdfrm .titles {
+    color: #3f4b5b;
+    font-weight: 600;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Form authentication alert */
+.card-wp.api_existing_setting_gscfrmdfrm .wpform-gs-alert-kk {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    max-width: 70%; /* Limiting maximum width */
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm label {
+   font-weight: 600;
+    margin-right: -60px;
+    flex: 0 0 auto;
     font-size: 14px;
+    color: #242628;
+}
+
+p.email {
+    color: #10AC84;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+}
+.card-wp.api_existing_setting_gscfrmdfrm input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+    max-width: calc(43% - 20px);
+    color: #6e7575;
+    opacity: 0.6;
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm .button_fffgsc {
+    flex: 0 0 auto;
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm input[type="button"] {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #10AC84;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Tooltip */
+.card-wp.api_existing_setting_gscfrmdfrm .tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    top: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card-wp.api_existing_setting_gscfrmdfrm .tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Loading sign */
+.card-wp.api_existing_setting_gscfrmdfrm .loading-sign-gscfrmdform,
+.card-wp.api_existing_setting_gscfrmdfrm .loading-sign-gscfrmdform-deactive {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    
+    background-size: cover;
+    vertical-align: middle;
+    margin-left: 10px; /* Adjust as needed */
+}
+
+/* Connected account */
+.card-wp.api_existing_setting_gscfrmdfrm  {
+    color: #28a745;
+    margin-bottom: 10px;
     font-weight: bold;
 }
-.divider {
-	margin: 30px 0px;
-}
-p.ffforms-setting-field.log-setting.notice-kk {
-    color: red;
-    font-size: 15px;
-}
-p.save-notify-kk {
-    color: #e27730;
-}
-.ffforms-setting-fields label{
-   line-height: 2.3;
-   font-weight: 600;
-   color: #23282d;
-   font-size: 14px;
-   margin-right: 20px;
 
+/* Debug log section */
+.card-wp.api_existing_setting_gscfrmdfrm .ffforms-setting-fields {
+    display: flex;
+    align-items: center;
 }
 
-.card-wp{
-  border: 1px solid #b5bfc9;
-  padding: 15px;
-  margin: 12px;
-  border-radius: 5px;
-  background : #fff;
-  display: flex;
-  width: 100%;
-  border-radius: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-weight: 600;
-  padding-top: 0px;
-  /*background: linear-gradient(to right, #008000, #000000);*/
+.card-wp.api_existing_setting_gscfrmdfrm .ffforms-setting-fields label {
+    margin-right: 10px;
 }
+
+.card-wp.api_existing_setting_gscfrmdfrm .fmdgsc-logs {
+    padding: 10px 20px;
+    background-color: #10AC84;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Error logs section */
+.card-wp.api_existing_setting_gscfrmdfrm .frmdisplayLogs {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 20px;
+    font-family: 'Courier New', monospace;
+    overflow: auto;
+    max-height: 300px;
+}
+
+/* Error log message */
+.card-wp.api_existing_setting_gscfrmdfrm .frmdisplayLogs p {
+    margin: 0;
+    padding: 5px 0;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .card-wp.api_existing_setting_gscfrmdfrm {
+        padding: 15px;
+    }
+
+    .card-wp.api_existing_setting_gscfrmdfrm .titles {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+
+    .card-wp.api_existing_setting_gscfrmdfrm p {
+        margin-bottom: 10px;
+    }
+
+    .card-wp.api_existing_setting_gscfrmdfrm input[type="text"] {
+        width: 100%;
+    }
+}
+
 /* Default styles for larger screens */
 .wpform-gs-alert-kk {
   background-color: #ffffff;
   border-radius: 5px;
-  border: 2px solid #6666c3; /* Add border with color */
+  border: 2px solid #10AC84; /* Add border with color */
   padding: 20px; /* Add padding for spacing */
 }
 
@@ -111,6 +356,7 @@ p.save-notify-kk {
   margin-bottom: 20px;
   padding-left: 0px;
   list-style: none; /* Remove default list marker */
+  margin-left: 15px;
 }
 
 .wpform-gs-alert-steps li {
@@ -154,7 +400,7 @@ p.save-notify-kk {
 @media (max-width: 768px) {
   /* Adjust the container width for smaller screens */
   .wpform-gs-alert-kk {
-    width: 53%;
+    width: 100%;
   }
 
   /* Center-align the lock icon and reduce the margin */
@@ -162,482 +408,275 @@ p.save-notify-kk {
     margin-left: 0;
   }
 }
-
-
-
-
-.side {
-  display: flex;
-/*  justify-content: space-between;*/
-}
-
-a.njforms-btn.njforms-btn-md.njforms-btn-light-grey {
-    background-color: #f5f5f5;
-    border: 1px solid #ccc;
-    color: #666;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 12px;
-    min-height: 35px;
-    text-decoration: none;
-}
-input#save-frmdform-gs-code {
-    background-color: green;
-    border-color: #e27730;
-    color: #fff;
-    border: 0;
-    border-radius: 3px;
-    cursor: pointer;
-    display: inline-block;
-    margin: 20px 0px;
-    text-decoration: none;
-    text-align: center;
-    vertical-align: middle;
-    white-space: nowrap;
-    box-shadow: none;
-    padding: 8px 12px;
-}
-input.wp-save-btn {
-  background-color: green;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.ffforms-gs-fields {
-   position: relative;
-   min-width: 255px;
-   border: 1px solid #e5e5e5;
-   -webkit-box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-   box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-   background: #fff;
-}
-.ffforms-gs-fields input {
-    width: 200px;
-}
-.ffforms-gs-fields label {
-   margin: 0 10px 0 10px;
-   float: left;
-   width: 125px;
-   font-size: 14px;
-}
-.ffforms-gs-fields span {
-   margin: 20px 0 20px 10px;
-}
-.gs-name span {
-   display:none;
-   position: absolute;
-   border-radius: 5px 5px; 
-   left: 350px;
-   -moz-border-radius: 5px; 
-   -webkit-border-radius: 5px;
-   font-family: Calibri, Tahoma, Geneva, sans-serif;
-   margin-left: 0;
-   z-index: 999;
-
-}
-.gs-name:hover {
-   color: #00a0d2;
-}
-.gs-name:hover span {
-   display:inline-block;
-   width: 300px;
-   margin-top: 20px;
-   z-index: 1001;
-}
-.hover-data { 
-   padding: 5px;
-   background:  #333;
-   background: rgba(0,0,0,.8);
-   color: #fff;
-}
-
-h2 {
-/*  text-align: center;*/
-  background-color: #ebe9eb00;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  font-family: -apple-system,BlinkMacSystemFont,Avenir,segoe ui,Roboto,Oxygen-Sans,Ubuntu,Cantarell,helvetica neue,Arial,sans-serif;
-  margin-left: 340px;
-}
-
-span.title1{
-  color: #3f4b5b;
-  font-weight: 600;
-  text-align: center;
-  font-size: 16px;
-  margin-left: 120px;
-}
-
-span.title{
-  color:#2bb723;
-  font-size:16px;
-
-}
-hr{
-    border: none;
-    border-top: 1px solid #ccc;
-    margin: 10px 0;
-    display: block;
-    unicode-bidi: isolate;
-    margin-block-start: 0.5em;
-    margin-block-end: 0.5em;
-    margin-inline-start: auto;
-    margin-inline-end: auto;
-    overflow: hidden;
-    width: 1000px;
-}
-.card {
-    position: relative;
-    margin-top: 20px;
-    padding: 0.5em 1em 0.5em;
-    width: 58%;
-    border: 1px solid #e5e5e5;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-    background: #fff;
-	  height: 50%;
-    min-width: 645px;
-}
-.card1 {
-    position: relative;
-    margin-top: 20px;
-    padding: 0.7em 1.3em 1em;
-    border: 1px solid #e5e5e5;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-    background: #fff;
-    
-}
-
-/*.wp-parts {
-    width: 100%;
+/* Style the container */
+#woogsc-gsc-cta {
+    background-color: rgba(16, 172, 132, 0.06);
+    border: 2px solid #10AC84;
+    padding: 1.5rem;
+    margin-bottom: 18px;
     display: flex;
-}*/
-.njforms-panel-content-section-title h3 {
-    font-size: 16px;
-    color: #4AA94F;
-    padding-bottom: 10px;
-}
-.wp-formSelect {
-    float: left;
-    padding-right: 20px;
-    padding-left: 25px;
-}
-.wp-valid-notice{
-	font-weight:500;
-}
-.wp-select {
-    padding: 11px 0px 0px 0px;
-}
-a.nav-tab.nav-tab-active {
-    border-top: 2px solid #4AA94F;
-}
-input:disabled {
-    background-color: rgb(235, 235, 228);
-}
-/* ---------- tooltip for deactivate msg ----------*/
-.tooltip {
-    position: relative;
-    display: inline-block;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 6px;
+    width: 80%; /* Adjusted width for responsiveness */
+    margin-top: 6px;
 }
 
-.tooltip .tooltiptext {
-  visibility: hidden;
-    width: 180px;
-    background-color: #464646;
-    color: #fff;
-    text-align: left;
-    border-radius: 6px;
-    padding: 7px 7px;
-    position: absolute;
-    z-index: 1;
+/* Style the lock icon */
+#woogsc-gsc-cta i.dashicons-lock {
+    font-size: 2rem;
+    line-height: 50px;
+    width: 50px;
+    height: 50px;
+    margin-right: 1.25rem;
+    color: #10AC84;
+    border-radius: 50px;
+    background: rgba(16, 172, 132, 0.1);
 }
-span.tooltiptext.tooltip-right {
-    font-size: 14px;
+
+/* Style the text */
+#woogsc-gsc-cta p {
+    font-size: 1rem; /* Adjusted font size for responsiveness */
+    margin: 0;
+    color: #7f868d;
+    display: flex;
+    align-items: center;
+    width: 100%;
     font-weight: 500;
 }
-.tooltip-right {
-    top: -77px;
-    left: 125%;
-}
-.tooltip-right::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    margin-top: -5px;
-    border-width: 5px;
-    border-style: solid;
-    border-color: transparent #555 transparent transparent;
-}
-.tooltip:hover .tooltiptext {
-  visibility: visible;
-      opacity: 1;
-}
-.help-icon {
-    width: 18px;
-    vertical-align: middle;
-}
-/* ---------- end tooltip for deactivate msg ----------*/
 
-/* ---- demo content block --------- */
-.demo-block span {
-    margin: 20px 0 20px 10px;
-    font-weight: 700;
-    color: #4AA94F;
-    font-size: 15px;
-}
-.demo-block p label {
-    margin: 0 9px 0 11px;
-    float: left;
-    width: 22%;
-    font-size: 14px;
-    font-weight: 600;
+/* Style the debug clear link */
+a.debug-clear-kk {
+    margin-left: 10px;
+    color: #3f4b5b;
 }
 
-/* ---- end demo content block --------- */
+/* Style the save button */
+input#save-frmdform-gs-code {
+    padding: 10px 20px;
+    background-color: #10AC84;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: -3px;
+    width: 20%;
 
-.log-setting h2.title {
-    max-width: none;
-    font-weight: 700;
-    color: #4AA94F;
-    font-size: 16px;
-    text-align: center;
 }
 
-.card-support {
-	position: relative;
-    margin-top: 20px;
-    padding: 0.7em 1.3em 1em;
-    width: 100%;
-    border: 1px solid #e5e5e5;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-    background: #fff;
-    margin-left: 19px;
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    #woogsc-gsc-cta {
+        width: 90%; /* Adjusted width for smaller screens */
+    }
 }
-.column {
-    webkit-align-self: flex-start;
-    align-self: flex-start;
-    min-width: 46%;
-    float: left;
-    width: 25%;
-    height: 250px;
+
+/*END Of Auto Integration CSS*/
+
+/*BEGIN Of Manual Integration CSS*/
+/* Card container */
+.card-wp.api_manual_setting_gscfrmdfrm {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 30px;
+    width: 70%;
+}
+
+/* Title */
+/* Title */
+.card-wp.api_manual_setting_gscfrmdfrm .titles {
+    font-size: 1.8rem; /* Adjusted font size for responsiveness */
+    color: #333;
+    margin-bottom: 20px; /* Adjusted margin bottom for spacing */
+}
+
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    /* Adjust styles for smaller screens */
+    .card-wp.api_manual_setting_gscfrmdfrm .titles {
+        font-size: 1.5rem; /* Adjusted font size for smaller screens */
+        margin-bottom: 15px; /* Adjusted margin bottom for smaller screens */
+    }
+}
+
+
+/* Error message */
+.card-wp.api_manual_setting_gscfrmdfrm .error_msg {
+    color: #d63638;
+    margin-bottom: 15px; /* Adjusted margin bottom for spacing */
+}
+
+/* Input fields */
+.card-wp.api_manual_setting_gscfrmdfrm input[type="text"] {
+    width: calc(100% - 20px); /* Adjusted width for responsiveness */
     padding: 10px;
-}
-.video_link a{
-   text-decoration: none;
-   color:#000;
-   font-size: 20px;
-}
-.doc_wrap{
-   margin-top: 40px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px; /* Adjusted margin right for spacing */
 }
 
-/* ---- font awsum style ------ */
-
-i.fa.fa-life-ring {
-    font-size: 30px;
-    color: #019ee1;
-    margin: -4px 10px 0px 10px;
-    float: left;
-}
-i.fa.fa-book {
-    font-size: 30px;
-    color: #019ee1;
-    margin: -4px 10px 0px 10px;
-    float: left;
+/* Media Query for responsiveness */
+@media screen and (min-width: 768px) {
+    /* Adjust styles for larger screens */
+    .card-wp.api_manual_setting_gscfrmdfrm input[type="text"] {
+        width: calc(70% - 20px); /* Adjusted width for larger screens */
+    }
 }
 
-.support-block h2 {
-    padding-bottom: 15px;
+
+/* Button container */
+.button-container {
+    display: flex;
+    justify-content: flex-start; /* Align items from start */
+    align-items: center; /* Center items vertically */
+    margin-top: 20px;
 }
 
-/***** syastem-status tab style ****/
-#njforms-gs-system-info{
-    width: 800px;
-    height: 400px;
-}
-/***** faq tab style ****/
-
-.collapsible {
-  background-color: #4AA94F;
-  color: white;
-  cursor: pointer;
-  padding: 18px;
-  width: 100%;
-  border: 1px solid #9a9a9a;
-  text-align: left;
-  outline: none;
-  font-size: 16px;
-  font-weight:500;
+/* Deactivate button */
+.gscfrmdform-deactivate-auth,
+.gscfrmdform-save,
+.gscfrmdform-reset {
+    padding: 10px 15px;
+    margin-right: 10px; /* Adjust spacing between buttons */
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-.active, .collapsible:hover {
-  background-color: #4AA94F;
+/* Deactivate button */
+.gscfrmdform-deactivate-auth {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
 }
-button.collapsible:after {
-    content: '\002B';
+
+/* Save button */
+.gscfrmdform-save {
+    background-color: #4caf50;
     color: white;
+    border: none;
+}
+
+/* Reset button */
+.gscfrmdform-reset {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+/* Hover effects */
+.gscfrmdform-deactivate-auth:hover,
+.gscfrmdform-save:hover,
+.gscfrmdform-reset:hover {
+    opacity: 0.8;
+}
+
+
+/* Loading sign */
+.card-wp.api_manual_setting_gscfrmdfrm .loading-sign-gscfrmdform-gscfrmdform {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-size: cover;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+.copy-url-table {
+    width: 74%;
+    border-collapse: collapse;
+    margin-left: 5px;
+    background: #fdfdfd;
+    /* margin-top: 23px; */
+    margin: 13px;
+    margin-left: -1px;
+}
+
+.copy-url-table td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.copy-header {
     font-weight: bold;
-    float: right;
+}
+
+#authorized_domain,
+#authorized_uri {
+    display: inline-block;
+    max-width: 300px; /* Adjust as needed */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy-icon-ele {
+    cursor: pointer;
     margin-left: 5px;
 }
-button.collapsible.active:after {
-    content: "\2212";
-}
-.content {
-  padding: 0 18px;
-  display: none;
-  overflow: hidden;
-  background-color: #f1f1f1;
-}
 
-.tab-full {
-    margin: 20px;
+/* Connected email account */
+span.connected-account {
+    color: #10AC84;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+/*    margin: 1em;*/
 }
-.faq-content{
-  padding-top: 20px !important;
+/* Connected email account */
+span.connected-account-manual {
+   color: #10AC84;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    /* margin: 1em; */
+    margin-bottom: -44px;
+    font-weight: 500;
+/*    margin: 1em;*/
 }
-
-/***** faq tab style ****/
-
-#cf7gs-system-info{
-      width: 800px;
-    height: 400px;
-}
-
-.content ul {
-    padding: 10px 20px;
-  list-style-type: square;
-}
-
-
-.special input[type="checkbox"], input[type="radio"] {
-    border: 1px solid #b4b9be;
-    background: #fff;
-    color: #555;
-    clear: none;
-    cursor: pointer;
-    display: inline-block;
-    line-height: 0;
-    height: 16px;
-    margin: -4px 4px 0 0;
-    outline: 0;
-    padding: 0 !important;
-    text-align: center;
-    vertical-align: middle;
-    width: 16px !important;
-    min-width: 16px;
-    -webkit-appearance: none;
-    box-shadow: inset 0 1px 2px rgba( 0, 0, 0, 0.1 );
-    transition: .05s border-color ease-in-out;
-}
-
-input.name-field {
-    width: 120px;
-}
-
-input:disabled {
-    background-color: rgb(235, 235, 228);
-}
-
-.cd-faq-items .pro {
-    color: #ff4747;
-}
-
-.gs-demo-fields span {
-    margin: 20px 0 20px 10px;
-    font-size: 15px;
-}
-
-.gs-second-block h2 span.gs-info, .gs-third-block h2 span.gs-info, span.gs-info {
-    font-size: 14px;
-    font-style: italic;
-  color:#333;
-  font-weight: 400;
-}
-
-table.gs-field-list {
-    margin-left: 30px;
-}
-table.gs-field-list.special {
-    margin: 0px;
-}
-td.gs-r-pad {
-    padding-right: 10px;
-}
-
-.gs-third-block .gs-field-list td:nth-child(2), .gs-third-block .gs-field-list td:nth-child(5), .gs-second-block .gs-field-list td:nth-child(2){
-    font-weight: 600;
-}
-
-input[type="checkbox"] {
-    background-color: rgb(235, 235, 228) !important;
-}
-.connected-account{
-  margin-top: 30px !important;
-  font-size: 16px !important;
-  line-height: 24px !important;
-  font-weight: 500 !important;
-  color: #30a11d;
-  font-weight: 800;
-}
-.connected-account p{
-    display: inline;
-    text-decoration: underline;
-}
-.button_fffgsc {
-/*    float: right;*/
-   position: relative;
-   overflow: hidden;
-   display: inline-block;
-   margin-bottom: -20px;
-}
-.button_fffgsc::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
-  border-radius: 0;
-  animation: ripple 1s linear infinite;
-  transform-origin: top left;
-  opacity: 0.8;
-}
-
-@keyframes ripple {
-  0% {
-    transform: scale(0);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
+/* Button style */
 input#wp-deactivate-log {
-    height: 40px;
-}
-.authentication-required {
-    background-color: #f8d7da; /* Red background color, you can change this to your preference */
-    color: #721c24; /* Text color, you can change this to your preference */
-    border: 1px solid #f5c6cb; /* Border color, you can change this to your preference */
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 4px;
+    border-color: #10AC84;
+    color: #fff;
+    margin-top: -2px;
+    margin-left: 6px;
+    margin-right: auto;
+    padding: 10px 20px;
+    background-color: #10AC84;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: fit-content;
 }
 
-.authentication-required .message {
-    margin: 0;
-    padding: 0;
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    /* Adjust styles for smaller screens */
+    input#wp-deactivate-log {
+        margin-left: 44px; /* Align button to the right on smaller screens */
+        margin-right: auto; /* Align button to the left on larger screens */
+    }
 }
 
-.authentication-required a {
-    color: #721c24; /* Link text color, you can change this to your preference */
+/* Media Query for responsiveness */
+@media screen and (max-width: 768px) {
+    .card-wp.api_manual_setting_gscfrmdfrm {
+        width: 90%; /* Adjusted width for smaller screens */
+    }
+    .button-container {
+        justify-content: center; /* Center buttons on smaller screens */
+    }
+    .gscfrmdform-deactivate-auth,
+    .gscfrmdform-save,
+    .gscfrmdform-reset {
+        margin-top: 10px; /* Adjusted margin between buttons */
+        margin-right: 0; /* Remove right margin for buttons */
+    }
 }
+/* Base styles for display error logs */
 .frmdisplayLogs {
     cursor: default;
     font-family: monospace;
@@ -670,208 +709,111 @@ input#wp-deactivate-log {
     border-style: solid;
     border-radius: 3px;
 }
-
-/* Media query for smaller screens */
-@media (max-width: 768px) {
-    /* Adjust padding and font size for better readability on smaller screens */
-    .frmdisplayLogs {
-        padding: 5px;
-        font-size: 12px;
-    }
-
-    /* Adjust the height for smaller screens */
-    .frmdisplayLogs {
-        height: 250px;
-        width: 100%;
-    }
-
-    .fmdgsc-logs {
-        font-size: 12px;
-        min-height: 25px;
-        padding: 0 8px;
-    }
-}
-/* Style the container */
-#frm-gsc-cta {
-    background-color: rgba(16, 172, 132, 0.06);
-    border: 2px solid #10AC84;
-    padding: 1.5rem;
-    margin-bottom: 18px;
+.two-col.gscfrmd-form-box-help12 {
     display: flex;
-    flex-direction: column; /* Change to column layout to stack elements vertically */
-    align-items: center;
-    border-radius: 6px;
-    width: 80%;
-    margin-top: 10px;
+    justify-content: space-between;
+    margin-bottom: 0rem;
+    margin-left: -1px;
+    margin-right: 60px;
+    box-shadow: beige;
+    
 }
 
-/* Style the lock icon */
-#frm-gsc-cta i.dashicons-lock {
-    font-size: 2rem;
-    line-height: 50px;
-    width: 50px;
-    height: 50px;
-    margin-right: 1.25rem;
-    color: #10AC84;
-    border-radius: 50px;
-    background: rgba(16, 172, 132, 0.1);
+.col.gscfrmd-form-box12,
+.col.gscfrmd-form-box13 {
+  position: relative;
+  background: #fff;
+  border: 1px solid #b5bfc9;
+  border-radius: 6px;
+  padding: 1.875rem;
+  flex-basis: calc(50% - 0.5rem);
+  border-radius: 6px;
 }
 
-/* Style the text */
-#frm-gsc-cta p {
-    font-size: .9375rem;
-    margin: 0;
-    color: #5f8c80;
-    display: flex; /* Enable flex display for the text */
-    align-items: center; /* Vertically center-align text and icon */
-    width: 100%; /* Ensure the text takes up the full width of the container */
+.col.gscfrmd-form-box12 {
+  margin-right: 1rem;
 }
 
-/* Limit the width to 80% and allow text to wrap */
-#frm-gsc-cta .nj-gsc-less-free {
-    width: 80%;
-    word-wrap: break-word; /* Allow long words to break onto a new line */
+.col.gscfrmd-form-box12 header,
+.col.gscfrmd-form-box13 header {
+  margin-bottom: 1rem;
 }
 
-/* Media query for smaller screens */
-@media (max-width: 768px) {
-    #frm-gsc-cta {
-        width: 85%; /* Full width for smaller screens */
-    }
-
-    #frm-gsc-cta p {
-        width: 100%; /* Full width for text on smaller screens */
-    }
-}
-h2.system-info {
-    margin-left: 0px;
-}
-h2.system-error {
-    margin-left: 0px;
-}
-.inside label {
-   line-height: 1.3;
-   font-weight: 600;
-   color: #23282d;
-   font-size: 14px;
-   margin-right: 20px;
-}
-.gs-alert {
-   color: #0085ba;
-   font-weight: 500;
-}
-/* manual auth setting page design ---- start */
-.wg_api_option_gscfrmdform {
-    display: flex;
-    margin-bottom: 20px;
+.col.gscfrmd-form-box12 h3,
+.col.gscfrmd-form-box13 h3 {
+  font-size: 1.5rem;
 }
 
-.wg_api_label_gscfrmdform {
-    width: 50%;
+.gscfrmd-form-box-content12,
+.gscfrmd-form-box-content13 {
+  margin-top: 1rem;
 }
 
-.wg_api_input_gscfrmdform {
-    width: 50%;
+.gscfrmd-form-list-icon12,
+.gscfrmd-form-list-icon13 {
+  list-style: none;
+  padding-left: 0;
 }
 
-.wg_api_input_gscfrmdform input {
-    width: 100%;
+.gscfrmd-form-list-icon12 li,
+.gscfrmd-form-list-icon13 li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
 }
 
-.connected-account-manual-gscfrmdform {
-    margin-top: -2px;
-    font-weight: bold;
-    padding: 5px;
-    background: #d6663f;
+.gscfrmd-form-list-icon12 li a,
+.gscfrmd-form-list-icon13 li a {
+  display: flex;
+  text-decoration: none;
+  color: #7f868d;
+}
+
+.gscfrmd-form-list-icon12 li a:hover,
+.gscfrmd-form-list-icon13 li a:hover {
+  color: #2271b1;
+}
+
+.gscfrmd-form-list-icon12 li .icon-button,
+.gscfrmd-form-list-icon13 li .icon-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: 1rem;
+}
+
+.gscfrmd-form-list-icon12 li .icon-button i,
+.gscfrmd-form-list-icon13 li .icon-button i {
+  font-size: 24px;
+  line-height: 36px;
+  display: inline-block;
+  color: #ccc;
+  border-radius: 50%;
+  background: #eee;
+  height: 36px;
+  width: 36px;
+  text-align: center;
+}
+
+.gscfrmd-form-list-icon12 li strong,
+.gscfrmd-form-list-icon13 li strong {
+  color: black;
+  font-weight: bold;
+}
+
+.gscfrmd-form-list-icon12 li p,
+.gscfrmd-form-list-icon13 li p {
+  margin: 0;
+}
+input#ffforms-setting-google-access-code {
+    margin-left: 70px;
+}
+input#save-method-api-gscfrmdform {
+    margin-left: 8px;
+    background-color: #10AC84;
     color: #fff;
-    border-radius: 5px;
-    text-align: center;
-}
-
-.gscfrmdform-save:hover {
-    background-color: #d6663f;
-}
-.gscfrmdform-save {
-    background-color: #2271b1;
     border: none;
-    color: white;
-    padding: 10px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    margin-right: 30px;
-}
-
-
-input#save-gscfrmdform-reset:hover {
-    background-color: #2271b1;
-}
-input#save-gscfrmdform-reset {
-    background-color: #d6663f;
-    border: none;
-    color: white;
-    padding: 10px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    margin-right: 30px;
-}
-
-input#gscfrmdform-deactivate-auth:hover {
-    float: right;
-    margin-left: 50%;
-    background-color: #d6663f;
-    color: white;
-    border: 2px solid #d6663f;
-    padding: 10px 32px;
+    border-radius: 3px;
+    padding: 8px 20px;
     cursor: pointer;
 }
-
-input#gscfrmdform-deactivate-auth {
-    float: right;
-    margin-left: 50%;
-    background-color: #2271b1;
-    color: white; 
-    border: 2px solid #2271b1; 
-    padding: 10px 32px;
-    cursor: pointer;
-}
-
-.int-meth-btn-frmgsc{
-    display: inline;
-}
-
-.wg_api_option_auth_url_gscfrmdform {
-    cursor: pointer;
-}
-
-.wg_api_option_auth_url_gscfrmdform a{
-    text-decoration: none;
-}
-
-.dropdownoption-frmgsc {
-    margin-top: 20px;
-}
-
-.dropdownoption-frmgsc label {
-    font-weight: bold;
-    color: #d6663f;
-}
-
-.dropdownoption-frmgsc select {
-    margin: 0;
-    width: 100%;
-    font-family: inherit;
-    font-size: inherit;
-    cursor: inherit;
-    line-height: inherit;
-    border-color: #d6663f;
-    font-weight: bold;
-    margin-left: 40px;
-}
-
-/* manual auth setting page design ---- end */

@@ -27,8 +27,8 @@ $allowed_tags = array(
 	<?php
 
 	$tabs = array(
-		'integration'   => esc_html__( 'Integration', 'gsheetconnector-for-formidable-forms' ),
-		'system_status' => esc_html__( 'System Status', 'gsheetconnector-for-formidable-forms' ),
+		'integration'   => esc_html__( 'Integration', 'gsheetconnector-formidable-forms' ),
+		'system_status' => esc_html__( 'System Status', 'gsheetconnector-formidable-forms' ),
 	);
 
 	echo '<div id="icon-themes" class="icon32"><br></div>';

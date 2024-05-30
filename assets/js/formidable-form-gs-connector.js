@@ -1,7 +1,5 @@
 jQuery(document).ready(function () {
     
-
-
 /**
  * verify the auth manual api code
  * @since 1.0
@@ -43,6 +41,36 @@ else{
 }
 });
 
+    /**
+    * verify the api code
+    * @since 1.0
+    */
+    jQuery(document).on('click', '#save-frmdform-gs-code', function (event) {
+        event.preventDefault();
+        jQuery( ".loading-sign-gscfrmdform" ).addClass( "loading" );
+        var data = {
+        action: 'verify_frmdforms_gs_integation',
+        code: jQuery('#ffforms-setting-google-access-code').val(),
+        security: jQuery('#gs-ajax-nonce').val()
+      };
+      jQuery.post(ajaxurl, data, function (response ) {
+         if (!response.success) {
+            jQuery(".loading-sign-gscfrmdform").removeClass("loading");
+            jQuery("#gscfrmdform-validation-message").empty();
+            jQuery("<span class='error-message'>Access code Can't be blank.</span>").appendTo('#gscfrmdform-validation-message');
+        } else {
+            jQuery(".loading-sign-gscfrmdform").removeClass("loading");
+            jQuery("#gscfrmdform-validation-message").empty();
+            jQuery("<span class='frmgsc-valid-message'>Your Google Access Code is Authorized and Saved.</span> ").appendTo('#gscfrmdform-validation-message');
+
+            setTimeout(function () {
+                window.location.href = jQuery("#redirect_auth_gscfrmdform").val();
+            }, 1000);
+          }
+      });
+      
+    }); 
+
 /**
  * verify the deactivate manual api code
  * @since 1.0
@@ -70,9 +98,44 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
     });
 
 });
+
+    /**
+    * deactivate the api code
+    * @since 1.0
+    */
+    jQuery(document).on('click', '#wp-deactivate-log', function () {
+        jQuery(".loading-sign-gscfrmdform-deactive").addClass( "loading" );
+        var txt;
+        var r = confirm("Are you sure you want to deactivate Google Sheet Integration ?");
+        if (r == true) {
+            var data = {
+                action: 'deactivate_wp_integation',
+                security: jQuery('#gs-ajax-nonce').val()
+            };
+            jQuery.post(ajaxurl, data, function (response ) {
+                if ( response == -1 ) {
+                    return false; // Invalid nonce
+                }
+             
+                if (!response.success) {
+                    jQuery(".loading-sign-gscfrmdform-deactive").removeClass("loading");
+                    jQuery("#gscfrmdform-validation-message").empty();
+                    
+                    } else {
+                    jQuery(".loading-sign-gscfrmdform-deactive").removeClass("loading");
+                    jQuery("#gscfrmdform-validation-message").empty();
+                    jQuery("<span class='frmgsc-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>").appendTo('#gscfrmdform-validation-message');
+                    setTimeout(function () {
+                        location.reload();
+                    }, 1000);
+                }
+            });
+        } else {
+            jQuery( ".loading-sign-deactive" ).removeClass( "loading" );
+        }
+    });
    
-    
-  /**
+    /**
      * reset form
      @since 1.0
      */
@@ -85,6 +148,31 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
         jQuery("#save-gscfrmdform-manual").removeAttr('disabled');
 
     });
+
+    /* drop down event for Google API */
+       if(jQuery("#gscfrmdform_manual_setting").val() == '1')
+       {
+          jQuery("#gscfrmdform_dro_option").val('gscfrmdform_manual');
+          jQuery(".api_manual_setting_gscfrmdfrm").show();
+          jQuery(".api_existing_setting_gscfrmdfrm").hide();
+       }else{
+          jQuery("#gscfrmdform_dro_option").val('gscfrmdform_existing');
+          jQuery(".api_manual_setting_gscfrmdfrm").hide();
+          jQuery(".api_existing_setting_gscfrmdfrm").show();
+       }
+       jQuery(document).on('change', '#gscfrmdform_dro_option', function () {
+              //alert(jQuery('option:selected', jQuery(this)).val());
+              var option = jQuery('option:selected', jQuery(this)).val();
+              if(option == "gscfrmdform_manual")
+              {
+                jQuery(".api_manual_setting_gscfrmdfrm").show();
+                jQuery(".api_existing_setting_gscfrmdfrm").hide();
+              }else{
+                jQuery(".api_manual_setting_gscfrmdfrm").hide();
+                jQuery(".api_existing_setting_gscfrmdfrm").show();
+              }  
+       });
+       /* drop down event for Google API */
 
 
 	function html_decode(input) {
@@ -116,4 +204,75 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
          }
       });
    });
+
+   /**
+     * Display Error logs
+     */
+    jQuery(document).ready(function($) {
+       // Hide .frm-system-Error-logs initially
+       $('.frm-system-Error-logs').hide();
+
+       // Add a variable to track the state
+       var isOpen = false;
+
+       // Function to toggle visibility and button text
+       function toggleLogs() {
+           $('.frm-system-Error-logs').toggle();
+           // Change button text based on visibility
+           $('.fmdgsc-logs').text(isOpen ? 'View' : 'Close');
+           isOpen = !isOpen; // Toggle the state
+       }
+
+       // Toggle visibility and button text when clicking .fmdgsc-logs button
+       $('.fmdgsc-logs').on('click', function() {
+           toggleLogs();
+       });
+
+       // Toggle visibility and button text when clicking .frm-system-Error-logs element
+       $('.frm-system-Error-logs').on('click', function() {
+           toggleLogs();
+       });
+   });
+
+    /**
+     * Clear debug
+     */
+      jQuery(document).on('click', '.debug-clear-kk', function () {
+         jQuery( ".clear-loading-sign-gscfrmdform" ).addClass( "loading" );
+         var data = {
+            action: 'gscfrmd_forms_clear_logs',
+            security: jQuery('#gs-ajax-nonce').val()
+         };
+         jQuery.post(ajaxurl, data, function (response ) {
+            if( response.success ) { 
+               jQuery( ".clear-loading-sign-gscfrmdform" ).removeClass( "loading" );
+               jQuery( "#njgs-validation-message" ).empty();
+               jQuery("<span class='gs-valid-message'>Logs are cleared.</span>").appendTo('#njgs-validation-message'); 
+               setTimeout(function () {
+                     location.reload();
+                 }, 1000);
+            }
+         });
+      });
+
+      /**
+      * verify the api code for manual setup
+      * @since 1.0
+      */
+     jQuery(document).on('click', '#save-method-api-gscfrmdform', function (event) {
+         event.preventDefault();
+         jQuery(".loading-sign-gscfrmdform-method-api").addClass("loading");
+         var method_api_gscfrmdform = jQuery("#gscfrmdform_dro_option").val();
+         var data = {
+             action: 'save_method_api_gscfrmdform',
+             method_api_gscfrmdform : method_api_gscfrmdform,
+             security: jQuery('#gs-ajax-nonce').val()
+         };
+         jQuery.post(ajaxurl, data, function (response) {
+             setTimeout(function () {
+                     location.reload();
+                 }, 1000);
+         });
+     });
+ 
 });

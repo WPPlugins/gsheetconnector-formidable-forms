@@ -23,7 +23,7 @@ class Gscfrmdform_Connector_Utility {
 	 */
 	public function frm_admin_page() {
 		$current_role = $this->get_current_user_role();
-		add_submenu_page( 'formidable', __( 'Google Sheets', 'gsheetconnector-for-formidable-forms' ), __( 'Google Sheets', 'gsheetconnector-for-formidable-forms' ), $current_role, 'formidable-form-google-sheet-config', array( $this, 'formidableforms_google_sheet_config' ) );
+		add_submenu_page( 'formidable', __( 'Google Sheets', 'gsheetconnector-formidable-forms' ), __( 'Google Sheets', 'gsheetconnector-formidable-forms' ), $current_role, 'formidable-form-google-sheet-config', array( $this, 'formidableforms_google_sheet_config' ) );
 	}
 
 	/**
@@ -89,7 +89,7 @@ class Gscfrmdform_Connector_Utility {
 				$admin_notice = '<div id="message" class="error notice frmdforms-gs-upgrade is-dismissible">';
 				break;
 			default:
-				$message      = __( 'There\'s something wrong with your code...', 'gsheetconnector-for-formidable-forms' );
+				$message      = __( 'There\'s something wrong with your code...', 'gsheetconnector-formidable-forms' );
 				$admin_notice = '<div id="message" class="error">';
 				break;
 		}
@@ -134,4 +134,68 @@ class Gscfrmdform_Connector_Utility {
 
 		return $cached_forms;
 	}
+	/**
+    * Utility function to get the current user's role
+    *
+    * @since 1.0
+    */
+   public static function frmgsc_debug_log_file($error){
+      try{  
+         if( ! is_dir( GSCFRMDFORM_VERSION_PATH.'logs' ) ){
+            mkdir( GSCFRMDFORM_VERSION_PATH . 'logs', 0755, true );
+         }
+      } catch (Exception $e) {
+
+      }
+      try{
+         // check if debug log file exists or not
+        $logFilePathToDelete = GSCFRMDFORM_VERSION_PATH . "logs/log.txt";
+        // Check if the log file exists before attempting to delete
+        if (file_exists($logFilePathToDelete)) {
+            unlink($logFilePathToDelete);
+        }
+         // check if debug unique log file exists or not
+         $existDebugFile = get_option('frmgsc_debug_log_file');
+         if (!empty($existDebugFile) && file_exists($existDebugFile)) {
+         $log = fopen( $existDebugFile , 'a');
+         if ( is_array( $error ) ) {
+            fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
+            fwrite( $log, print_r($error, TRUE));   
+         } else {
+         $result = fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
+         }
+         fclose( $log );
+            }
+        else{
+        // if unique log file not exists then create new file code
+        // Your log content (you can customize this)
+        $unique_log_content = "Log created at " . date('Y-m-d H:i:s');
+        // Create the log file
+          $logfileName = 'log-' . uniqid() . '.txt';
+        // Define the file path
+          $logUniqueFile = GSCFRMDFORM_VERSION_PATH . "logs/".$logfileName;
+       if (file_put_contents($logUniqueFile, $unique_log_content)) {
+         // save debug unique file in table
+         update_option('frmgsc_debug_log_file', $logUniqueFile);
+        // Success message
+        // echo "Log file created successfully: " . $logUniqueFile;
+        $log = fopen( $logUniqueFile , 'a');
+         if ( is_array( $error ) ) {
+            fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
+            fwrite( $log, print_r($error, TRUE));   
+         } else {
+         $result = fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
+         }
+         fclose( $log );
+
+       } else {
+        // Error message
+        echo "Error - Not able to create Log File.";
+          }
+        }
+        
+      } catch (Exception $e) {
+         
+      }
+    } 
 }
