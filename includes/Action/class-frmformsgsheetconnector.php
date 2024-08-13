@@ -183,7 +183,7 @@ $obj = new GSCFrmdFromFields();
 // $obj->description = __('Send Your Forms Data To Google Sheet', 'gsheetconnector-formidableforms');
 $description           = __( 'Send Your Forms Data To Google Sheet', 'gsheetconnector-formidable-forms' );
 $group                 = 'GSheetConnector';
-$icon                  = 'frm_icon_font frm_credit_card_alt_icon';
+$icon                  = 'frm_googlesheets_icon frm_icon_font'; // Set the icon to the custom icon path
 $post_type             = 'frm_form_action';
 $has_custom_style      = true;
 $has_conditional_logic = true; // $has_conditional_logic = true;

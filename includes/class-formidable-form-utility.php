@@ -24,7 +24,7 @@ class frm_gsc_connector_utility {
   public function frm_admin_page() {
     try{
       $current_role = $this->get_current_user_role();
-      add_submenu_page('formidable', __('Google Sheets', 'gsheetconnector-FFforms'), __('Google Sheets', 'gsheetconnector-FFforms'), $current_role, 'formidable-form-google-sheet-config', array($this, 'Formidableforms_google_sheet_config'));
+      add_submenu_page('formidable', __('Google Sheets', 'gsheetconnector-formidable-forms'), __('Google Sheets', 'gsheetconnector-formidable-forms'), $current_role, 'formidable-form-google-sheet-config', array($this, 'Formidableforms_google_sheet_config'));
 
     } catch (Exception $e) {
          $this->gs_debug_log("Something Wrong : - " . $e->getMessage());
@@ -95,12 +95,12 @@ class frm_gsc_connector_utility {
             $admin_notice = '<div id="message" class="error notice frmdforms-gs-upgrade is-dismissible">';
             break;
          default:
-            $message = __('There\'s something wrong with your code...', 'gsheetconnector-formidableforms');
+            $message = __('There\'s something wrong with your code...', 'gsheetconnector-formidable-forms');
             $admin_notice = "<div id=\"message\" class=\"error\">\n";
             break;
       }
 
-      $admin_notice .= "    <p>" . __($message, 'gsheetconnector-formidableforms') . "</p>\n";
+      $admin_notice .= "    <p>" . __($message, 'gsheetconnector-formidable-forms') . "</p>\n";
       $admin_notice .= "</div>\n";
       return $admin_notice;
    }

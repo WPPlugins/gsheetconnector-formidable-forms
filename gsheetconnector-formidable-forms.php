@@ -1,11 +1,10 @@
 <?php
-
 /**
  * Plugin Name:  GSheetConnector Formidable Forms
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.1
+ * Version:      1.0.3
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -17,7 +16,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
+if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php')) {
 if ( ! function_exists( 'gscfrmd_fs' ) ) {
     // Create a helper function for easy SDK access.
     function gscfrmd_fs() {
@@ -52,11 +51,12 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
     // Signal that SDK was initiated.
     do_action( 'gscfrmd_fs_loaded' );
 }
+}
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.1' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.1' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.3' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.3' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -620,8 +620,8 @@ class GSCFRMDFORM_Main {
 	 * @since 1.0
 	 */
 	public function add_gscfrmdform_summary_widget() {
-		wp_add_dashboard_widget( 'gscfrmdform_dashboard', __( 'Formidable Forms -  GSheetConnector', 'gsheetconnector-formidable-forms' ), array( $this, 'gscfrmdform_summary_dashboard' ) );
-	}
+		  wp_add_dashboard_widget( 'gscfrmdform_dashboard', __( "<img style='width:30px;margin-right: 10px;' src='" . GSCFRMDFORM_VERSION_URL . "assets/img/formidable-gsc.png'><span>Formidable Forms - GSheetConnector</span>", 'gsheetconnector-formidable-forms' ), array( $this, 'gscfrmdform_summary_dashboard' ) );
+    }
 
 	/**
 	 * Display widget conetents
@@ -692,8 +692,16 @@ class GSCFRMDFORM_Main {
 		$system_info .= '<tr><td>Plugin Version</td><td>' . esc_html( $plugin_version ) . '</td></tr>';
 		$system_info .= '<tr><td>Plugin Subscription Plan</td><td>' . esc_html( $subscription_plan ) . '</td></tr>';
 		$system_info .= '<tr><td>Connected Email Account</td><td>' . $connected_email . '</td></tr>';
-		$system_info .= '<tr><td>Google Drive Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
-		$system_info .= '<tr><td>Google Sheet Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
+		if ($search_permission == "Given") {
+             $gscpclass = 'gscpermission-given';
+         } else {
+             $gscpclass = 'gscpermission-notgiven';
+         }
+
+         $system_info .= '<tr><td>Google Drive Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>';
+         $system_info .= '<tr><td>Google Sheet Permission</td><td class="' . $gscpclass . '">' . esc_html($search_permission) . '</td></tr>'; 
+		//$system_info .= '<tr><td>Google Drive Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
+//		$system_info .= '<tr><td>Google Sheet Permission</td><td>' . esc_html( $search_permission ) . '</td></tr>';
 		$system_info .= '</table>';
 		$system_info .= '</div>';
 		// Add WordPress info.

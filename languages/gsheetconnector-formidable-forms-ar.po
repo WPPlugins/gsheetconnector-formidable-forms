@@ -1,0 +1,826 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GSheetConnector Formidable Forms\n"
+"POT-Creation-Date: 2024-08-02 19:59+0530\n"
+"PO-Revision-Date: 2024-08-02 20:01+0530\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.4.3\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: gsheetconnector-formidable-forms.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: gsheetconnector-formidable-forms.php:439
+msgid ""
+"GSheetConnector Add-on requires Formidable Form plugin to be installed and "
+"activated."
+msgstr ""
+"تتطلب الوظيفة الإضافية GSheetConnector تثبيت المكون الإضافي Formidable Form "
+"وتنشيطه."
+
+#: gsheetconnector-formidable-forms.php:494
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: gsheetconnector-formidable-forms.php:623
+msgid "<img style='width:30px;margin-right: 10px;' src='"
+msgstr "<img النمط = 'العرض: 30px ؛ الهامش الأيمن: 10 بكسل ؛ 'src ='"
+
+#: includes/Action/class-frmformsgsheetconnector.php:31
+#: includes/Action/class-frmformsgsheetconnector.php:184
+msgid "Send Your Forms Data To Google Sheet"
+msgstr "إرسال بيانات النماذج إلى جدول بيانات Google"
+
+#: includes/Action/class-frmformsgsheetconnector.php:85
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration) "
+msgstr ""
+"استخدام العميل / المفتاح السري الحالي (تكوين واجهة برمجة تطبيقات Google "
+"التلقائي)"
+
+#: includes/Action/class-frmformsgsheetconnector.php:87
+#: includes/class-formidable-forms-integration.php:39
+msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr ""
+"استخدام العميل اليدوي / المفتاح السري (استخدم تكوين واجهة برمجة تطبيقات "
+"Google)"
+
+#: includes/Action/class-frmformsgsheetconnector.php:109
+msgid "Authentication Required:"
+msgstr "المصادقة المطلوبة:"
+
+#: includes/Action/class-frmformsgsheetconnector.php:110
+msgid "You must have to"
+msgstr "  يجب أن تضطر إلى"
+
+#: includes/Action/class-frmformsgsheetconnector.php:110
+msgid "Authenticate using your Google Account"
+msgstr "المصادقة باستخدام حسابك على Google"
+
+#: includes/Action/class-frmformsgsheetconnector.php:110
+msgid ""
+"along with Google Drive and Google Sheets Permissions in order to enable the "
+"settings for configuration."
+msgstr ""
+"جنبا إلى جنب مع Google Drive وأذونات جداول بيانات Google لتمكين إعدادات "
+"التكوين."
+
+#: includes/Action/class-frmformsgsheetconnector.php:122
+msgid "Sheet Name"
+msgstr "اسم الورقة"
+
+#: includes/Action/class-frmformsgsheetconnector.php:130
+msgid "Sheet ID"
+msgstr "معرف الورقة"
+
+#: includes/Action/class-frmformsgsheetconnector.php:138
+msgid "Tab Name"
+msgstr "اسم علامة التبويب"
+
+#: includes/Action/class-frmformsgsheetconnector.php:146
+msgid "Tab ID"
+msgstr "تبويب ID"
+
+#: includes/Action/class-frmformsgsheetconnector.php:162
+msgid "Google Sheets Link"
+msgstr "رابط جداول بيانات Google"
+
+#: includes/class-formidable-form-utility.php:27
+#: includes/class-formidable-forms-integration.php:72
+#: includes/class-frm-gsc-connector-utility.php:26
+msgid "Google Sheets"
+msgstr "جداول بيانات جوجل"
+
+#: includes/class-formidable-form-utility.php:98
+#: includes/class-frm-gsc-connector-utility.php:92
+msgid "There's something wrong with your code..."
+msgstr "هناك خطأ ما في التعليمات البرمجية الخاصة بك ..."
+
+#: includes/class-formidable-forms-integration.php:36
+msgid "Choose Google API Setting :"
+msgstr "اختر إعداد واجهة برمجة تطبيقات Google:"
+
+#: includes/class-formidable-forms-integration.php:38
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
+msgstr ""
+"استخدام العميل / المفتاح السري الحالي (تكوين واجهة برمجة تطبيقات Google "
+"التلقائي)"
+
+#: includes/class-formidable-forms-integration.php:42
+#: includes/class-formidable-forms-integration.php:427
+#: includes/pages/formidable-forms-integrate-system-info.php:75
+msgid "Save"
+msgstr "حفظ"
+
+#: includes/class-formidable-forms-integration.php:58
+#: includes/class-formidable-forms-integration.php:284
+msgid "Formidable Forms - "
+msgstr "أشكال هائلة - "
+
+#: includes/class-formidable-forms-integration.php:59
+msgid "Google Sheet Integration"
+msgstr "جوجل شيت التكامل"
+
+#: includes/class-formidable-forms-integration.php:65
+msgid "Authenticate with your Google account, follow these steps:"
+msgstr "المصادقة باستخدام حساب Google الخاص بك ، اتبع الخطوات التالية:"
+
+#: includes/class-formidable-forms-integration.php:68
+msgid "Click on the \"Sign In With Google\" button."
+msgstr "انقر فوق الزر \"تسجيل الدخول باستخدام Google\"."
+
+#: includes/class-formidable-forms-integration.php:69
+msgid "Grant permissions for the following:"
+msgstr "منح أذونات لما يلي:"
+
+#: includes/class-formidable-forms-integration.php:71
+msgid "Google Drive"
+msgstr "غوغل درايف"
+
+#: includes/class-formidable-forms-integration.php:73
+msgid "* Ensure that you enable the checkbox for each of these services."
+msgstr "* تأكد من تمكين خانة الاختيار لكل من هذه الخدمات."
+
+#: includes/class-formidable-forms-integration.php:78
+msgid ""
+"This will allow the integration to access your Google Drive and Google "
+"Sheets."
+msgstr "سيسمح هذا للتكامل بالوصول إلى Google Drive وجداول بيانات Google."
+
+#: includes/class-formidable-forms-integration.php:83
+msgid "Google Access Code"
+msgstr "رمز الوصول إلى جوجل"
+
+#: includes/class-formidable-forms-integration.php:86
+msgid "Currently Active"
+msgstr "نشط حاليا"
+
+#: includes/class-formidable-forms-integration.php:87
+msgid "Deactivate"
+msgstr "تعطيل"
+
+#: includes/class-formidable-forms-integration.php:91
+msgid ""
+"On deactivation, all your data saved with authentication will be removed, "
+"and you need to reauthenticate with your Google account and configure sheet "
+"name and tab."
+msgstr ""
+"عند إلغاء التنشيط ، ستتم إزالة جميع بياناتك المحفوظة باستخدام المصادقة ، "
+"وتحتاج إلى إعادة المصادقة باستخدام حساب Google الخاص بك وتكوين اسم الورقة "
+"وعلامة التبويب."
+
+#: includes/class-formidable-forms-integration.php:100
+msgid "Click on Sign in with Google button"
+msgstr "انقر على زر تسجيل الدخول باستخدام جوجل"
+
+#: includes/class-formidable-forms-integration.php:114
+msgid "Save & Authenticate"
+msgstr "حفظ ومصادقة"
+
+#: includes/class-formidable-forms-integration.php:124
+msgid ""
+"Something went wrong! It looks like you have not given the permission for "
+"Google Drive and Google Sheets from your Google account. Please Deactivate "
+"Auth and Re-Authenticate with the required permissions."
+msgstr ""
+"حدث خطأ ما! يبدو أنك لم تمنح الإذن ل Google Drive وجداول بيانات Google من "
+"حساب Google الخاص بك. يرجى إلغاء تنشيط المصادقة وإعادة المصادقة بالأذونات "
+"المطلوبة."
+
+#: includes/class-formidable-forms-integration.php:129
+#: includes/class-formidable-forms-integration.php:352
+msgid "Also,"
+msgstr "أيضًا"
+
+#: includes/class-formidable-forms-integration.php:129
+msgid "Click Here"
+msgstr "اضغط هنا"
+
+#: includes/class-formidable-forms-integration.php:130
+msgid ""
+"and check if \"GSheetConnector for WP Contact Forms\" is listed under Third-"
+"party apps with account access; if it is, remove it."
+msgstr ""
+"وتحقق مما إذا كان \"GSheetConnector لنماذج اتصال WP\" مدرجا ضمن تطبيقات "
+"الجهات الخارجية التي يمكنها الوصول إلى الحساب ؛ إذا كان كذلك ، فقم بإزالته."
+
+#: includes/class-formidable-forms-integration.php:142
+#: includes/class-formidable-forms-integration.php:367
+#, php-format
+msgid "Connected email account: <p class=\"email\">%s</p>"
+msgstr "حساب البريد الإلكتروني المتصل: <p class=\"email\">%s</p>"
+
+#: includes/class-formidable-forms-integration.php:145
+msgid ""
+"Something is wrong! Your Auth code may be incorrect or expired. Please "
+"Deactivate and Re-Authenticate with the code."
+msgstr ""
+"هناك خطأ ما! قد يكون رمز المصادقة الخاص بك غير صحيح أو منتهي الصلاحية. يرجى "
+"إلغاء التنشيط وإعادة المصادقة باستخدام الرمز."
+
+#: includes/class-formidable-forms-integration.php:156
+msgid ""
+"We do not store any of the data from your Google account on our servers, "
+"everything is processed & stored on your server. We take your privacy "
+"extremely seriously and ensure it is never misused."
+msgstr ""
+"نحن لا نخزن أيا من البيانات من حساب Google الخاص بك على خوادمنا ، تتم معالجة "
+"كل شيء وتخزينه على الخادم الخاص بك. نحن نأخذ خصوصيتك على محمل الجد ونضمن عدم "
+"إساءة استخدامها أبدا."
+
+#: includes/class-formidable-forms-integration.php:156
+msgid "Learn more."
+msgstr "اعرف المزيد."
+
+#: includes/class-formidable-forms-integration.php:162
+msgid "Debug Log ->"
+msgstr "سجل التصحيح ->"
+
+#: includes/class-formidable-forms-integration.php:163
+msgid "View"
+msgstr "عرض"
+
+#: includes/class-formidable-forms-integration.php:164
+#: includes/pages/formidable-forms-integrate-system-info.php:95
+msgid "Clear"
+msgstr "مسح"
+
+#: includes/class-formidable-forms-integration.php:183
+msgid "No errors found."
+msgstr "لم يتم العثور على أخطاء."
+
+#: includes/class-formidable-forms-integration.php:188
+msgid "No log file exists as no errors are generated"
+msgstr "لا يوجد ملف سجل حيث لا يتم إنشاء أخطاء"
+
+#: includes/class-formidable-forms-integration.php:198
+#: includes/class-formidable-forms-integration.php:502
+msgid "Next steps…"
+msgstr "الخطوات التالية..."
+
+#: includes/class-formidable-forms-integration.php:208
+#: includes/class-formidable-forms-integration.php:512
+msgid "Compatibility"
+msgstr "التوافق"
+
+#: includes/class-formidable-forms-integration.php:209
+#: includes/class-formidable-forms-integration.php:513
+msgid "Compatibility with Formidable-Forms Third-Party Plugins"
+msgstr "التوافق مع المكونات الإضافية لجهات خارجية لأشكال الجاذبية"
+
+#: includes/class-formidable-forms-integration.php:219
+#: includes/class-formidable-forms-integration.php:523
+msgid "Multi Languages"
+msgstr "متعدد اللغات"
+
+#: includes/class-formidable-forms-integration.php:220
+msgid "This plugin supports multi-languages as well"
+msgstr "يدعم هذا البرنامج المساعد لغات متعددة أيضا!"
+
+#: includes/class-formidable-forms-integration.php:230
+#: includes/class-formidable-forms-integration.php:534
+msgid "Support Wordpress multisites"
+msgstr "دعم وورد متعدد المواقع"
+
+#: includes/class-formidable-forms-integration.php:231
+#: includes/class-formidable-forms-integration.php:535
+msgid ""
+"With the use of a Multisite, you’ll also have a new level of user-available: "
+"the Super Admin."
+msgstr ""
+"باستخدام متعدد المواقع ، سيكون لديك أيضا مستوى جديد من المستخدمين المتاحين: "
+"المشرف المتميز."
+
+#: includes/class-formidable-forms-integration.php:242
+#: includes/class-formidable-forms-integration.php:546
+msgid "Product Support"
+msgstr "دعم المنتج"
+
+#: includes/class-formidable-forms-integration.php:250
+#: includes/class-formidable-forms-integration.php:554
+msgid "Online Documentation"
+msgstr "التوثيق عبر الإنترنت..."
+
+#: includes/class-formidable-forms-integration.php:251
+#: includes/class-formidable-forms-integration.php:555
+msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
+msgstr "فهم جميع إمكانات النماذج الهائلة GsheetConnector"
+
+#: includes/class-formidable-forms-integration.php:259
+#: includes/class-formidable-forms-integration.php:563
+msgid "Ticket Support"
+msgstr "دعم التذاكر"
+
+#: includes/class-formidable-forms-integration.php:260
+#: includes/class-formidable-forms-integration.php:564
+msgid "Direct help from our qualified support team"
+msgstr "مساعدة مباشرة من فريق الدعم المؤهل لدينا"
+
+#: includes/class-formidable-forms-integration.php:268
+#: includes/class-formidable-forms-integration.php:572
+msgid "Affiliate Program"
+msgstr "برنامج الانتساب"
+
+#: includes/class-formidable-forms-integration.php:269
+msgid "Earn flat 30"
+msgstr "اربح ٣٠"
+
+#: includes/class-formidable-forms-integration.php:269
+msgid "on every sale"
+msgstr "على كل عملية بيع"
+
+#: includes/class-formidable-forms-integration.php:285
+msgid "Google Sheet Integration (MANUAL)"
+msgstr "تكامل ورقة Google (يدوي)"
+
+#: includes/class-formidable-forms-integration.php:291
+msgid "Setup Instructions:"
+msgstr "تعليمات الإعداد:"
+
+#: includes/class-formidable-forms-integration.php:294
+msgid "Step 1: Create a new project in the"
+msgstr "الخطوة 1: إنشاء مشروع جديد في"
+
+#: includes/class-formidable-forms-integration.php:294
+msgid "Google Cloud Console"
+msgstr "جوجل كلاود كونسول"
+
+#: includes/class-formidable-forms-integration.php:295
+msgid "Step 2: Enable Google Drive API and Google Sheets API in the"
+msgstr ""
+"الخطوة 2: تفعيل واجهة برمجة تطبيقات Google Drive وواجهة برمجة تطبيقات جداول "
+"بيانات Google في"
+
+#: includes/class-formidable-forms-integration.php:295
+msgid "APIs & Services Dashboard"
+msgstr "واجهات برمجة التطبيقات ولوحة معلومات الخدمات"
+
+#: includes/class-formidable-forms-integration.php:296
+msgid "Step 3: Create OAuth 2.0 Credentials by navigating to"
+msgstr "الخطوة 3: إنشاء بيانات اعتماد OAuth 2.0 بالانتقال إلى"
+
+#: includes/class-formidable-forms-integration.php:296
+msgid "APIs & Services > Credentials"
+msgstr "واجهات برمجة التطبيقات والخدمات > بيانات الاعتماد"
+
+#: includes/class-formidable-forms-integration.php:297
+msgid ""
+"Step 4: Retrieve your Client ID and Client Secret, then input them in the "
+"particular textbox."
+msgstr "الخطوة 4: استرجع معرف العميل وسر العميل ، ثم أدخلهما في مربع نص معين."
+
+#: includes/class-formidable-forms-integration.php:301
+msgid "Make sure to grant the necessary permissions as instructed."
+msgstr "تأكد من منح الأذونات اللازمة وفقا للتعليمات."
+
+#: includes/class-formidable-forms-integration.php:305
+msgid ""
+"Note: Follow the steps carefully to ensure a successful setup. If you need "
+"more help, check our"
+msgstr ""
+"ملاحظة: اتبع الخطوات بعناية لضمان الإعداد الناجح. إذا كنت بحاجة إلى مزيد من "
+"المساعدة ، فتحقق من"
+
+#: includes/class-formidable-forms-integration.php:307
+msgid "detailed guideline"
+msgstr "إرشادات مفصلة"
+
+#: includes/class-formidable-forms-integration.php:316
+msgid "Client Id"
+msgstr "معرف العميل"
+
+#: includes/class-formidable-forms-integration.php:328
+msgid "Client Secret"
+msgstr "مفتاح الأمان السرّي (Client Secret)"
+
+#: includes/class-formidable-forms-integration.php:345
+msgid ""
+"Something went wrong! It looks you have not given the permission of Google "
+"Drive and Google Sheets from your google account.Please Deactivate Auth and "
+"Re-Authenticate again with the permissions."
+msgstr ""
+"حدث خطأ ما! يبدو أنك لم تمنح إذن Google Drive وجداول بيانات Google من حساب "
+"google الخاص بك. يرجى إلغاء تنشيط المصادقة وإعادة المصادقة مرة أخرى باستخدام "
+"الأذونات."
+
+#: includes/class-formidable-forms-integration.php:353
+msgid "Click Here "
+msgstr "اضغط هنا "
+
+#: includes/class-formidable-forms-integration.php:354
+msgid ""
+"and if it displays \"GSheetConnector for WP Contact Forms\" under Third-"
+"party apps with account access then remove it."
+msgstr ""
+"وإذا كان يعرض \"GSheetConnector لنماذج جهات اتصال WP\" ضمن تطبيقات الجهات "
+"الخارجية التي يمكنها الوصول إلى الحساب ، فقم بإزالته."
+
+#: includes/class-formidable-forms-integration.php:370
+msgid ""
+"Something wrong ! Your Auth code may be wrong or expired Please Deactivate "
+"and Do Re-Auth Code "
+msgstr ""
+"شيء خاطئ! قد يكون رمز المصادقة الخاص بك خاطئا أو منتهي الصلاحية يرجى إلغاء "
+"التنشيط وإعادة رمز المصادقة "
+
+#: includes/class-formidable-forms-integration.php:401
+msgid "Client Token"
+msgstr "رمز العميل"
+
+#: includes/class-formidable-forms-integration.php:417
+msgid "Click here to generate an Authentication Token"
+msgstr "انقر هنا لإنشاء رمز مصادقة"
+
+#: includes/class-formidable-forms-integration.php:465
+msgid "Authorized Domain : "
+msgstr "المجال المصرح به : "
+
+#: includes/class-formidable-forms-integration.php:472
+msgid "Authorised redirect URIs : "
+msgstr "عناوين URI المصرح بها لإعادة التوجيه: "
+
+#: includes/class-formidable-forms-integration.php:524
+msgid "This plugin supports multi-languages as well!"
+msgstr "يدعم هذا البرنامج المساعد لغات متعددة أيضا!"
+
+#: includes/class-formidable-forms-integration.php:573
+#, php-format
+msgid "Earn flat 30% on every sale!"
+msgstr "اربح 30% o n ثابت في كل عملية بيع!"
+
+#: includes/pages/extensions.php:7 includes/pages/extensions.php:55
+#: includes/pages/extensions.php:80 includes/pages/extensions.php:106
+#: includes/pages/extensions.php:130 includes/pages/extensions.php:154
+#: includes/pages/extensions.php:179 includes/pages/extensions.php:214
+#: includes/pages/extensions.php:239 includes/pages/extensions.php:263
+#: includes/pages/extensions.php:286
+msgid "logo"
+msgstr "الشعار"
+
+#: includes/pages/extensions.php:11 includes/pages/extensions.php:35
+#: includes/pages/extensions.php:59 includes/pages/extensions.php:84
+#: includes/pages/extensions.php:110 includes/pages/extensions.php:134
+#: includes/pages/extensions.php:158 includes/pages/extensions.php:183
+#: includes/pages/extensions.php:218 includes/pages/extensions.php:243
+#: includes/pages/extensions.php:267 includes/pages/extensions.php:290
+msgid "Learn more"
+msgstr "اعرف المزيد"
+
+#: includes/pages/extensions.php:11
+msgid "GSheetConnector for Formidable Forms"
+msgstr "GSheetConnector للنماذج الهائلة"
+
+#: includes/pages/extensions.php:14
+msgid ""
+"Formidable Forms, A bridge between your WordPress based Formidable Forms "
+"forms and Google Sheets."
+msgstr ""
+"نماذج هائلة ، جسر بين نماذج النماذج الهائلة المستندة إلى WordPress وجداول "
+"بيانات Google."
+
+#: includes/pages/extensions.php:19 includes/pages/extensions.php:43
+#: includes/pages/extensions.php:298
+msgid "Free"
+msgstr "مجاني"
+
+#: includes/pages/extensions.php:22 includes/pages/extensions.php:46
+#: includes/pages/extensions.php:70 includes/pages/extensions.php:96
+#: includes/pages/extensions.php:121 includes/pages/extensions.php:145
+#: includes/pages/extensions.php:169 includes/pages/extensions.php:194
+#: includes/pages/extensions.php:229 includes/pages/extensions.php:301
+msgid "Download"
+msgstr "تحميل"
+
+#: includes/pages/extensions.php:35
+msgid "GSheetConnector for Forminator Forms"
+msgstr "GSheetConnector لنماذج التزوير"
+
+#: includes/pages/extensions.php:38
+msgid ""
+"GSheetConnector for Forminator Forms is an addon plugin, A bridge between "
+"your WordPress based Forminator Forms forms and Google Sheets."
+msgstr ""
+"GSheetConnector لنماذج Forminator هو مكون إضافي إضافي ، جسر بين نماذج "
+"Forminator المستندة إلى WordPress وجداول بيانات Google."
+
+#: includes/pages/extensions.php:59
+msgid "WPForms Google Sheet Connector"
+msgstr "WPForms موصل ورقة جوجل"
+
+#: includes/pages/extensions.php:62
+msgid ""
+"WPForms, A bridge between your WordPress based WPForms and Google Sheets. It "
+"helps to record the entries in real-time."
+msgstr ""
+"WPForms ، جسر بين WPForms المستند إلى WordPress وجداول بيانات Google. يساعد "
+"على تسجيل الإدخالات في الوقت الفعلي."
+
+#: includes/pages/extensions.php:67 includes/pages/extensions.php:92
+#: includes/pages/extensions.php:118 includes/pages/extensions.php:142
+#: includes/pages/extensions.php:166 includes/pages/extensions.php:191
+#: includes/pages/extensions.php:226
+#: includes/pages/formidable-forms-integrate-system-info.php:23
+msgid "PRO"
+msgstr "النسخة المميزة"
+
+#: includes/pages/extensions.php:71 includes/pages/extensions.php:97
+#: includes/pages/extensions.php:122 includes/pages/extensions.php:146
+#: includes/pages/extensions.php:170 includes/pages/extensions.php:195
+#: includes/pages/extensions.php:230 includes/pages/extensions.php:254
+#: includes/pages/extensions.php:278
+msgid "Buy Now"
+msgstr "اشتري الآن"
+
+#: includes/pages/extensions.php:84
+msgid "Ninja Forms Google Sheet Connector"
+msgstr "النينجا أشكال جوجل ورقة موصل"
+
+#: includes/pages/extensions.php:87
+msgid ""
+"Ninja Forms, A bridge between your WordPress based Ninja Forms and Google "
+"Sheets. It helps to record the entries in real-time."
+msgstr ""
+"نماذج النينجا ، جسر بين نماذج النينجا المستندة إلى WordPress وجداول بيانات "
+"Google. يساعد على تسجيل الإدخالات في الوقت الفعلي."
+
+#: includes/pages/extensions.php:110
+msgid "Gravity Forms Google Sheet Connector"
+msgstr "أشكال الجاذبية موصل ورقة جوجل"
+
+#: includes/pages/extensions.php:113
+msgid ""
+"Gravity Forms Google Sheets Connector Plugin is a Bridge between your "
+"Gravity Forms and Google Sheets."
+msgstr ""
+"أشكال الجاذبية البرنامج المساعد موصل جداول بيانات Google هو جسر بين نماذج "
+"الجاذبية وجداول بيانات Google."
+
+#: includes/pages/extensions.php:134
+msgid "WooCommerce Google Sheet Connector"
+msgstr "كتب مريم الدخيل لاكاديمية الثراء جوجل ورقة موصل"
+
+#: includes/pages/extensions.php:137
+msgid ""
+"WooCommerce Google Spreadsheet Addon Plugin to connect with Google Sheets."
+msgstr ""
+"كتب مريم الدخيل لاكاديمية الثراء جدول بيانات Google الملحق الإضافي للتواصل "
+"مع جداول بيانات Google."
+
+#: includes/pages/extensions.php:158
+msgid "Elementor Forms Google Sheet Connector"
+msgstr "عناصر أشكال موصل ورقة جوجل"
+
+#: includes/pages/extensions.php:161
+msgid ""
+"A bridge between your WordPress based Elementor Forms or Metform Elementor "
+"Builder to Google Sheets."
+msgstr ""
+"جسر بين نماذج Elementor المستندة إلى WordPress أو منشئ عناصر Metform إلى "
+"جداول بيانات Google."
+
+#: includes/pages/extensions.php:183
+msgid "CF7 Google Sheets Connector"
+msgstr "CF7 موصل جداول بيانات جوجل"
+
+#: includes/pages/extensions.php:186
+msgid ""
+"CF7 Google Sheet Connector is an addon plugin, A bridge between your "
+"WordPress based Contact Form 7 forms and Google Sheets."
+msgstr ""
+"CF7 Google Sheet Connector هو مكون إضافي إضافي ، جسر بين نماذج نموذج الاتصال "
+"7 المستندة إلى WordPress وجداول بيانات Google."
+
+#: includes/pages/extensions.php:218
+msgid "Easy Digital Downloads Google Sheet Connector"
+msgstr "من السهل التنزيلات الرقمية جوجل ورقة موصل"
+
+#: includes/pages/extensions.php:221
+msgid ""
+"Easy Digital Downloads Google Sheet Connector sends orders entries to Google "
+"Sheet in a real-time"
+msgstr ""
+"من السهل التنزيلات الرقمية يرسل Google Sheet Connector إدخالات الطلبات إلى "
+"Google Sheet في الوقت الفعلي"
+
+#: includes/pages/extensions.php:243
+msgid "Avada Forms Google Sheet Connector Pro"
+msgstr "افادا أشكال جوجل ورقة موصل برو"
+
+#: includes/pages/extensions.php:246
+msgid ""
+"Avada Theme Fusion Builder addon, simplifies real-time data transmission "
+"from Avada theme-based forms to Google Sheets with premium features."
+msgstr ""
+"يعمل الملحق Avada Theme Fusion Builder على تبسيط نقل البيانات في الوقت "
+"الفعلي من النماذج المستندة إلى موضوع Avada إلى جداول بيانات Google مع ميزات "
+"متميزة."
+
+#: includes/pages/extensions.php:251 includes/pages/extensions.php:275
+msgid "Available PRO Version"
+msgstr "الإصدار الاحترافي المتاح"
+
+#: includes/pages/extensions.php:267
+msgid "Divi Forms Google Sheet Connector Pro"
+msgstr "أشكال ديفي جوجل ورقة موصل برو"
+
+#: includes/pages/extensions.php:270
+msgid ""
+"Divi Forms GSheetConnector, an addon for DIVI Theme/Builder, simplifies real-"
+"time syncing of data from DIVI theme forms to both the database and Google "
+"Sheets."
+msgstr ""
+"نماذج Divi GSheetConnector ، وهو ملحق ل DIVI Theme / Builder ، يبسط مزامنة "
+"البيانات في الوقت الفعلي من نماذج سمات DIVI إلى كل من قاعدة البيانات وجداول "
+"بيانات Google."
+
+#: includes/pages/extensions.php:290
+msgid "Caldera Forms Google Sheets Connector"
+msgstr "كالديرا أشكال جوجل جداول بيانات موصل"
+
+#: includes/pages/extensions.php:293
+msgid ""
+"Caldera Forms Closure, No more updates on this plugin Due to Caldera Forms "
+"being sunset/retired on December 31, 2021"
+msgstr ""
+"إغلاق نماذج كالديرا ، لا مزيد من التحديثات على هذا المكون الإضافي نظرا "
+"لغروب / تقاعد نماذج كالديرا في 31 ديسمبر 2021"
+
+#: includes/pages/formidable-form-dashboard-widget.php:19
+msgid "Formidable Forms connected with Google Sheets"
+msgstr "نماذج النينجا المرتبطة بجداول بيانات Google"
+
+#: includes/pages/formidable-form-dashboard-widget.php:48
+msgid "No Formidable Forms are connected with Google Sheets."
+msgstr "نماذج النينجا المرتبطة بجداول بيانات Google"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:10
+msgid "System Info"
+msgstr "معلومات النظام"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:11
+msgid "Copy System Info to Clipboard"
+msgstr "نسخ معلومات النظام إلى الحافظة"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:22
+msgid "Debug Constants"
+msgstr "ثوابت التصحيح"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:29
+msgid "Key"
+msgstr "مفتاح"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:30
+msgid "Info"
+msgstr "معلومات"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:31
+msgid "Status"
+msgstr "الحالة"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:34
+msgid "WP_DEBUG"
+msgstr "تصحيح أخطاء الفسفور الأبيض"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:35
+msgid "Enable WP_DEBUG mode"
+msgstr "تمكين وضع WP DEBUG"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:44
+#: includes/pages/formidable-forms-integrate-system-info.php:90
+msgid "WP_DEBUG_LOG"
+msgstr "سجل تصحيح أخطاء الفسفور الأبيض"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:45
+msgid "Enable Debug logging to the /wp-content/debug.log file"
+msgstr "تمكين تسجيل التصحيح إلى الملف /wp-content/debug.log"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:54
+msgid "SCRIPT_DEBUG"
+msgstr "تصحيح البرنامج النصي"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:55
+msgid "Use the “dev” versions of core CSS and JavaScript files"
+msgstr "استخدم إصدارات \"dev\" من ملفات CSS و JavaScript الأساسية"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:64
+msgid "SAVEQUERIES"
+msgstr "الاستفسارات المحفوظة"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:86
+msgid "Error Log"
+msgstr "سجل الأخطاء"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:88
+msgid "If you have"
+msgstr "إذا كان لديك"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:92
+msgid ""
+"enabled, errors are stored in a log file. Here you can find the last 100 "
+"lines in reversed order so that you or the GSheetConnector support team can "
+"view it easily. The file cannot be edited here."
+msgstr ""
+"ممكن، يتم تخزين الأخطاء في ملف سجل. هنا يمكنك العثور على آخر 100 سطر بترتيب "
+"عكسي حتى تتمكن أنت أو فريق دعم GSheetConnector من مشاهدتها بسهولة. لا يمكن "
+"تحرير الملف هنا."
+
+#: includes/pages/formidable-forms-integrate-system-info.php:94
+msgid "Copy Error Log to Clipboard"
+msgstr "نسخ سجل الأخطاء إلى الحافظة"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:99
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: includes/pages/formidable-gs-setting-info.php:43
+msgid "Formidable GSheetConnector"
+msgstr "موصل GSheetConnector الهائل"
+
+#: includes/pages/formidable-gs-setting-info.php:43
+msgid "Version :"
+msgstr "الإصدار:"
+
+#: includes/pages/formidable-gs-setting-info.php:47
+msgid "DASHBOARD"
+msgstr "لوحة القيادة"
+
+#: includes/pages/formidable-gs-setting-info.php:54
+msgid "Integration"
+msgstr "دمج"
+
+#: includes/pages/formidable-gs-setting-info.php:55
+msgid "System Status"
+msgstr "حالة النظام"
+
+#: includes/pages/formidable-gs-setting-info.php:56
+msgid "Extensions"
+msgstr "ملحقات"
+
+#: includes/pages/pro-popup.php:9
+msgid "GSheetConnector for Formidable PRO Features"
+msgstr "GSheetConnector لميزات PRO الهائلة"
+
+#: includes/pages/pro-popup.php:10
+msgid ""
+"This features is available in the PRO version of the plugin. To "
+"<strong>Enable the options Upgrade to the PRO</strong> version to unlock all "
+"these awesome features."
+msgstr ""
+"تتوفر هذه الميزات في إصدار PRO من المكون الإضافي. <strong>لتمكين خيارات "
+"الترقية إلى إصدار PRO</strong> لفتح كل هذه الميزات الرائعة."
+
+#: includes/pages/pro-popup.php:12
+msgid "Upgrade To PRO"
+msgstr "الترقية إلى الاصدار المدفوع"
+
+#: includes/pages/pro-popup.php:16
+msgid ""
+"Bonus: GSheetConnector for Formidable Lite users will get <strong>Special "
+"Discounts</strong> for unlimited site licence, automatically applied at "
+"checkout."
+msgstr ""
+"المكافأة: سيحصل GSheetConnector لمستخدمي Formidable Lite على <strong>خصومات "
+"خاصة</strong> لترخيص موقع غير محدود ، يتم تطبيقه تلقائيا عند الخروج."
+
+#. Plugin Name of the plugin/theme
+msgid "GSheetConnector Formidable Forms"
+msgstr "GSheetConnector أشكال هائلة"
+
+#. Description of the plugin/theme
+msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
+msgstr "أرسل بيانات النماذج الهائلة إلى جدول بيانات \"جداول بيانات Google\"."
+
+#. Author of the plugin/theme
+msgid "GSheetConnector"
+msgstr "جموصل شيت"
+
+#. Author URI of the plugin/theme
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com"
+
+#~ msgid "Client ID"
+#~ msgstr "المُعرّف (Client ID)"
+
+#~ msgid "Upgrade to Unlock Elementor Forms GSheetConnector Addons"
+#~ msgstr "الترقية إلى فتح عناصر نماذج إضافات GSheetConnector"
+
+#~ msgid ""
+#~ "Access powerful marketing and payment integrations, advanced form fields, "
+#~ "and more when you purchase our Plus, Pro, or Elite plans."
+#~ msgstr ""
+#~ "يمكنك الوصول إلى عمليات تكامل قوية للتسويق والدفع وحقول النماذج المتقدمة "
+#~ "والمزيد عند شراء خطط Plus أو Pro أو Elite الخاصة بنا."
+
+#~ msgid "Upgrade Now"
+#~ msgstr "قم بالترقية الآن"

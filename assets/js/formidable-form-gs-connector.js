@@ -78,24 +78,33 @@ else{
 jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
     event.preventDefault();
     jQuery(".loading-sign-gscfrmdform").addClass("loading");
+     var txt;
+     var r = confirm("Are you sure you want to deactivate Google Sheet Integration ?");
+     if (r == true) {
     var data = {
         action: 'deactivate_auth_token_gapi_manual_gscfrmdform',
         security: jQuery('#gs-ajax-nonce').val()
     };
     jQuery.post(ajaxurl, data, function (response) {
+        if ( response == -1 ) {
+                    return false; // Invalid nonce
+        }
         if (!response.success) {
             jQuery(".loading-sign-gscfrmdform").removeClass("loading");
-            jQuery("#gscfrmdform-validation-message").empty();
+            jQuery("#deactivate-message").empty();
             
             } else {
             jQuery(".loading-sign-gscfrmdform").removeClass("loading");
-            jQuery("#gscfrmdform-validation-message").empty();
-            jQuery("<span class='frmgsc-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>").appendTo('#gscfrmdform-validation-message');
+            jQuery("#deactivate-message").empty();
+            jQuery("<span class='frmgsc-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>").appendTo('#deactivate-message');
             setTimeout(function () {
                 location.reload();
             }, 1000);
         }
     });
+  }else {
+            jQuery( ".loading-sign-gscfrmdform" ).removeClass( "loading" );
+        }
 
 });
 
@@ -103,7 +112,8 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
     * deactivate the api code
     * @since 1.0
     */
-    jQuery(document).on('click', '#wp-deactivate-log', function () {
+    jQuery(document).on('click', '#wp-deactivate-log', function (event) {
+       event.preventDefault();
         jQuery(".loading-sign-gscfrmdform-deactive").addClass( "loading" );
         var txt;
         var r = confirm("Are you sure you want to deactivate Google Sheet Integration ?");
@@ -119,19 +129,20 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
              
                 if (!response.success) {
                     jQuery(".loading-sign-gscfrmdform-deactive").removeClass("loading");
-                    jQuery("#gscfrmdform-validation-message").empty();
+                    jQuery("#deactivate-message").empty();
                     
                     } else {
                     jQuery(".loading-sign-gscfrmdform-deactive").removeClass("loading");
-                    jQuery("#gscfrmdform-validation-message").empty();
-                    jQuery("<span class='frmgsc-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>").appendTo('#gscfrmdform-validation-message');
+                    jQuery("#deactivate-message").empty();
+                    jQuery("<span class='frmgsc-valid-message'>Your account is removed. Reauthenticate again to integrate Contact Form with Google Sheet.</span>").appendTo('#deactivate-message');
                     setTimeout(function () {
                         location.reload();
                     }, 1000);
                 }
             });
         } else {
-            jQuery( ".loading-sign-deactive" ).removeClass( "loading" );
+          
+            jQuery( ".loading-sign-gscfrmdform-deactive" ).removeClass( "loading" );
         }
     });
    
@@ -244,10 +255,14 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
             security: jQuery('#gs-ajax-nonce').val()
          };
          jQuery.post(ajaxurl, data, function (response ) {
+             if (response == -1) {
+                return false; // Invalid nonce
+             }
+             var clear_msg = response.data;
             if( response.success ) { 
                jQuery( ".clear-loading-sign-gscfrmdform" ).removeClass( "loading" );
-               jQuery( "#njgs-validation-message" ).empty();
-               jQuery("<span class='gs-valid-message'>Logs are cleared.</span>").appendTo('#njgs-validation-message'); 
+               jQuery( "#gscfrmdform-validation-message" ).empty();
+               jQuery("<span class='gs-valid-message'>"+clear_msg+"</span>").appendTo('#gscfrmdform-validation-message'); 
                setTimeout(function () {
                      location.reload();
                  }, 1000);

@@ -21,14 +21,39 @@ $allowed_tags = array(
 	'strong' => array(),
 );
 
-?>
+$active_tab_name = '';
+if($active_tab ==  'integration'){
+  $active_tab_name = 'Integration';
+}
+elseif($active_tab ==  'system_status'){
+  $active_tab_name = 'System Status';
+}
+elseif($active_tab ==  'extensions'){
+  $active_tab_name = 'Extensions';
+}
 
+// Check plugin version and subscription plan
+$plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_VERSION : 'N/A';
+
+?>
+<div class="gsheet-header">
+    <div class="gsheet-logo">
+        <a href="https://www.gsheetconnector.com/"><i></i></a>
+    </div>
+    <h1 class="gsheet-logo-text"><span><?php echo esc_html( __('Formidable GSheetConnector', 'gsheetconnector-formidable-forms' ) ); ?></span> <small><?php echo esc_html( __('Version :', 'gsheetconnector-formidable-forms' ) ); ?> <?php echo esc_html($plugin_version,'gsheetconnector-formidable-forms'); ?> </small></h1>
+    <a href="https://support.gsheetconnector.com/kb" title="gsheet Knowledge Base" target="_blank" class="button gsheet-help"><i class="dashicons dashicons-editor-help"></i></a>
+</div>
+
+<span class="dashboard-gsc"><?php echo esc_html( __('DASHBOARD', 'gsheetconnector-formidable-forms' ) ); ?></span>
+<span class="divider-gsc"> / </span>
+<span class="modules-gsc"> <?php echo esc_html( __($active_tab_name, 'gsheetconnector-formidable-forms' ) ); ?></span>
 <div class="wrap">
 	<?php
 
 	$tabs = array(
 		'integration'   => esc_html__( 'Integration', 'gsheetconnector-formidable-forms' ),
 		'system_status' => esc_html__( 'System Status', 'gsheetconnector-formidable-forms' ),
+		'extensions' => esc_html__( 'Extensions', 'gsheetconnector-formidable-forms' ),
 	);
 
 	echo '<div id="icon-themes" class="icon32"><br></div>';
@@ -54,6 +79,10 @@ $allowed_tags = array(
 		case 'system_status':
 			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-forms-integrate-system-info.php';
 			break;
+		case 'extensions':
+			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/extensions.php';
+			break;
 	}
 	?>
+	
 </div>

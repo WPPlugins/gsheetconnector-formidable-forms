@@ -53,3 +53,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div> <!-- main-content end -->
 </div> <!-- dashboard-content end -->
+<style type="text/css">
+.postbox-header .hndle {
+justify-content: flex-start !important;
+}
+</style>

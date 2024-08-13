@@ -17,6 +17,70 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 	</div>
 </div>
 
+<div class="system-debug-logs" id="opener" >
+   <div class="info-container">
+      <h2 class="systemifo"><span><?php echo esc_html(__('Debug Constants', 'gsheetconnector-formidable-forms')); ?></span>
+    <span class="pro-ver"><?php echo esc_html(__('PRO', 'gsheetconnector-formidable-forms')); ?></span>
+      
+</h2>
+<form method="post" style="pointer-events: none;">
+<table>
+  <tr>
+    <th><?php echo esc_html(__('Key', 'gsheetconnector-formidable-forms')); ?></th>
+    <th><?php echo esc_html(__('Info', 'gsheetconnector-formidable-forms')); ?></th>
+    <th><?php echo esc_html(__('Status', 'gsheetconnector-formidable-forms')); ?></th>
+  </tr>
+  <tr>
+    <th><?php echo esc_html(__('WP_DEBUG', 'gsheetconnector-formidable-forms')); ?></th>
+    <td><?php echo esc_html(__('Enable WP_DEBUG mode', 'gsheetconnector-formidable-forms')); ?></td>
+    <td>
+    	<label class="switch">
+  <input type="checkbox" name="frmdgsc-debug" value="">
+  <span class="slider round"></span>
+</label>
+    </td>
+  </tr>
+  <tr>
+    <th><?php echo esc_html(__('WP_DEBUG_LOG', 'gsheetconnector-formidable-forms')); ?></th>
+    <td><?php echo esc_html(__('Enable Debug logging to the /wp-content/debug.log file', 'gsheetconnector-formidable-forms')); ?></td>
+    <td>
+    	<label class="switch">
+  <input type="checkbox" name="frmdgsc-debug-log" value="">
+  <span class="slider round"></span>
+</label>
+    </td>
+  </tr>
+  <tr>
+    <th><?php echo esc_html(__('SCRIPT_DEBUG', 'gsheetconnector-formidable-forms')); ?></th>
+    <td><?php echo esc_html(__('Use the “dev” versions of core CSS and JavaScript files', 'gsheetconnector-formidable-forms')); ?></td>
+    <td>
+    	<label class="switch">
+  <input type="checkbox" name="frmdgsc-script-debug" value="">
+  <span class="slider round"></span>
+</label>
+    </td>
+  </tr>
+  <tr>
+    <th><?php echo esc_html(__('SAVEQUERIES', 'gsheetconnector-formidable-forms')); ?></th>
+    <td>Enable database query logging, turn it off when not debuging cause it will effect site performace. The array is stored in the global $wpdb->queries.</td>
+    <td>
+    	<label class="switch">
+  <input type="checkbox" name="frmdgsc-savequeries" value="">
+  <span class="slider round"></span>
+</label>
+    </td>
+  </tr>
+</table>
+
+<h2><input type="submit" class="button button-primary button-large debug-logs-save" name="frmdgsc_debug_settings" value="<?php echo __("Save", "gsheetconnector-formidable-forms"); ?>"/>
+   <span class="beta-loading-sign-frmdgsc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+</h2>
+</form>
+
+     </div>
+
+  </div>
+
 <div class="system-error">
 	<div class="error-container">
 		<h2 class="system-error"><?php esc_html_e( 'Error Log', 'gsheetconnector-formidable-forms' ); ?></h2>
@@ -25,7 +89,7 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 			<a href="https://www.gsheetconnector.com/how-to-enable-debugging-in-wordpress" target="_blank">
 				<?php esc_html_e( 'WP_DEBUG_LOG', 'gsheetconnector-formidable-forms' ); ?>
 			</a>
-			<?php esc_html_e( 'enabled, errors are stored in a log file. Here you can find the last 100 lines in reversed order so that you or the GSheetConnector support team can view it easily. The file cannot be edited here.', 'gsheetconnector-formidable-forms' ); ?>
+			<?php esc_html_e( 'enabled, errors are stored in a log file. Here you can find the last 100 lines in reversed order so that you or the GSheetConnector support team can view it easily. The file cannot be edited here.', 'ggsheetconnector-formidable-forms' ); ?>
 		</p>
 		<button onclick="copyErrorLog()" class="copy"><?php esc_html_e( 'Copy Error Log to Clipboard', 'gsheetconnector-formidable-forms' ); ?></button>
 		<button class="clear-content-logs-frm"><?php esc_html_e( 'Clear', 'gsheetconnector-formidable-forms' ); ?></button>
@@ -42,6 +106,107 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 </div>
 
 <style>
+
+.system-debug-logs h2 {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;	
+}
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+/*beta version toggle style end*/
+.system-debug-logs{
+    position: relative;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #b5bfc9;
+    margin: 20px auto;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Heading CSS for PRO Tag //*/
+.pro-ver {
+display: inline-block;
+    padding: 5px 10px;
+    background-color: #FFD700;
+    color: #873d10;
+    font-weight: bold;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-left: 8px;
+    font-size: 12px;	
+}
+
+.system-debug-logs h2 {
+	 display: flex;
+    align-items: center;
+    justify-content: flex-start;	
+}
+/*beta version toggle style start*/
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 25px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 15px;
+  left: 3px;
+  bottom: 5px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #b8199a;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #b8199a;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
 .info-button .dashicons {
 	font-size: 21px; /* Adjust the size as needed */
 	vertical-align: middle; /* Align the icon vertically with the button text */
@@ -204,8 +369,13 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 	background-color: #fff;
 	border: 1px solid #ccc;
 	padding: 20px;
+	box-sizing: border-box;
 	width: 100%; /* Make the content width 100% to match the card width */
 
+}
+.info-content td {
+    padding: 10px !important;
+    word-break: break-word;
 }
 .info-content tr:nth-child(even) {
 	background-color: #ffffff; /* Light background color for even rows */
@@ -282,11 +452,67 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 		font-size: 16px; /* Adjust the size for smaller screens */
 	}
 
-	/* Adjust other styles for smaller screens */
-	.info-button {
-		font-size: 12px;
+	 .gsheet-header .gsheet-logo-text {
+    font-size: 16px;
 	}
+
+
+	.gsheet-header a.gsheet-help, .gsheet-header a:focus.gsheet-help {
+		top:50px;
+	}
+
+
+	/* Table CSS */
+.adding_extra_table, .info-content table, .info-container table {
+    border: 0;
+	overflow: hidden;
 }
+
+.adding_extra_table thead, .info-content table thead, .info-container table thead {
+	border: none;
+	clip: rect(0 0 0 0);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
+
+.adding_extra_table tr, .info-content table tr, .info-container table tr {
+	border-bottom: 3px solid #ddd;
+	display: block;
+	margin-bottom: .625em;
+}
+
+.adding_extra_table td, .info-content table td, .info-container table td {
+	border-bottom: 1px solid #ddd;
+	display: block;
+	text-align: left;
+}
+.info-container table td::before { 
+	margin-right:25px; 
+}
+.adding_extra_table td::before, .info-content table td::before, .info-container table td::before {
+	content: attr(data-label);
+	float: left;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+.adding_extra_table td:last-child, .info-content table td:last-child, .info-container table td:last-child {
+	border-bottom: 0;
+}
+.adding_extra_table td, .info-content table td {
+	word-break: break-all;
+}
+table .table-title { font-weight:normal; }
+
+.adding_extra_table {
+    margin-left: 0px;
+}
+}
+
+
 
 </style>
 
@@ -433,3 +659,6 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 	});
 
 </script>
+
+<!-- popup file include herre -->
+<?php include( GSCFRMDFORM_VERSION_PATH . "includes/pages/pro-popup.php" ) ;?>

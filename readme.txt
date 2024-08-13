@@ -1,18 +1,18 @@
-=== GSheetConnector for Formidable Forms ===
-
-Contributors: westerndeal, abdullah17, gsheetconnector
+=== Formidable Forms Google Sheet Connector ===
+Contributors: westerndeal, abdullah17, gsheetconnector  
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
-Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin  
+Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
+Tested up to: 6.6.1
 Requires at least: 5.6  
-Tested up to: 6.5 
 Requires PHP: 7.4  
-Stable tag: 1.0.1  
+Stable tag: 1.0.3
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
 ## Description
 
-[GSheetConnector for Formidable Forms](https://wordpress.org/plugins/gsheetconnector-formidable-forms/) is an addon plugin, of [Formidable Forms](https://wordpress.org/plugins/formidable/)! A bridge between your WordPress based Formidable Forms forms and Google Sheets.
+[GSheetConnector for Formidable Forms](https://wordpress.org/plugins/gsheetconnector-formidable-forms/) is an addon plugin, of [Formidable Forms](https://wordpress.org/plugins/formidable/)!
+A bridge between your WordPress based Formidable Forms forms and Google Sheets.
 
 ✔🚀 Quick and Simple to use WordPress Plugin.
 It's an easy-to-use WordPress plugin that quickly transfers form submissions to Google Sheets. If you're using [Formidable Forms](https://wordpress.org/plugins/formidable/) by [Strategy11 Form Builder Team](https://formidableforms.com/), you can use GSheetConnector for Formidable Forms to streamline this process. It works with both Formidable Forms Lite and PRO versions.
@@ -154,8 +154,19 @@ It is essential to understand and agree to the terms of service and privacy poli
 
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
-## Changelog
+== Changelog ==
 
-### 1.0.1
+= 1.0.3 (02-08-2024) =
+- Fixed: Google hasn’t verified this app error.
 
+= 1.0.2 (30-05-2024) =
+- Fixed: UI changes.
+
+= 1.0.1 =
+- Implemented integration process, both manual and automatic methods are now available.
+- Integrated Freemius with SDK version 2.5.10 for enhanced functionality.
+- Improved CSS responsiveness for better display across various devices.
+- Implemented other various functions related to Debug.
+
+= 1.0.0 =
 - Initial public release
