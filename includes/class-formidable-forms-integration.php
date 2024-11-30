@@ -134,13 +134,14 @@ if ( isset( $_GET['code'] ) ) {
 	        // Resolved - Google Sheet permission issues - END
 	        if ( ! empty( get_option( 'frmgsc_gs_token' ) ) && get_option( 'frmgsc_gs_token' ) !== '' ) {
 	            $google_sheet  = new GSCFRMDFORM_Lib();
-	            $email_account = $google_sheet->gsheet_print_google_account_email();
-
-
-	            if ( $email_account ) {
+	            $email_account = $google_sheet->gsheet_print_google_account_email();	
+	           if ( $email_account ) {
+					update_option( 'formidable_form_gs_auth_expired_free', 'false' );
 	                ?>
 	                <span class="connected-account"><?php printf( __( 'Connected email account: <p class="email">%s</p>', 'gsheetconnector-formidable-forms' ), esc_html( $email_account ) ); ?></span>
-	            <?php } else { ?>
+	            <?php } else {
+					update_option( 'formidable_form_gs_auth_expired_free', 'true' );
+                  ?>
 	                <p style="color: red;">
 	                    <?php esc_html_e( 'Something is wrong! Your Auth code may be incorrect or expired. Please Deactivate and Re-Authenticate with the code.', 'gsheetconnector-formidable-forms' ); ?>
 	                </p>
@@ -363,9 +364,11 @@ if ( isset( $_GET['code'] ) ) {
 					$email_account = $google_sheet->gsheet_print_google_account_email_manual();
 
 					if ( ! empty( $email_account ) ) {
+						update_option( 'formidable_form_gs_auth_expired_free', 'false' );
 						?>
 			<span class="connected-account-manual"><?php printf( __( 'Connected email account: <p class="email">%s</p>', 'gsheetconnector-formidable-forms' ), esc_html( $email_account ) ); ?></span><br><br>
-						<?php } else { ?>
+						<?php } else { 
+						update_option( 'formidable_form_gs_auth_expired_free', 'true' ); ?>
 			<p style="color:red">
 						<?php echo esc_html( __( 'Something wrong ! Your Auth code may be wrong or expired Please Deactivate and Do Re-Auth Code ', 'gsheetconnector-formidable-forms' ) ); ?>
 			</p>

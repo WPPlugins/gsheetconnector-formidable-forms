@@ -1,182 +1,191 @@
 <?php
 
-/*
- * Utilities class for formidableform google sheet connector
- * @since       1.0
- */
-
-// Exit if accessed directly
-if (!defined('ABSPATH')) {
-   exit;
-}
 /**
- * Utilities class - singleton class
+ * Utilities class for Formidable Forms Google Sheet Connector
+ *
  * @since 1.0
  */
-class frm_gsc_connector_utility {
+if ( ! defined( 'ABSPATH' ) ) {
+  exit; // Exit if accessed directly.
+}
+
+/**
+ * Utilities class - singleton class
+ *
+ * @since 1.0
+ */
+class Gscfrmdform_Connector_Utility {
+
+  /**
+   * Add Sub Menu in Formidable Forms
+   *
+   * @return singleton instance of Gscfrmdform_Connector_Utility
+   */
+  public function frm_admin_page() {
+    $current_role = $this->get_current_user_role();
+    add_submenu_page( 'formidable', __( 'Google Sheets', 'gsheetconnector-formidable-forms' ), __( 'Google Sheets', 'gsheetconnector-formidable-forms' ), $current_role, 'formidable-form-google-sheet-config', array( $this, 'formidableforms_google_sheet_config' ) );
+  }
+
+  /**
+   * Setting Page
+   */
+  public function formidableforms_google_sheet_config() {
+    include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-gs-setting-info.php';
+  }
+
+  /**
+   * Get the singleton instance of the Gscfrmdform_Connector_Utility class
+   *
+   * @return singleton instance of Gscfrmdform_Connector_Utility
+   */
+  public static function instance() {
+    static $instance = null;
+    if ( is_null( $instance ) ) {
+      $instance = new Gscfrmdform_Connector_Utility();
+    }
+    return $instance;
+  }
+
+  /**
+   * Prints message (string or array) in the debug.log file
+   *
+   * @param mixed $message
+   */
+  public function logger( $message ) {
+    if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+      if ( is_array( $message ) || is_object( $message ) ) {
+        error_log( wp_json_encode( $message ) );
+      } else {
+        error_log( $message );
+      }
+    }
+  }
 
 
   /**
-    * Add Sub Menu in FF Form
-    *
-    * @return singleton instance of frm_gsc_connector_utility
-    */
-  public function frm_admin_page() {
-    try{
-      $current_role = $this->get_current_user_role();
-      add_submenu_page('formidable', __('Google Sheets', 'gsheetconnector-formidable-forms'), __('Google Sheets', 'gsheetconnector-formidable-forms'), $current_role, 'formidable-form-google-sheet-config', array($this, 'Formidableforms_google_sheet_config'));
+   * Display error or success message in the admin section
+   *
+   * @param array $data containing type and message.
+   * @return string with HTML containing the error message
+   *
+   * @since 1.0
+   */
+  public function admin_notice( $data = array() ) {
+  // extract message and type from the $data array
+  $message   = isset( $data[ 'message' ] ) ? $data[ 'message' ] : "";
+  $message_type  = isset( $data[ 'type' ] ) ? $data[ 'type' ] : "";
+  switch ( $message_type ) {
+      case 'error':
+    $admin_notice  = '<div id="message" class="error notice is-dismissible">';
+    break;
+      case 'update':
+    $admin_notice  = '<div id="message" class="updated notice is-dismissible">';
+    break;
+      case 'update-nag':
+    $admin_notice  = '<div id="message" class="update-nag">';
+    break;
+      case 'upgrade':
+    $admin_notice  = '<div id="message" class="error notice edds-gs-upgrade is-dismissible">';
+    break;
+    case 'auth-expired-notice' :
+            $admin_notice = '<div id="message" class="error notice formidable_form-gs-auth-expired-adds is-dismissible">';
+            break;
+    default:
+    $message   = __( 'There\'s something wrong with your code...', 'gsheetconnector-formidable-forms' );
+    $admin_notice  = "<div id=\"message\" class=\"error\">\n";
+    break;
+  }
+  $admin_notice  .= "    <p>" . __( $message, 'gsheetconnector-formidable-forms' ) . "</p>\n";
+  $admin_notice  .= "</div>\n";
+  return $admin_notice;
+    }
 
-    } catch (Exception $e) {
-         $this->gs_debug_log("Something Wrong : - " . $e->getMessage());
-      } 
-   }
-
-   /**
-    * Setting Page 
-    *
-    * @return singleton instance of frm_gsc_connector_utility
-    */
-   public function Formidableforms_google_sheet_config() {
-       include( FRMDFORM_GOOGLESHEET_VERSION_PATH . "includes/pages/formidable-gs-setting-info.php" );
-   }
-   
-   /**
-    * Get the singleton instance of the frm_gsc_connector_utility class
-    *
-    * @return singleton instance of frm_gsc_connector_utility
-    */
-   public static function instance() {
-
-      static $instance = NULL;
-      if (is_null($instance)) {
-         $instance = new frm_gsc_connector_utility();
+  /**
+   * Utility function to get the current user's role
+   */
+  public function get_current_user_role() {
+    global $wp_roles;
+    foreach ( $wp_roles->role_names as $role => $name ) {
+      if ( current_user_can( $role ) ) {
+        return $role;
       }
-      return $instance;
-   }
+    }
+  }
 
-   /**
-    * Prints message (string or array) in the debug.log file
-    *
-    * @param mixed $message
-    */
-   public function logger($message) {
-      if (WP_DEBUG === true) {
-         if (is_array($message) || is_object($message)) {
-            error_log(print_r($message, true));
-         } else {
-            error_log($message);
-         }
-      }
-   }
+  /**
+   * Connected Forms function
+   */
+  public function get_forms_connected_to_formidable_forms() {
+    global $wpdb;
 
-   /**
-    * Display error or success message in the admin section
-    *
-    * @param array $data containing type and message
-    * @return string with html containing the error message
-    * 
-    * @since 1.0 initial version
-    */
-   public function admin_notice($data = array()) {
-      // extract message and type from the $data array
-      $message = isset($data['message']) ? $data['message'] : "";
-      $message_type = isset($data['type']) ? $data['type'] : "";
-      switch ($message_type) {
-         case 'error':
-            $admin_notice = '<div id="message" class="error notice is-dismissible">';
-            break;
-         case 'update':
-            $admin_notice = '<div id="message" class="updated notice is-dismissible">';
-            break;
-         case 'update-nag':
-            $admin_notice = '<div id="message" class="update-nag">';
-            break;
-         case 'upgrade':
-            $admin_notice = '<div id="message" class="error notice frmdforms-gs-upgrade is-dismissible">';
-            break;
-         default:
-            $message = __('There\'s something wrong with your code...', 'gsheetconnector-formidable-forms');
-            $admin_notice = "<div id=\"message\" class=\"error\">\n";
-            break;
-      }
+    // Check if cache exists.
+    $cached_forms = wp_cache_get( 'frm_connected_forms' );
 
-      $admin_notice .= "    <p>" . __($message, 'gsheetconnector-formidable-forms') . "</p>\n";
-      $admin_notice .= "</div>\n";
-      return $admin_notice;
-   }
+    if ( $cached_forms === false ) {
+      // Cache not found, fetch from database.
+      // phpcs:ignore
+            $query = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'postmeta AS pm WHERE pm.meta_key = "frm_entry_meta"' );
+      $cached_forms = $query;
 
-   /**
+      // Store in cache for future use.
+      wp_cache_set( 'frm_connected_forms', $cached_forms );
+    }
+
+    return $cached_forms;
+  }
+  /**
     * Utility function to get the current user's role
     *
     * @since 1.0
     */
-   public function get_current_user_role() {
-      global $wp_roles;
-      foreach ($wp_roles->role_names as $role => $name) :
-         if (current_user_can($role))
-            return $role;
-      endforeach;
-   }
-
-   public function get_forms_connected_to_formidable_forms(){
-        global $wpdb;
-        $query = $wpdb->get_results('SELECT * FROM '.$wpdb->prefix.'postmeta AS pm WHERE pm.meta_key = "frm_entry_meta"');
-        return $query;
-   }
-
-   /**
-    * Utility function to get the current user's role
-    *
-    * @since 1.0
-    */
-   public static function gs_debug_log($error) {
+   public static function frmgsc_debug_log_file($error){
       try{  
-         if( ! is_dir( FRMDFORM_GOOGLESHEET_VERSION_PATH.'logs' ) ){
-            mkdir( FRMDFORM_GOOGLESHEET_VERSION_PATH . 'logs', 0755, true );
+         if( ! is_dir( GSCFRMDFORM_VERSION_PATH.'logs' ) ){
+            mkdir( GSCFRMDFORM_VERSION_PATH . 'logs', 0755, true );
          }
       } catch (Exception $e) {
 
       }
       try{
          // check if debug log file exists or not
-        $frmlogFilePathToDelete = FRMDFORM_GOOGLESHEET_VERSION_PATH . "logs/log.txt";
+        $logFilePathToDelete = GSCFRMDFORM_VERSION_PATH . "logs/log.txt";
         // Check if the log file exists before attempting to delete
-        if (file_exists($frmlogFilePathToDelete)) {
-            unlink($frmlogFilePathToDelete);
+        if (file_exists($logFilePathToDelete)) {
+            unlink($logFilePathToDelete);
         }
          // check if debug unique log file exists or not
-         $frmexistDebugFile = get_option('frmgsc_debug_log_file');
-         if (!empty($frmexistDebugFile) && file_exists($frmexistDebugFile)) {
-         $frmlog = fopen( $frmexistDebugFile , 'a');
+         $existDebugFile = get_option('frmgsc_debug_log_file');
+         if (!empty($existDebugFile) && file_exists($existDebugFile)) {
+         $log = fopen( $existDebugFile , 'a');
          if ( is_array( $error ) ) {
-            fwrite($frmlog, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
-            fwrite( $frmlog, print_r($error, TRUE));   
+            fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
+            fwrite( $log, print_r($error, TRUE));   
          } else {
-         $result = fwrite($frmlog, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
+         $result = fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
          }
-         fclose( $frmlog );
+         fclose( $log );
             }
         else{
         // if unique log file not exists then create new file code
         // Your log content (you can customize this)
-        $frm_unique_log_content = "Log created at " . gmdate('Y-m-d H:i:s');
+        $unique_log_content = "Log created at " . date('Y-m-d H:i:s');
         // Create the log file
-          $frmlogfileName = 'log-' . uniqid() . '.txt';
+          $logfileName = 'log-' . uniqid() . '.txt';
         // Define the file path
-          $frmlogUniqueFile = FRMDFORM_GOOGLESHEET_VERSION_PATH . "logs/".$frmlogfileName;
-       if (file_put_contents($frmlogUniqueFile, $frm_unique_log_content)) {
+          $logUniqueFile = GSCFRMDFORM_VERSION_PATH . "logs/".$logfileName;
+       if (file_put_contents($logUniqueFile, $unique_log_content)) {
          // save debug unique file in table
-         update_option('frmgsc_debug_log_file', $frmlogUniqueFile);
+         update_option('frmgsc_debug_log_file', $logUniqueFile);
         // Success message
         // echo "Log file created successfully: " . $logUniqueFile;
-        $frmlog = fopen( $frmlogUniqueFile , 'a');
+        $log = fopen( $logUniqueFile , 'a');
          if ( is_array( $error ) ) {
-            fwrite($frmlog, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
-            fwrite( $frmlog, print_r($error, TRUE));   
+            fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion(), TRUE));
+            fwrite( $log, print_r($error, TRUE));   
          } else {
-         $result = fwrite($frmlog, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
+         $result = fwrite($log, print_r(date_i18n( 'j F Y H:i:s', current_time( 'timestamp' ) )." \t PHP ".phpversion()." \t $error \r\n", TRUE));
          }
-         fclose( $frmlog );
+         fclose( $log );
 
        } else {
         // Error message
@@ -187,6 +196,5 @@ class frm_gsc_connector_utility {
       } catch (Exception $e) {
          
       }
-    }
-
+    } 
 }

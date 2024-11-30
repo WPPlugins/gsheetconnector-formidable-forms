@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.3
+ * Version:      1.0.4
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -55,8 +55,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.3' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.3' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.4' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.4' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -72,7 +72,7 @@ load_plugin_textdomain( 'gsheetconnector-formidable-forms', false, basename( __D
  * include utility classes
  */
 if ( ! class_exists( 'Gscfrmdform_Connector_Utility' ) ) {
-	include GSCFRMDFORM_VERSION_ROOT . '/includes/class-frm-gsc-connector-utility.php';
+	include GSCFRMDFORM_VERSION_ROOT . '/includes/class-formidable-form-utility.php';
 	$gscfrmdform_integration = new Gscfrmdform_Connector_Utility();
 }
 
@@ -146,6 +146,9 @@ class GSCFRMDFORM_Main {
 
 		// load the js and css files.
 		add_action( 'init', array( $this, 'load_css_and_js_files' ) );
+		
+		 // load the classes
+        add_action('init', array($this, 'load_all_classes'));
 
 		// Add custom link for our plugin.
 		add_filter( 'plugin_action_links_' . GSCFRMDFORM_VERSION_BASE_NAME, array( $this, 'gscfrmdform_plugin_action_links' ) );
@@ -447,6 +450,17 @@ class GSCFRMDFORM_Main {
 		add_action( 'admin_print_styles', array( $this, 'add_css_files' ) );
 		add_action( 'admin_print_scripts', array( $this, 'add_js_files' ) );
 	}
+	
+	
+	/**
+     * Function to load all required classes
+     * @since 2.8
+     */
+    public function load_all_classes() {
+        if (!class_exists('formidable_form_gs_Connector_Adds')) {
+            include( GSCFRMDFORM_VERSION_PATH . 'includes/class-formidable-form-adds.php' );
+        }
+    }
 
 	/**
 	 * Enqueue CSS files
@@ -471,7 +485,8 @@ class GSCFRMDFORM_Main {
 		}
 
 		if ( is_admin() ) {
-			wp_enqueue_script( 'frmdform-gs-connector-notice-css', GSCFRMDFORM_VERSION_URL . 'assets/js/formidable-forms-gs-connector-notice.js', array(), GSCFRMDFORM_VERSION_VERSION, true );
+			wp_enqueue_script( 'frmdform-gs-connector-notice-js', GSCFRMDFORM_VERSION_URL . 'assets/js/formidable-forms-gs-connector-notice.js', array(), GSCFRMDFORM_VERSION_VERSION, true );
+			wp_enqueue_script('frmdform-gs-connector-adds-js', GSCFRMDFORM_VERSION_URL . 'assets/js/formidable-forms-gs-connector-adds.js', GSCFRMDFORM_VERSION_VERSION, true);
 		}
 	}
 

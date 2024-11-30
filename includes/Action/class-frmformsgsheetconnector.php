@@ -74,7 +74,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 
 	    $gsc_per = get_option('gscfrmdform_verify');
 
-	    $gsc_per_msg = 'invalid-auth';
+	    
 	    $show_setting = 0;
 	    $selected_method = '';
 

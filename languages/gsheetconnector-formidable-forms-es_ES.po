@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector Formidable Forms\n"
-"POT-Creation-Date: 2024-08-02 20:03+0530\n"
-"PO-Revision-Date: 2024-08-02 20:08+0530\n"
+"POT-Creation-Date: 2024-08-12 17:19+0530\n"
+"PO-Revision-Date: 2024-08-12 17:19+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es_ES\n"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:439
+#: gsheetconnector-formidable-forms.php:442
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
@@ -29,11 +29,11 @@ msgstr ""
 "GSheetConnector Add-on requiere que el complemento Formidable Form esté "
 "instalado y activado."
 
-#: gsheetconnector-formidable-forms.php:494
+#: gsheetconnector-formidable-forms.php:510
 msgid "Settings"
 msgstr "Ajustes"
 
-#: gsheetconnector-formidable-forms.php:623
+#: gsheetconnector-formidable-forms.php:639
 msgid "<img style='width:30px;margin-right: 10px;' src='"
 msgstr "<img style='width:30px; margen derecho: 10px;' src='"
 
@@ -117,13 +117,13 @@ msgstr ""
 "Google)"
 
 #: includes/class-formidable-forms-integration.php:42
-#: includes/class-formidable-forms-integration.php:427
+#: includes/class-formidable-forms-integration.php:430
 #: includes/pages/formidable-forms-integrate-system-info.php:75
 msgid "Save"
 msgstr "Guardar"
 
 #: includes/class-formidable-forms-integration.php:58
-#: includes/class-formidable-forms-integration.php:284
+#: includes/class-formidable-forms-integration.php:285
 msgid "Formidable Forms - "
 msgstr "Formas formidables - "
 
@@ -201,7 +201,7 @@ msgstr ""
 "autenticarse con los permisos necesarios."
 
 #: includes/class-formidable-forms-integration.php:129
-#: includes/class-formidable-forms-integration.php:352
+#: includes/class-formidable-forms-integration.php:353
 msgid "Also,"
 msgstr "Además"
 
@@ -217,13 +217,13 @@ msgstr ""
 "y verifique si \"GSheetConnector for WP Contact Forms\" aparece en "
 "Aplicaciones de terceros con acceso a la cuenta; Si es así, elimínelo."
 
-#: includes/class-formidable-forms-integration.php:142
-#: includes/class-formidable-forms-integration.php:367
+#: includes/class-formidable-forms-integration.php:141
+#: includes/class-formidable-forms-integration.php:369
 #, php-format
 msgid "Connected email account: <p class=\"email\">%s</p>"
 msgstr "Cuenta de correo electrónico conectada: <p class=\"email\">%s</p>"
 
-#: includes/class-formidable-forms-integration.php:145
+#: includes/class-formidable-forms-integration.php:146
 msgid ""
 "Something is wrong! Your Auth code may be incorrect or expired. Please "
 "Deactivate and Re-Authenticate with the code."
@@ -231,7 +231,7 @@ msgstr ""
 "¡Algo anda mal! Es posible que tu código de autenticación sea incorrecto o "
 "haya caducado. Desactive y vuelva a autenticarse con el código."
 
-#: includes/class-formidable-forms-integration.php:156
+#: includes/class-formidable-forms-integration.php:157
 msgid ""
 "We do not store any of the data from your Google account on our servers, "
 "everything is processed & stored on your server. We take your privacy "
@@ -241,62 +241,62 @@ msgstr ""
 "servidores, todo se procesa y almacena en su servidor. Nos tomamos muy en "
 "serio su privacidad y nos aseguramos de que nunca se haga un uso indebido."
 
-#: includes/class-formidable-forms-integration.php:156
+#: includes/class-formidable-forms-integration.php:157
 msgid "Learn more."
 msgstr "Leer más."
 
-#: includes/class-formidable-forms-integration.php:162
+#: includes/class-formidable-forms-integration.php:163
 msgid "Debug Log ->"
 msgstr "Registro de depuración ->"
 
-#: includes/class-formidable-forms-integration.php:163
+#: includes/class-formidable-forms-integration.php:164
 msgid "View"
 msgstr "Ver"
 
-#: includes/class-formidable-forms-integration.php:164
+#: includes/class-formidable-forms-integration.php:165
 #: includes/pages/formidable-forms-integrate-system-info.php:95
 msgid "Clear"
 msgstr "Limpiar"
 
-#: includes/class-formidable-forms-integration.php:183
+#: includes/class-formidable-forms-integration.php:184
 msgid "No errors found."
 msgstr "No se encontraron errores."
 
-#: includes/class-formidable-forms-integration.php:188
+#: includes/class-formidable-forms-integration.php:189
 msgid "No log file exists as no errors are generated"
 msgstr "No existe ningún archivo de registro, ya que no se generan errores"
 
-#: includes/class-formidable-forms-integration.php:198
-#: includes/class-formidable-forms-integration.php:502
+#: includes/class-formidable-forms-integration.php:199
+#: includes/class-formidable-forms-integration.php:505
 msgid "Next steps…"
 msgstr "Próximos pasos..."
 
-#: includes/class-formidable-forms-integration.php:208
-#: includes/class-formidable-forms-integration.php:512
+#: includes/class-formidable-forms-integration.php:209
+#: includes/class-formidable-forms-integration.php:515
 msgid "Compatibility"
 msgstr "Compatibilidad"
 
-#: includes/class-formidable-forms-integration.php:209
-#: includes/class-formidable-forms-integration.php:513
+#: includes/class-formidable-forms-integration.php:210
+#: includes/class-formidable-forms-integration.php:516
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "Compatibilidad con plugins de terceros de Formidable-Forms"
 
-#: includes/class-formidable-forms-integration.php:219
-#: includes/class-formidable-forms-integration.php:523
+#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:526
 msgid "Multi Languages"
 msgstr "Multi Idiomas"
 
-#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:221
 msgid "This plugin supports multi-languages as well"
 msgstr "¡Este plugin también es compatible con varios idiomas!"
 
-#: includes/class-formidable-forms-integration.php:230
-#: includes/class-formidable-forms-integration.php:534
+#: includes/class-formidable-forms-integration.php:231
+#: includes/class-formidable-forms-integration.php:537
 msgid "Support Wordpress multisites"
 msgstr "Soporta multisitios de Wordpress"
 
-#: includes/class-formidable-forms-integration.php:231
-#: includes/class-formidable-forms-integration.php:535
+#: includes/class-formidable-forms-integration.php:232
+#: includes/class-formidable-forms-integration.php:538
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
@@ -304,79 +304,79 @@ msgstr ""
 "Con el uso de un Multisitio, también tendrás un nuevo nivel de usuario "
 "disponible: el Super Admin."
 
-#: includes/class-formidable-forms-integration.php:242
-#: includes/class-formidable-forms-integration.php:546
+#: includes/class-formidable-forms-integration.php:243
+#: includes/class-formidable-forms-integration.php:549
 msgid "Product Support"
 msgstr "Soporte de productos"
 
-#: includes/class-formidable-forms-integration.php:250
-#: includes/class-formidable-forms-integration.php:554
+#: includes/class-formidable-forms-integration.php:251
+#: includes/class-formidable-forms-integration.php:557
 msgid "Online Documentation"
 msgstr "Documentación Online"
 
-#: includes/class-formidable-forms-integration.php:251
-#: includes/class-formidable-forms-integration.php:555
+#: includes/class-formidable-forms-integration.php:252
+#: includes/class-formidable-forms-integration.php:558
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "Comprenda todas las capacidades de Formidable-Forms GsheetConnector"
 
-#: includes/class-formidable-forms-integration.php:259
-#: includes/class-formidable-forms-integration.php:563
+#: includes/class-formidable-forms-integration.php:260
+#: includes/class-formidable-forms-integration.php:566
 msgid "Ticket Support"
 msgstr "Soporte de Tickets"
 
-#: includes/class-formidable-forms-integration.php:260
-#: includes/class-formidable-forms-integration.php:564
+#: includes/class-formidable-forms-integration.php:261
+#: includes/class-formidable-forms-integration.php:567
 msgid "Direct help from our qualified support team"
 msgstr "Ayuda directa de nuestro equipo cualificado de soporte"
 
-#: includes/class-formidable-forms-integration.php:268
-#: includes/class-formidable-forms-integration.php:572
+#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:575
 msgid "Affiliate Program"
 msgstr "Programa de Afiliados"
 
-#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:270
 msgid "Earn flat 30"
 msgstr "Gana 30 fijos"
 
-#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:270
 msgid "on every sale"
 msgstr "en cada venta"
 
-#: includes/class-formidable-forms-integration.php:285
+#: includes/class-formidable-forms-integration.php:286
 msgid "Google Sheet Integration (MANUAL)"
 msgstr "Integración de Google Sheet (MANUAL)"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:292
 msgid "Setup Instructions:"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:294
+#: includes/class-formidable-forms-integration.php:295
 msgid "Step 1: Create a new project in the"
 msgstr "Paso 1: Crear un nuevo proyecto en el archivo"
 
-#: includes/class-formidable-forms-integration.php:294
+#: includes/class-formidable-forms-integration.php:295
 msgid "Google Cloud Console"
 msgstr "Google Drive"
 
-#: includes/class-formidable-forms-integration.php:295
+#: includes/class-formidable-forms-integration.php:296
 msgid "Step 2: Enable Google Drive API and Google Sheets API in the"
 msgstr ""
 "Paso 2: Habilita la API de Google Drive y la API de Hojas de cálculo de "
 "Google en el"
 
-#: includes/class-formidable-forms-integration.php:295
+#: includes/class-formidable-forms-integration.php:296
 msgid "APIs & Services Dashboard"
 msgstr "Panel de API y servicios"
 
-#: includes/class-formidable-forms-integration.php:296
+#: includes/class-formidable-forms-integration.php:297
 msgid "Step 3: Create OAuth 2.0 Credentials by navigating to"
 msgstr "Paso 3: Crear credenciales de OAuth 2.0 navegando a"
 
-#: includes/class-formidable-forms-integration.php:296
+#: includes/class-formidable-forms-integration.php:297
 msgid "APIs & Services > Credentials"
 msgstr "API y servicios > credenciales"
 
-#: includes/class-formidable-forms-integration.php:297
+#: includes/class-formidable-forms-integration.php:298
 msgid ""
 "Step 4: Retrieve your Client ID and Client Secret, then input them in the "
 "particular textbox."
@@ -384,11 +384,11 @@ msgstr ""
 "Paso 4: Recupere su ID de cliente y secreto de cliente, luego ingréselos en "
 "el cuadro de texto en particular."
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:302
 msgid "Make sure to grant the necessary permissions as instructed."
 msgstr "Asegúrese de conceder los permisos necesarios según las instrucciones."
 
-#: includes/class-formidable-forms-integration.php:305
+#: includes/class-formidable-forms-integration.php:306
 msgid ""
 "Note: Follow the steps carefully to ensure a successful setup. If you need "
 "more help, check our"
@@ -396,19 +396,19 @@ msgstr ""
 "Nota: Siga los pasos cuidadosamente para garantizar una configuración "
 "exitosa. Si necesitas más ayuda, consulta nuestra"
 
-#: includes/class-formidable-forms-integration.php:307
+#: includes/class-formidable-forms-integration.php:308
 msgid "detailed guideline"
 msgstr "Guía detallada"
 
-#: includes/class-formidable-forms-integration.php:316
+#: includes/class-formidable-forms-integration.php:317
 msgid "Client Id"
 msgstr "Cliente ID"
 
-#: includes/class-formidable-forms-integration.php:328
+#: includes/class-formidable-forms-integration.php:329
 msgid "Client Secret"
 msgstr "Client Secret"
 
-#: includes/class-formidable-forms-integration.php:345
+#: includes/class-formidable-forms-integration.php:346
 msgid ""
 "Something went wrong! It looks you have not given the permission of Google "
 "Drive and Google Sheets from your google account.Please Deactivate Auth and "
@@ -418,11 +418,11 @@ msgstr ""
 "Sheets desde su cuenta de Google. Desactive la autenticación y vuelva a "
 "autenticarse con los permisos."
 
-#: includes/class-formidable-forms-integration.php:353
+#: includes/class-formidable-forms-integration.php:354
 msgid "Click Here "
 msgstr "Haga clic aquí "
 
-#: includes/class-formidable-forms-integration.php:354
+#: includes/class-formidable-forms-integration.php:355
 msgid ""
 "and if it displays \"GSheetConnector for WP Contact Forms\" under Third-"
 "party apps with account access then remove it."
@@ -430,7 +430,7 @@ msgstr ""
 "y si muestra \"GSheetConnector for WP Contact Forms\" en Aplicaciones de "
 "terceros con acceso a la cuenta, elimínelo."
 
-#: includes/class-formidable-forms-integration.php:370
+#: includes/class-formidable-forms-integration.php:373
 msgid ""
 "Something wrong ! Your Auth code may be wrong or expired Please Deactivate "
 "and Do Re-Auth Code "
@@ -438,27 +438,27 @@ msgstr ""
 "¡Algo anda mal! Su código de autenticación puede ser incorrecto o haber "
 "caducado Por favor, desactive y vuelva a autenticar el código "
 
-#: includes/class-formidable-forms-integration.php:401
+#: includes/class-formidable-forms-integration.php:404
 msgid "Client Token"
 msgstr "Token de cliente"
 
-#: includes/class-formidable-forms-integration.php:417
+#: includes/class-formidable-forms-integration.php:420
 msgid "Click here to generate an Authentication Token"
 msgstr "Haga clic aquí para generar un token de autenticación"
 
-#: includes/class-formidable-forms-integration.php:465
+#: includes/class-formidable-forms-integration.php:468
 msgid "Authorized Domain : "
 msgstr "Dominio Autorizado : "
 
-#: includes/class-formidable-forms-integration.php:472
+#: includes/class-formidable-forms-integration.php:475
 msgid "Authorised redirect URIs : "
 msgstr "URI de redireccionamiento autorizados: "
 
-#: includes/class-formidable-forms-integration.php:524
+#: includes/class-formidable-forms-integration.php:527
 msgid "This plugin supports multi-languages as well!"
 msgstr "¡Este plugin también es compatible con varios idiomas!"
 
-#: includes/class-formidable-forms-integration.php:573
+#: includes/class-formidable-forms-integration.php:576
 #, php-format
 msgid "Earn flat 30% on every sale!"
 msgstr ""

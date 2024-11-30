@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector Formidable Forms\n"
-"POT-Creation-Date: 2024-08-02 20:10+0530\n"
-"PO-Revision-Date: 2024-08-02 20:12+0530\n"
+"POT-Creation-Date: 2024-08-12 17:19+0530\n"
+"PO-Revision-Date: 2024-08-12 17:20+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -21,17 +21,17 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:439
+#: gsheetconnector-formidable-forms.php:442
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
 msgstr "GSheetConnector Add-on 需要安装并激活 Formidable Form 插件。"
 
-#: gsheetconnector-formidable-forms.php:494
+#: gsheetconnector-formidable-forms.php:510
 msgid "Settings"
 msgstr "设置"
 
-#: gsheetconnector-formidable-forms.php:623
+#: gsheetconnector-formidable-forms.php:639
 msgid "<img style='width:30px;margin-right: 10px;' src='"
 msgstr "<img style='width：30px;右边距：10px;' src='"
 
@@ -107,13 +107,13 @@ msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr "使用现有客户端/密钥（自动 Google API 配置）"
 
 #: includes/class-formidable-forms-integration.php:42
-#: includes/class-formidable-forms-integration.php:427
+#: includes/class-formidable-forms-integration.php:430
 #: includes/pages/formidable-forms-integrate-system-info.php:75
 msgid "Save"
 msgstr "保存"
 
 #: includes/class-formidable-forms-integration.php:58
-#: includes/class-formidable-forms-integration.php:284
+#: includes/class-formidable-forms-integration.php:285
 msgid "Formidable Forms - "
 msgstr "强大的形式 -"
 
@@ -186,7 +186,7 @@ msgstr ""
 "限。请停用身份验证并使用所需权限重新进行身份验证。"
 
 #: includes/class-formidable-forms-integration.php:129
-#: includes/class-formidable-forms-integration.php:352
+#: includes/class-formidable-forms-integration.php:353
 msgid "Also,"
 msgstr "还，   "
 
@@ -202,20 +202,20 @@ msgstr ""
 "如果它在具有帐户访问权限的第三方应用程序下显示“GSheetConnector for WP "
 "Contact Forms”，则将其删除。"
 
-#: includes/class-formidable-forms-integration.php:142
-#: includes/class-formidable-forms-integration.php:367
+#: includes/class-formidable-forms-integration.php:141
+#: includes/class-formidable-forms-integration.php:369
 #, php-format
 msgid "Connected email account: <p class=\"email\">%s</p>"
 msgstr "已连接的电子邮件帐户： <p class=\"email\">%s</p>"
 
-#: includes/class-formidable-forms-integration.php:145
+#: includes/class-formidable-forms-integration.php:146
 msgid ""
 "Something is wrong! Your Auth code may be incorrect or expired. Please "
 "Deactivate and Re-Authenticate with the code."
 msgstr ""
 "出事了！您的授权码可能不正确或已过期。请停用并使用代码重新进行身份验证。"
 
-#: includes/class-formidable-forms-integration.php:156
+#: includes/class-formidable-forms-integration.php:157
 msgid ""
 "We do not store any of the data from your Google account on our servers, "
 "everything is processed & stored on your server. We take your privacy "
@@ -224,167 +224,167 @@ msgstr ""
 "我们不会将您的Google帐户中的任何数据存储在我们的服务器上，所有内容都经过处理"
 "并存储在您的服务器上。我们非常重视您的隐私，并确保它永远不会被滥用。"
 
-#: includes/class-formidable-forms-integration.php:156
+#: includes/class-formidable-forms-integration.php:157
 msgid "Learn more."
 msgstr "了解更多。"
 
-#: includes/class-formidable-forms-integration.php:162
+#: includes/class-formidable-forms-integration.php:163
 msgid "Debug Log ->"
 msgstr "调试日志 ->"
 
-#: includes/class-formidable-forms-integration.php:163
+#: includes/class-formidable-forms-integration.php:164
 msgid "View"
 msgstr "查看"
 
-#: includes/class-formidable-forms-integration.php:164
+#: includes/class-formidable-forms-integration.php:165
 #: includes/pages/formidable-forms-integrate-system-info.php:95
 msgid "Clear"
 msgstr "清除"
 
-#: includes/class-formidable-forms-integration.php:183
+#: includes/class-formidable-forms-integration.php:184
 msgid "No errors found."
 msgstr "没有发现错误."
 
-#: includes/class-formidable-forms-integration.php:188
+#: includes/class-formidable-forms-integration.php:189
 msgid "No log file exists as no errors are generated"
 msgstr "不存在日志文件，因为不会生成任何错误"
 
-#: includes/class-formidable-forms-integration.php:198
-#: includes/class-formidable-forms-integration.php:502
+#: includes/class-formidable-forms-integration.php:199
+#: includes/class-formidable-forms-integration.php:505
 msgid "Next steps…"
 msgstr "后续步骤..."
 
-#: includes/class-formidable-forms-integration.php:208
-#: includes/class-formidable-forms-integration.php:512
+#: includes/class-formidable-forms-integration.php:209
+#: includes/class-formidable-forms-integration.php:515
 msgid "Compatibility"
 msgstr "兼容性"
 
-#: includes/class-formidable-forms-integration.php:209
-#: includes/class-formidable-forms-integration.php:513
+#: includes/class-formidable-forms-integration.php:210
+#: includes/class-formidable-forms-integration.php:516
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "与 Formidable-Forms 第三方插件的兼容性"
 
-#: includes/class-formidable-forms-integration.php:219
-#: includes/class-formidable-forms-integration.php:523
+#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:526
 msgid "Multi Languages"
 msgstr "多语言"
 
-#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:221
 msgid "This plugin supports multi-languages as well"
 msgstr "这个插件也支持多种语言！"
 
-#: includes/class-formidable-forms-integration.php:230
-#: includes/class-formidable-forms-integration.php:534
+#: includes/class-formidable-forms-integration.php:231
+#: includes/class-formidable-forms-integration.php:537
 msgid "Support Wordpress multisites"
 msgstr "支持Wordpress多站点"
 
-#: includes/class-formidable-forms-integration.php:231
-#: includes/class-formidable-forms-integration.php:535
+#: includes/class-formidable-forms-integration.php:232
+#: includes/class-formidable-forms-integration.php:538
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
 msgstr "通过使用多站点，您还将拥有一个新的用户可用级别：超级管理员。"
 
-#: includes/class-formidable-forms-integration.php:242
-#: includes/class-formidable-forms-integration.php:546
+#: includes/class-formidable-forms-integration.php:243
+#: includes/class-formidable-forms-integration.php:549
 msgid "Product Support"
 msgstr "产品支持"
 
-#: includes/class-formidable-forms-integration.php:250
-#: includes/class-formidable-forms-integration.php:554
+#: includes/class-formidable-forms-integration.php:251
+#: includes/class-formidable-forms-integration.php:557
 msgid "Online Documentation"
 msgstr "在线文档"
 
-#: includes/class-formidable-forms-integration.php:251
-#: includes/class-formidable-forms-integration.php:555
+#: includes/class-formidable-forms-integration.php:252
+#: includes/class-formidable-forms-integration.php:558
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "了解 Formidable-Forms GsheetConnector 的所有功能"
 
-#: includes/class-formidable-forms-integration.php:259
-#: includes/class-formidable-forms-integration.php:563
+#: includes/class-formidable-forms-integration.php:260
+#: includes/class-formidable-forms-integration.php:566
 msgid "Ticket Support"
 msgstr "购买支持"
 
-#: includes/class-formidable-forms-integration.php:260
-#: includes/class-formidable-forms-integration.php:564
+#: includes/class-formidable-forms-integration.php:261
+#: includes/class-formidable-forms-integration.php:567
 msgid "Direct help from our qualified support team"
 msgstr "官方专业团队为您直接提供帮助"
 
-#: includes/class-formidable-forms-integration.php:268
-#: includes/class-formidable-forms-integration.php:572
+#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:575
 msgid "Affiliate Program"
 msgstr "联盟计划"
 
-#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:270
 msgid "Earn flat 30"
 msgstr "赚取固定 30"
 
-#: includes/class-formidable-forms-integration.php:269
+#: includes/class-formidable-forms-integration.php:270
 msgid "on every sale"
 msgstr "在每笔销售中"
 
-#: includes/class-formidable-forms-integration.php:285
+#: includes/class-formidable-forms-integration.php:286
 msgid "Google Sheet Integration (MANUAL)"
 msgstr "Google Sheet 集成（手动）"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:292
 msgid "Setup Instructions:"
 msgstr "设置说明："
 
-#: includes/class-formidable-forms-integration.php:294
+#: includes/class-formidable-forms-integration.php:295
 msgid "Step 1: Create a new project in the"
 msgstr "第 1 步：在"
 
-#: includes/class-formidable-forms-integration.php:294
+#: includes/class-formidable-forms-integration.php:295
 msgid "Google Cloud Console"
 msgstr "Google云端控制台"
 
-#: includes/class-formidable-forms-integration.php:295
+#: includes/class-formidable-forms-integration.php:296
 msgid "Step 2: Enable Google Drive API and Google Sheets API in the"
 msgstr "第 2 步：在"
 
-#: includes/class-formidable-forms-integration.php:295
+#: includes/class-formidable-forms-integration.php:296
 msgid "APIs & Services Dashboard"
 msgstr "API 和服务仪表板"
 
-#: includes/class-formidable-forms-integration.php:296
+#: includes/class-formidable-forms-integration.php:297
 msgid "Step 3: Create OAuth 2.0 Credentials by navigating to"
 msgstr "步骤 3：通过导航到创建 OAuth 2.0 凭据"
 
-#: includes/class-formidable-forms-integration.php:296
+#: includes/class-formidable-forms-integration.php:297
 msgid "APIs & Services > Credentials"
 msgstr "API & Services > 凭证"
 
-#: includes/class-formidable-forms-integration.php:297
+#: includes/class-formidable-forms-integration.php:298
 msgid ""
 "Step 4: Retrieve your Client ID and Client Secret, then input them in the "
 "particular textbox."
 msgstr "第 4 步：检索您的客户端 ID 和客户端密钥，然后在特定文本框中输入它们。"
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:302
 msgid "Make sure to grant the necessary permissions as instructed."
 msgstr "请确保按照指示授予必要的权限。"
 
-#: includes/class-formidable-forms-integration.php:305
+#: includes/class-formidable-forms-integration.php:306
 msgid ""
 "Note: Follow the steps carefully to ensure a successful setup. If you need "
 "more help, check our"
 msgstr ""
 "注意：请仔细按照步骤操作，以确保设置成功。如果您需要更多帮助，请查看我们的"
 
-#: includes/class-formidable-forms-integration.php:307
+#: includes/class-formidable-forms-integration.php:308
 msgid "detailed guideline"
 msgstr "详细指南"
 
-#: includes/class-formidable-forms-integration.php:316
+#: includes/class-formidable-forms-integration.php:317
 msgid "Client Id"
 msgstr "客户端ID"
 
-#: includes/class-formidable-forms-integration.php:328
+#: includes/class-formidable-forms-integration.php:329
 msgid "Client Secret"
 msgstr "客户端密钥"
 
-#: includes/class-formidable-forms-integration.php:345
+#: includes/class-formidable-forms-integration.php:346
 msgid ""
 "Something went wrong! It looks you have not given the permission of Google "
 "Drive and Google Sheets from your google account.Please Deactivate Auth and "
@@ -393,11 +393,11 @@ msgstr ""
 "出了点问题！看起来您没有从您的 Google 帐户中获得 Google Drive 和 Google 表格"
 "的许可。请停用身份验证，然后使用权限重新进行身份验证。"
 
-#: includes/class-formidable-forms-integration.php:353
+#: includes/class-formidable-forms-integration.php:354
 msgid "Click Here "
 msgstr "点击这里 "
 
-#: includes/class-formidable-forms-integration.php:354
+#: includes/class-formidable-forms-integration.php:355
 msgid ""
 "and if it displays \"GSheetConnector for WP Contact Forms\" under Third-"
 "party apps with account access then remove it."
@@ -405,33 +405,33 @@ msgstr ""
 "如果它在具有帐户访问权限的第三方应用程序下显示“GSheetConnector for WP "
 "Contact Forms”，则将其删除。"
 
-#: includes/class-formidable-forms-integration.php:370
+#: includes/class-formidable-forms-integration.php:373
 msgid ""
 "Something wrong ! Your Auth code may be wrong or expired Please Deactivate "
 "and Do Re-Auth Code "
 msgstr "出了点问题！您的授权码可能错误或已过期 请停用并重新执行授权码 "
 
-#: includes/class-formidable-forms-integration.php:401
+#: includes/class-formidable-forms-integration.php:404
 msgid "Client Token"
 msgstr "客户令牌"
 
-#: includes/class-formidable-forms-integration.php:417
+#: includes/class-formidable-forms-integration.php:420
 msgid "Click here to generate an Authentication Token"
 msgstr "单击此处生成身份验证令牌"
 
-#: includes/class-formidable-forms-integration.php:465
+#: includes/class-formidable-forms-integration.php:468
 msgid "Authorized Domain : "
 msgstr "授权域： "
 
-#: includes/class-formidable-forms-integration.php:472
+#: includes/class-formidable-forms-integration.php:475
 msgid "Authorised redirect URIs : "
 msgstr "授权的重定向URI： "
 
-#: includes/class-formidable-forms-integration.php:524
+#: includes/class-formidable-forms-integration.php:527
 msgid "This plugin supports multi-languages as well!"
 msgstr "这个插件也支持多种语言！"
 
-#: includes/class-formidable-forms-integration.php:573
+#: includes/class-formidable-forms-integration.php:576
 #, php-format
 msgid "Earn flat 30% on every sale!"
 msgstr "每次销售赚30% o平！"

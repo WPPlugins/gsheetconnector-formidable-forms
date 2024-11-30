@@ -5,7 +5,7 @@ Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google
 Tested up to: 6.6.1
 Requires at least: 5.6  
 Requires PHP: 7.4  
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -155,6 +155,9 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.0.4 (13-08-2024) =
+- Added: Display a notification when authentication expires.
 
 = 1.0.3 (02-08-2024) =
 - Fixed: Google hasn’t verified this app error.
