@@ -449,6 +449,58 @@ class GSCFRMDFORM_Lib {
 		}
 	}
 
+	public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true) {
+	    try {
+	        $client = self::getInstance();
+	        $service = new Google_Service_Sheets($client);
+	        $work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
+
+	        if (!empty($work_sheets) && !empty($data)) {
+	            foreach ($work_sheets as $sheet) {
+	                $properties = $sheet->getProperties();
+	                $sheet_id = $properties->getSheetId();
+	                $worksheet_id = $this->getWorkTabId();
+
+	                if ($sheet_id == $worksheet_id) {
+	                    // Fetch headers
+	                    $worksheetCell = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title . '!1:1');
+	                    $insert_data = [];
+
+	                    // Debugging headers
+	                    error_log('Headers in Google Sheet: ' . print_r($worksheetCell->values[0], true));
+
+	                    if (isset($worksheetCell->values[0])) {
+	                        $headers = $worksheetCell->values[0];
+
+	                        // Map the $data to the headers
+	                        foreach ($headers as $header) {
+	                            // Use the header as the key to find the corresponding value
+	                            $insert_data[] = isset($data[$header]) ? $data[$header] : '';
+	                        }
+	                    } else {
+	                        error_log('No headers found in the first row of the sheet.');
+	                        return;
+	                    }
+
+	                    // Append data to the sheet
+	                    $valueRange = new Google_Service_Sheets_ValueRange();
+	                    $valueRange->setValues([$insert_data]);
+
+	                    $conf = ['valueInputOption' => 'USER_ENTERED'];
+	                    $response = $service->spreadsheets_values->append($spreadsheet_id, $sheet_title . '!A1', $valueRange, $conf);
+
+	                    // Debug the response
+	                    error_log('Append response: ' . print_r($response, true));
+	                }
+	            }
+	        }
+	    } catch (Exception $e) {
+	        error_log("Error appending data to Google Sheets: " . $e->getMessage());
+	        return null;
+	    }
+	}
+
+
 	/**
 	 * Get a list of available Google Sheets.
 	 *

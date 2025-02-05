@@ -2,10 +2,10 @@
 Contributors: westerndeal, abdullah17, gsheetconnector  
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
-Tested up to: 6.6.1
+Tested up to: 6.7.1
 Requires at least: 5.6  
 Requires PHP: 7.4  
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -155,6 +155,11 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.0.5 (30-11-2024) =
+- Feed Feature Mechanism: Streamlined the process to easily send form data with the help of feed configuration.
+- Pro Feature Showcase: Added a dedicated section to highlight Pro features.
+- UI Enhancements: Implemented minor UI changes for improved user experience.
 
 = 1.0.4 (13-08-2024) =
 - Added: Display a notification when authentication expires.

@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.4
+ * Version:      1.0.5
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -55,8 +55,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.4' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.4' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.5' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.5' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -155,6 +155,178 @@ class GSCFRMDFORM_Main {
 
 		// For register action in FF form.
 		add_filter( 'frm_registered_form_actions', array( $this, 'gscfrmdform_register_actions' ) );
+
+		// Add Feed
+        add_action( 'wp_ajax_save_formidable_feed', array($this, 'save_formidable_feed') );
+
+        // Delete Feed
+        add_action('wp_ajax_delete_feed',  array($this, 'delete_feed') );
+
+        // form feed settings sheet details save in table
+        add_action( 'admin_init', array($this,'execute_post_data'));
+        add_action('admin_notices', array($this, 'formidable_success_notice'));
+
+        add_filter( 'plugin_action_links_' . GSCFRMDFORM_VERSION_BASE_NAME, [ $this, 'plugin_action_links' ] );
+	}
+
+	/**
+	 * Plugin action links.
+	 *
+	 * Adds action links to the plugin list table
+	 *
+	 * Fired by `plugin_action_links` filter.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param array $links An array of plugin action links.
+	 *
+	 * @return array An array of plugin action links.
+	 */
+	public function plugin_action_links( $links ) {
+	    // Define the text for the "Get Pro" link
+	    $go_pro_text = esc_html__( 'Get Formidable Pro', 'elementor' );
+
+	    // Check if the Pro version of the plugin is installed and activated
+	    if ( is_plugin_active( 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php' ) ) {
+	        // If Pro version is active, return the links without adding the "Get Pro" link
+	        return $links;
+	    }
+
+	    // Add the action link to the plugin page with green color styling
+	    $links['go_pro'] = sprintf( 
+	        '<a href="%s" target="_blank" class="gsheetconnector-pro-link" style="color: green; font-weight: bold;">%s</a>', 
+	        esc_url( 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro' ), 
+	        $go_pro_text 
+	    );
+
+	    return $links;
+	}
+
+    /**
+     * Save feed settings in the database.
+     *
+     * @since 1.0.0
+     */
+    public function execute_post_data() {
+        try {
+            if (isset($_POST['execute-edit-feed-formidable'])) {
+                // Nonce check
+                if (!wp_verify_nonce($_POST['gs-ajax-nonce'], 'gs-ajax-nonce')) {
+                    wp_die('Invalid nonce'); // Die with an error message if nonce fails verification
+                }
+
+                // Check if the user is logged in and has permissions to edit feeds
+                if (!is_user_logged_in() || !current_user_can('edit_posts')) {
+                    echo 'You do not have permission to edit feeds.';
+                    exit;
+                }
+
+                // Get the feed ID and form ID from the form
+                $feed_id = isset($_POST['feed_id']) ? sanitize_text_field($_POST['feed_id']) : "";
+                $form_id = isset($_POST['form_id']) ? sanitize_text_field($_POST['form_id']) : "";
+
+                // Get custom sheet name and tab name as per manual checkbox selection
+                $sheet_name_custom = isset($_POST['formidable-gs']['sheet-name-custom']) ? stripslashes($_POST['formidable-gs']['sheet-name-custom']) : "";
+                $tab_name_custom = isset($_POST['formidable-gs']['sheet-tab-name-custom']) ? stripslashes($_POST['formidable-gs']['sheet-tab-name-custom']) : "";
+                $sheet_id_custom = isset($_POST['formidable-gs']['sheet-id-custom']) ? $_POST['formidable-gs']['sheet-id-custom'] : "";
+                $tab_id_custom = isset($_POST['formidable-gs']['tab-id-custom']) ? $_POST['formidable-gs']['tab-id-custom'] : "";
+
+                // Update the feed data in the database
+                if ($feed_id !== "" && $sheet_name_custom !== "" && $sheet_id_custom !== "" && $tab_name_custom !== "" && $tab_id_custom !== "") {
+                    $meta_key = 'gscfrm_form_feeds_sheet_settings';
+                    $meta_value = array(
+                        'sheet-name' => $sheet_name_custom,
+                        'sheet-id' => $sheet_id_custom,
+                        'sheet-tab-name' => $tab_name_custom,
+                        'tab-id' => $tab_id_custom,
+                    );
+
+                    update_post_meta($feed_id, $meta_key, $meta_value);
+
+                    $success_message = __('Settings saved successfully.', 'gsheetconnector-formidable-forms');
+                }
+            }
+        } catch (Exception $e) {
+            throw new LogicException("Error saving feed: " . $e->getMessage());
+        }
+    }
+
+    /**
+     * Display a success message in the admin notices area.
+     *
+     * @since 1.0.0
+     */
+    public function formidable_success_notice() {
+        try {
+            $success_msg = get_transient('gs_formidable_success_message');
+            if ($success_msg) {
+                echo '<div class="notice notice-success is-dismissible"><p>' . esc_html($success_msg) . '</p></div>';
+                delete_transient('gs_formidable_success_message'); // Clear the transient after displaying
+            }
+        } catch (Exception $e) {
+            Gscfrmdform_Connector_Utility::frmgs_debug_log($e->getMessage());
+        }
+    }
+
+	// Add Feed Name Function
+    public function save_formidable_feed(){
+        
+        // nonce checksave_avadaforms_gs_settings
+        check_ajax_referer( 'gs-ajax-nonce', 'security' );
+
+        /* sanitize incoming data */
+        $feedName = sanitize_text_field( $_POST['feed_name'] );
+        $formidableForms = sanitize_text_field( $_POST['formidableForms'] );
+
+        $message ='';
+        if(isset($feedName) && isset($formidableForms) && !empty($feedName) && !empty($formidableForms)){
+            /*check same name feed exist or not */
+            $feed_check = get_post_meta($_POST['formidableForms'], $_POST['feed_name'], 'gscfrm_form_feeds');
+             
+            if(empty($feed_check)){
+                update_post_meta($_POST['formidableForms'], $_POST['feed_name'], 'gscfrm_form_feeds');
+            $message .='Feed has been successfully created.';
+                                  
+            }else{
+               $message .='Feed name already exists in the list, Please enter unique name of feed.';
+            }
+            wp_send_json_success($message);  
+        }
+    }
+
+    /**
+     * Deleting Feed.
+     *
+     * @since 1.0.0
+     */
+    public function delete_feed() {
+	    try {
+	        check_ajax_referer('gs-ajax-nonce', 'security');
+	        
+	        // Ensure feed_id exists in the POST data
+	        if (isset($_POST['feed_id'])) {
+	            $feedId = intval($_POST['feed_id']);
+	            
+	            if ($feedId) {
+	                // Delete the metadata associated with the feed
+	                $deleted = delete_metadata('post', $feedId, 'gscfrm_form_feeds');
+	                $deleted1 = delete_metadata_by_mid('post', $feedId);
+
+	                if ($deleted1) {
+	                    echo 'success';
+	                } else {
+	                    echo 'error';
+	                }
+	            }
+	        } else {
+	            echo 'No feed_id provided';
+	        }
+	        
+	        wp_die();
+	    } catch (Exception $e) {
+	        Gscfrmdform_Connector_Utility::frmgsc_debug_log_file($e->getMessage());
+	    }
 	}
 
 	 /**
@@ -1012,7 +1184,86 @@ class gscfrmdform_onsubmit_data {
 	 */
 	public function __construct() {
 		add_action( 'frm_after_create_entry', array( $this, 'send_form_fields_to_google_sheets' ), 30, 2 );
+
+		// for feed
+		add_action( 'frm_after_create_entry', array( $this, 'send_form_fields_to_google_sheets_feed' ), 30, 2 );
 	}
+
+	public function send_form_fields_to_google_sheets_feed($entry_id, $form_id) { 
+	    global $wpdb;
+	    $table = $wpdb->prefix . 'postmeta';
+	    
+	    // Fetch feeds based on the form ID
+	    $feeds = $wpdb->get_results("SELECT * FROM $table WHERE meta_value = 'gscfrm_form_feeds' AND `post_id` = $form_id");
+
+	    if (empty($feeds)) {
+	        error_log("No feeds found for Form ID: $form_id");
+	        return; // Exit early if no feeds found
+	    }
+	    
+	    $spreadsheetData = [];
+	    foreach ($feeds as $feed) {
+	        $feed_id = $feed->meta_id;
+
+	        $spreadsheetDataRaw = get_post_meta($feed_id, 'gscfrm_form_feeds_sheet_settings', true);
+	        $spreadsheetData = maybe_unserialize($spreadsheetDataRaw);
+
+	        // error_log("spreadsheetData fetched: " . print_r($spreadsheetData, true));
+	    }
+
+	    // Get all fields associated with the form
+	    $fields = FrmField::getAll();
+	    $field_ids = [];
+
+	    foreach ($fields as $field) {
+	        if ($field->form_id == $form_id) {
+	            $field_ids[$field->name] = $field->id;
+	        }
+	    }
+
+	    // Retrieve meta values for the submitted entry
+	    $data = [];
+	    foreach ($field_ids as $field_name => $field_id) {
+	        $meta_value = FrmEntryMeta::get_entry_meta_by_field($entry_id, $field_id);
+	        // error_log("Field ID: $field_id, Meta value: " . print_r($meta_value, true));
+
+	        // Ensure data is associative and mapped correctly
+	        if (is_array($meta_value)) {
+	            $data[$field_name] = implode(',', array_map('esc_url', $meta_value)); // Handle file fields
+	        } else {
+	            $data[$field_name] = esc_html($meta_value);
+	        }
+	    }
+
+	    // error_log("Processed data for Google Sheets: " . print_r($data, true));
+
+	    // Extract Google Sheets configuration
+	    $spreadsheet_id = esc_attr($spreadsheetData['sheet-id'] ?? '');
+	    $tab_name = esc_attr($spreadsheetData['sheet-tab-name'] ?? '');
+	    $tab_id = esc_attr($spreadsheetData['tab-id'] ?? '');
+
+	    // error_log("Spreadsheet ID: $spreadsheet_id");
+	    // error_log("Tab Name: $tab_name");
+	    // error_log("Tab ID: $tab_id");
+
+	    if ($spreadsheet_id && $tab_name && $tab_id) {
+	        try {
+	            include_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
+	            $doc = new GSCFRMDFORM_Lib();
+	            $doc->auth();
+	            $doc->setSpreadsheetId($spreadsheet_id);
+	            $doc->setWorkTabId($tab_id);
+
+	            $doc->add_row_feed($spreadsheet_id, $tab_name, $data, false);
+	            error_log("Data successfully sent to Google Sheets for feed ID: $feed_id");
+	        } catch (Exception $e) {
+	            error_log("Error sending data to Google Sheets for feed ID: $feed_id. " . $e->getMessage());
+	        }
+	    } else {
+	        error_log("Missing spreadsheet configuration for feed ID: $feed_id");
+	    }
+	}
+
 
 	/**
 	 * Sends form fields to Google Sheets after a Formidable Forms entry is created.

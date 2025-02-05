@@ -2,6 +2,7 @@
 
    <div class="gsheetconnector-addons-list">
 	<div class="gsheetconnector-list-item highlight"> 
+        <span class="new"><?php _e('Upgrade', 'gsheetconnector-formidable-forms'); ?></span>
     <div class="addon-item-header"> 
             <a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/" target="_blank">
                 <img src="https://ps.w.org/gsheetconnector-formidable-forms/assets/icon-256x256.png?rev=3038997" alt="<?php _e('logo', 'gsheetconnector-formidable-forms'); ?>">
@@ -16,23 +17,23 @@
       </div> <!-- header meta #end-->
     </div>  <!-- items- header #end -->
     
-    <div class="addon-item-footer"> <span class="addon-badge"><?php _e('Free', 'gsheetconnector-formidable-forms'); ?></span> 
+    <div class="addon-item-footer"> <span class="addon-badge"><?php _e('PRO', 'gsheetconnector-formidable-forms'); ?></span> 
         
         <div class="button-bar">
-        <a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/" target="_blank" class="button button-free"><?php _e('Download', 'gsheetconnector-formidable-forms'); ?></a>
+        <a href="https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro" target="_blank" class="button button-free"><?php _e('Upgrade Now', 'gsheetconnector-formidable-forms'); ?></a>
         </div> <!-- button bar-->
     </div>
 </div> <!-- addons #end --> 
 	
 	<div class="gsheetconnector-list-item "> 
-		<?php /*?><span class="new"><?php _e('Upgrade', 'gsheetconnector-formidable-forms'); ?></span><?php */?>
+		
     <div class="addon-item-header"> 
-            <a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/" target="_blank">
+            <a href="https://wordpress.org/plugins/gsheetconnector-forminator/" target="_blank">
                 <img src="https://ps.w.org/gsheetconnector-forminator/assets/icon-128x128.png?rev=3040164'); ?>">
             </a>
       <div class="addon-item-header-meta">
         <div class="addon-item-meta-title"> 
-            <a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/" title="<?php _e('Learn more', 'gsheetconnector-formidable-forms'); ?>" target="_blank" class="addon-link"><?php _e('GSheetConnector for Forminator Forms', 'gsheetconnector-formidable-forms'); ?></a> 
+            <a href="https://wordpress.org/plugins/gsheetconnector-forminator/" title="<?php _e('Learn more', 'gsheetconnector-formidable-forms'); ?>" target="_blank" class="addon-link"><?php _e('GSheetConnector for Forminator Forms', 'gsheetconnector-formidable-forms'); ?></a> 
         </div> <!-- meta-title #end -->
         <div class="addon-item-header-meta-excerpt"> 
                 <?php _e('GSheetConnector for Forminator Forms is an addon plugin, A bridge between your WordPress based Forminator Forms forms and Google Sheets.', 'gsheetconnector-formidable-forms'); ?>
@@ -40,10 +41,11 @@
       </div> <!-- header meta #end-->
     </div>  <!-- items- header #end -->
     
-    <div class="addon-item-footer"> <span class="addon-badge"><?php _e('Free', 'gsheetconnector-formidable-forms'); ?></span> 
+    <div class="addon-item-footer"> <span class="addon-badge"><?php _e('PRO', 'gsheetconnector-formidable-forms'); ?></span> 
         
         <div class="button-bar">
-        <a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/" target="_blank" class="button button-free"><?php _e('Download', 'gsheetconnector-formidable-forms'); ?></a>
+        <a href="https://wordpress.org/plugins/gsheetconnector-forminator/" target="_blank" class="button button-free"><?php _e('Download', 'gsheetconnector-formidable-forms'); ?></a>
+         <a href="https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro" target="_blank" class="button button-secondary"><?php _e('Buy Now', 'gsheetconnector-formidable-forms'); ?></a>
         </div> <!-- button bar-->
     </div>
 </div> <!-- addons #end --> 

@@ -8,7 +8,7 @@
     <i class="fa fa-lock popup-icon" aria-hidden="true"></i>
 	<h2><?php echo esc_html( __( 'GSheetConnector for Formidable PRO Features', 'gsheetconnector-formidable-forms' ) ); ?></h2>
 	<p><?php echo __('This features is available in the PRO version of the plugin. To <strong>Enable the options Upgrade to the PRO</strong> version to unlock all these awesome features.', 'gsheetconnector-formidable-forms'); ?></p>
-    <a href="https://www.gsheetconnector.com/woocommerce-google-sheet-connector-pro" target="_blank" class="popup-btn-normal">
+    <a href="https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro" target="_blank" class="popup-btn-normal">
 	<?php echo esc_html( __( 'Upgrade To PRO', 'gsheetconnector-formidable-forms' ) ); ?></a>
     </div>
     

@@ -161,28 +161,7 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
     });
 
     /* drop down event for Google API */
-       if(jQuery("#gscfrmdform_manual_setting").val() == '1')
-       {
-          jQuery("#gscfrmdform_dro_option").val('gscfrmdform_manual');
-          jQuery(".api_manual_setting_gscfrmdfrm").show();
-          jQuery(".api_existing_setting_gscfrmdfrm").hide();
-       }else{
-          jQuery("#gscfrmdform_dro_option").val('gscfrmdform_existing');
-          jQuery(".api_manual_setting_gscfrmdfrm").hide();
-          jQuery(".api_existing_setting_gscfrmdfrm").show();
-       }
-       jQuery(document).on('change', '#gscfrmdform_dro_option', function () {
-              //alert(jQuery('option:selected', jQuery(this)).val());
-              var option = jQuery('option:selected', jQuery(this)).val();
-              if(option == "gscfrmdform_manual")
-              {
-                jQuery(".api_manual_setting_gscfrmdfrm").show();
-                jQuery(".api_existing_setting_gscfrmdfrm").hide();
-              }else{
-                jQuery(".api_manual_setting_gscfrmdfrm").hide();
-                jQuery(".api_existing_setting_gscfrmdfrm").show();
-              }  
-       });
+       
        /* drop down event for Google API */
 
 
@@ -248,17 +227,17 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
     /**
      * Clear debug
      */
-      jQuery(document).on('click', '.debug-clear-kk', function () {
-         jQuery( ".clear-loading-sign-gscfrmdform" ).addClass( "loading" );
-         var data = {
-            action: 'gscfrmd_forms_clear_logs',
-            security: jQuery('#gs-ajax-nonce').val()
-         };
-         jQuery.post(ajaxurl, data, function (response ) {
-             if (response == -1) {
+    jQuery(document).on('click', '.debug-clear-kk', function () {
+    jQuery( ".clear-loading-sign-gscfrmdform" ).addClass( "loading" );
+    var data = {
+        action: 'gscfrmd_forms_clear_logs',
+        security: jQuery('#gs-ajax-nonce').val()
+    };
+        jQuery.post(ajaxurl, data, function (response ) {
+            if (response == -1) {
                 return false; // Invalid nonce
-             }
-             var clear_msg = response.data;
+            }
+            var clear_msg = response.data;
             if( response.success ) { 
                jQuery( ".clear-loading-sign-gscfrmdform" ).removeClass( "loading" );
                jQuery( "#gscfrmdform-validation-message" ).empty();
@@ -267,27 +246,85 @@ jQuery(document).on('click', '#gscfrmdform-deactivate-auth', function (event) {
                      location.reload();
                  }, 1000);
             }
-         });
-      });
+        });
+    }); 
 
-      /**
-      * verify the api code for manual setup
-      * @since 1.0
-      */
-     jQuery(document).on('click', '#save-method-api-gscfrmdform', function (event) {
-         event.preventDefault();
-         jQuery(".loading-sign-gscfrmdform-method-api").addClass("loading");
-         var method_api_gscfrmdform = jQuery("#gscfrmdform_dro_option").val();
-         var data = {
-             action: 'save_method_api_gscfrmdform',
-             method_api_gscfrmdform : method_api_gscfrmdform,
-             security: jQuery('#gs-ajax-nonce').val()
-         };
-         jQuery.post(ajaxurl, data, function (response) {
-             setTimeout(function () {
-                     location.reload();
-                 }, 1000);
-         });
-     });
- 
+    jQuery(document).on('click', '.formidable-gs-sub-btn', function () {
+        var feed_name = jQuery('.feedName').val();
+        var formidableForms = jQuery('.formidableForms').val();
+
+        if (feed_name != '' && formidableForms != '') {
+            // Show loading indicator
+            jQuery(".fld-fetch-load").addClass("loading");
+
+            var data = {
+                action: 'save_formidable_feed',
+                security: jQuery('#gs-ajax-nonce').val(),
+                feed_name: feed_name,
+                formidableForms: formidableForms,
+            };
+
+            jQuery.post(ajaxurl, data, function (response) {
+               
+                if (response.success) {
+                    jQuery(".fld-fetch-load").removeClass("loading");
+
+                    if (response.data === 'Feed name already exists in the list, Please enter unique name of feed.') {
+                        jQuery('.feed-error-message').html(response.data);
+                        jQuery(".feed-error-message").show();
+                        jQuery(".feed-success-message").hide();
+                    } else if (response.data === 'Feed has been successfully created.') {
+                        jQuery('.feed-success-message').html(response.data);
+                        jQuery(".feed-error-message").hide();
+                        jQuery(".feed-success-message").show();
+
+                        // Update UI without page refresh
+                        // You can optionally update the table or form here
+
+                        // Example: Clear input fields
+                        jQuery('.feedName').val('');
+                        jQuery('.formidableForms').val('');
+
+                       setTimeout(function () {
+                            location.reload();
+                        }, 1000);
+                    }
+                }
+            }, 'json');
+        } else {
+            alert('Please Enter Feed Name and Select Form.');
+        }
+    });
+
+    jQuery(document).ready(function($) {
+        $('.delete-feed').click(function() {
+            var feedId = $(this).data('feed-id');
+            var confirmDelete = confirm('Are you sure you want to delete this feed?');
+            if (confirmDelete) {
+                jQuery(".loading-sign-delete-feed-elegs" + feedId).addClass("loading");
+
+                // Submit a POST request to delete the feed
+                $.post(ajaxurl, {
+                    action: 'delete_feed',
+                    feed_id: feedId, // Send the correct feed_id
+                    security: jQuery('#gs-ajax-nonce').val()
+                }, function(response) {
+                    jQuery(".loading-sign-delete-feed-elegs" + feedId).removeClass("loading");
+
+                    if (response === 'success') {
+                        // Show success message
+                        jQuery('.success-message').text('Feed deleted successfully!').fadeIn().delay(3000).fadeOut();
+                        
+                        // Reload the page after successful deletion (optional)
+                        location.reload();
+                    } else {
+                        // Handle error here
+                        console.log('Error deleting feed');
+                    }
+                });
+            } else {
+                jQuery(".loading-sign-delete-feed-elegs" + feedId).removeClass("loading");
+            }
+        });
+    });
 });

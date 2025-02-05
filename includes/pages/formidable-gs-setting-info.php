@@ -28,6 +28,9 @@ if($active_tab ==  'integration'){
 elseif($active_tab ==  'system_status'){
   $active_tab_name = 'System Status';
 }
+elseif($active_tab ==  'form_feed_settings'){
+  $active_tab_name = 'Form Feeds';
+}
 elseif($active_tab ==  'extensions'){
   $active_tab_name = 'Extensions';
 }
@@ -52,8 +55,9 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 
 	$tabs = array(
 		'integration'   => esc_html__( 'Integration', 'gsheetconnector-formidable-forms' ),
-		'system_status' => esc_html__( 'System Status', 'gsheetconnector-formidable-forms' ),
+		'form_feed_settings' => __('Form Feeds', 'gsheetconnector-formidable-forms'),
 		'extensions' => esc_html__( 'Extensions', 'gsheetconnector-formidable-forms' ),
+		'system_status' => esc_html__( 'System Status', 'gsheetconnector-formidable-forms' ),
 	);
 
 	echo '<div id="icon-themes" class="icon32"><br></div>';
@@ -76,6 +80,15 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 		case 'integration':
 			include GSCFRMDFORM_VERSION_PATH . 'includes/class-formidable-forms-integration.php';
 			break;
+		case 'form_feed_settings':
+      if (isset($_GET['form_id']) && isset($_GET['feed_id'])) {
+          $form_id = intval($_GET['form_id']);
+          $feed_id = intval($_GET['feed_id']);
+          include(GSCFRMDFORM_VERSION_PATH . "includes/pages/edit-feed.php");
+      } else {
+          include(GSCFRMDFORM_VERSION_PATH . "includes/pages/gsc-feed-google-sheet.php");
+      }
+      break;
 		case 'system_status':
 			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-forms-integrate-system-info.php';
 			break;
