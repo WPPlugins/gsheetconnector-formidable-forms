@@ -35,8 +35,9 @@ if ( isset( $_GET['code'] ) ) {
 <div class="card-wp dropdownoption">
     <label for="gscfrmdform_dro_option"><?php esc_html_e( 'Choose Google API Setting :', 'gsheetconnector-formidable-forms' ); ?></label>
     <select id="gscfrmdform_dro_option" name="gscfrmdform_dro_option">
-        
-        <option value="gscfrmdform_manual"><?php esc_html_e( 'Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-formidable-forms' ); ?></option>
+        <option value="gscfrmdform_existing" selected><?php echo esc_html__('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms'); ?>
+            </option>
+        <option value="gscfrmdform_manual" disabled=""><?php esc_html_e( 'Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To PRO)', 'gsheetconnector-formidable-forms' ); ?></option>
     </select>
     <p class="int-meth-btn-gscfrmdform">
 	    <a href="https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro" target="_blank">

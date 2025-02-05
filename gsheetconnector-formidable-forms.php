@@ -4,11 +4,12 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.5
+ * Version:      1.0.7
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
  * License URI:  https://www.gnu.org/licenses/gpl-3.0.html
+ * Requires Plugins: formidable
  */
 
 // Exit if accessed directly.
@@ -55,8 +56,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.5' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.5' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.7' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.7' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -852,17 +853,17 @@ class GSCFRMDFORM_Main {
 		// Check Google Account Authentication.
 		// $api_token = get_option('gs_token');
 		// $google_sheet = new CF7GSC_googlesheet_PRO();
-		// $email_account = $google_sheet->gsheet_print_google_account_email();
+		// $email_account = $google_sheet->gsheet_print_gonlyoogle_account_email();
 
-		$api_token_auto = get_option( 'gscfrmdform_token_manual' );
+		$api_token_auto = get_option( 'frmgsc_gs_token' );
 
 		if ( ! empty( $api_token_auto ) ) {
 			// The user is authenticated through the auto method.
 			$google_sheet_auto  = new GSCFRMDFORM_Lib();
-			$email_account_auto = $google_sheet_auto->gsheet_print_google_account_email_manual();
+			$email_account_auto = $google_sheet_auto->gsheet_print_google_account_email();
 			$connected_email    = ! empty( $email_account_auto ) ? esc_html( $email_account_auto ) : 'Not Auth';
 		} else {
-			// Auto authentication is the only method available.
+			// Auto authentication is the  method available.
 			$connected_email = 'Not Auth';
 		}
 

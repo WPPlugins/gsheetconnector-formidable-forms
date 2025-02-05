@@ -4,8 +4,9 @@ Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
 Tested up to: 6.7.1
 Requires at least: 5.6  
-Requires PHP: 7.4  
-Stable tag: 1.0.5
+Requires PHP: 7.4
+Requires Plugins: formidable
+Stable tag: 1.0.7
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -155,6 +156,13 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.0.7 (05-02-2025) =
+- Fixed: Minor UI changes.
+
+= 1.0.6 (27-01-2025) =
+- Fixed: Minor UI changes.
+- Added: Require plugins added.
 
 = 1.0.5 (30-11-2024) =
 - Feed Feature Mechanism: Streamlined the process to easily send form data with the help of feed configuration.
