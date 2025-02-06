@@ -20,26 +20,29 @@ $feedList = $wpdb->get_results("SELECT * FROM $feed WHERE `meta_value`='gscfrm_f
 // Check if the user is authenticated
 $authenticated = get_option('frmgsc_gs_token');
 $authenticatedManual = get_option('gscfrmdform_token_manual');
-$elegs_manual_setting = get_option('gscfrmdform_manual_setting');
-$ele_per = get_option('gscfrmdform_verify');
+$formidablegs_manual_setting = get_option('gscfrmdform_manual_setting');
+$formidable_per = get_option('gscfrmdform_verify');
 $show_setting = 0;
 $selected_method = '';    
 
-if($authenticated == 0){
+if($formidablegs_manual_setting == 0){
     $selected_method = __('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms');
 } 
+elseif($formidablegs_manual_setting == 1){
+    $selected_method = __('Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-formidable-forms');
+     }
 
 // Check if the user is authenticated when saving existing API method
-if ((!empty($authenticated) && $ele_per == 'valid' && $elegs_manual_setting == 0)) {
+if ((!empty($authenticated) && $formidable_per == 'valid' && $formidablegs_manual_setting == 0)) {
     $show_setting = 1;
 }
 // Check if the user is authenticated when saving manual API method
-elseif(!empty($authenticatedManual) && $ele_per == 'valid' && $elegs_manual_setting == 1){
+elseif(!empty($authenticatedManual) && $formidable_per == 'valid' && $formidablegs_manual_setting == 1){
     $show_setting = 1;
 } else {
     ?>
     
-    <p class='elementor-gs-display-note'>
+    <p class='formidable-gs-display-note'>
         <?php echo __('Make Sure, your selected Method is:', 'gsheetconnector-formidable-forms') . ' ' . $selected_method . '<br><br><strong>' . __('Authentication Required:', 'gsheetconnector-formidable-forms') . '</strong>' . __('You must have to <a href="admin.php?page=gsheetconnector-formidable-config&tab=integration" target="_blank">Authenticate using your Google Account</a> along with Google Drive and Google Sheets Permissions in order to enable the settings for configuration.', 'gsheetconnector-formidable-forms'); ?>
     </p>
     
@@ -119,13 +122,13 @@ if ($show_setting == 1) {
                                 <div class="feed-info">
                                     <div class="feed-title"><?php echo esc_html($value->meta_key); ?></div>
                                     <div class="feed-edit-option">
-                                        <a href="?page=formidable-form-google-sheet-config&tab=form_feed_settings&form_id=<?php echo esc_attr($value->post_id); ?>&feed_id=<?php echo esc_attr($value->meta_id); ?>">Edit</a>
+                                        <a href="?page=formidable-form-google-sheet-config&tab=form_feed_settings&form_id=<?php echo esc_attr($value->post_id); ?>&feed_id=<?php echo esc_attr($value->meta_id); ?>"><?php echo __('Edit', 'gsheetconnector-formidable-forms'); ?></a>
                                         <a href="#" 
                                            data-feed-id="<?php echo esc_attr($value->meta_id); ?>" 
                                            class="delete elementor-gs-btn delete-feed">
-                                           Delete
+                                           <?php echo __('Delete', 'gsheetconnector-formidable-forms'); ?>
                                         </a>
-                                        <a href="<?php echo esc_url(get_permalink($value->post_id)); ?>" target="_blank">View</a>
+                                        <a href="<?php echo esc_url(get_permalink($value->post_id)); ?>" target="_blank"><?php echo __('View', 'gsheetconnector-formidable-forms'); ?></a>
                                     </div>
                                     <span style="overflow: hidden;" class="loading-sign-delete-feed-elegs<?php echo esc_attr($value->meta_id) ?>">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                                 </div> <!-- Feed Info #end -->

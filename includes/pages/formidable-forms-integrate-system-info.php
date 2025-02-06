@@ -17,69 +17,7 @@ $frm_free_system_log = new GSCFRMDFORM_Main();
 	</div>
 </div>
 
-<div class="system-debug-logs" id="opener" >
-   <div class="info-container">
-      <h2 class="systemifo"><span><?php echo esc_html(__('Debug Constants', 'gsheetconnector-formidable-forms')); ?></span>
-    <span class="pro-ver"><?php echo esc_html(__('PRO', 'gsheetconnector-formidable-forms')); ?></span>
-      
-</h2>
-<form method="post" style="pointer-events: none;">
-<table>
-  <tr>
-    <th><?php echo esc_html(__('Key', 'gsheetconnector-formidable-forms')); ?></th>
-    <th><?php echo esc_html(__('Info', 'gsheetconnector-formidable-forms')); ?></th>
-    <th><?php echo esc_html(__('Status', 'gsheetconnector-formidable-forms')); ?></th>
-  </tr>
-  <tr>
-    <th><?php echo esc_html(__('WP_DEBUG', 'gsheetconnector-formidable-forms')); ?></th>
-    <td><?php echo esc_html(__('Enable WP_DEBUG mode', 'gsheetconnector-formidable-forms')); ?></td>
-    <td>
-    	<label class="switch">
-  <input type="checkbox" name="frmdgsc-debug" value="">
-  <span class="slider round"></span>
-</label>
-    </td>
-  </tr>
-  <tr>
-    <th><?php echo esc_html(__('WP_DEBUG_LOG', 'gsheetconnector-formidable-forms')); ?></th>
-    <td><?php echo esc_html(__('Enable Debug logging to the /wp-content/debug.log file', 'gsheetconnector-formidable-forms')); ?></td>
-    <td>
-    	<label class="switch">
-  <input type="checkbox" name="frmdgsc-debug-log" value="">
-  <span class="slider round"></span>
-</label>
-    </td>
-  </tr>
-  <tr>
-    <th><?php echo esc_html(__('SCRIPT_DEBUG', 'gsheetconnector-formidable-forms')); ?></th>
-    <td><?php echo esc_html(__('Use the “dev” versions of core CSS and JavaScript files', 'gsheetconnector-formidable-forms')); ?></td>
-    <td>
-    	<label class="switch">
-  <input type="checkbox" name="frmdgsc-script-debug" value="">
-  <span class="slider round"></span>
-</label>
-    </td>
-  </tr>
-  <tr>
-    <th><?php echo esc_html(__('SAVEQUERIES', 'gsheetconnector-formidable-forms')); ?></th>
-    <td>Enable database query logging, turn it off when not debuging cause it will effect site performace. The array is stored in the global $wpdb->queries.</td>
-    <td>
-    	<label class="switch">
-  <input type="checkbox" name="frmdgsc-savequeries" value="">
-  <span class="slider round"></span>
-</label>
-    </td>
-  </tr>
-</table>
 
-<h2><input type="submit" class="button button-primary button-large debug-logs-save" name="frmdgsc_debug_settings" value="<?php echo __("Save", "gsheetconnector-formidable-forms"); ?>"/>
-   <span class="beta-loading-sign-frmdgsc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-</h2>
-</form>
-
-     </div>
-
-  </div>
 
 <div class="system-error">
 	<div class="error-container">

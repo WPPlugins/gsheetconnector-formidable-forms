@@ -6,7 +6,7 @@ Tested up to: 6.7.1
 Requires at least: 5.6  
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -141,13 +141,12 @@ It is essential to understand and agree to the terms of service and privacy poli
 
 == Screenshots ==
 
-1. Google Sheet Integration without authentication  
-2. Permission page if user is already logged-in to there account. 
-3. Permission popup-1 after logged-in to your account.
-4. Permission popup-2 after logged-in to your account.
-5. After successful integration - Displays "Currently Active".
-6. Google Sheet settings page with input box Sheet Name, Sheet Id, Tab Name, Tab Id.
-7. Get Sheet and Tab Id from the URL.
+1. Google Sheet Integration Shown with Authentication along with Permissions. 
+2. Create a form.
+3. How to Enter Sheet Name and Tab Name is shown.
+4. How to create feeds and display the Sheet name and Tab name.
+5. Entering the Field Header Names Manually in the Connected Sheet and Submitting the form.
+6. Extensions.
 
 ## Frequently Asked Questions
 
@@ -156,6 +155,9 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.0.8 (06-02-2025) =
+- Fixed: Minor changes.
 
 = 1.0.7 (05-02-2025) =
 - Fixed: Minor UI changes.

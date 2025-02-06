@@ -467,7 +467,7 @@ class GSCFRMDFORM_Lib {
 	                    $insert_data = [];
 
 	                    // Debugging headers
-	                    error_log('Headers in Google Sheet: ' . print_r($worksheetCell->values[0], true));
+	                    // error_log('Headers in Google Sheet: ' . print_r($worksheetCell->values[0], true));
 
 	                    if (isset($worksheetCell->values[0])) {
 	                        $headers = $worksheetCell->values[0];
@@ -490,7 +490,7 @@ class GSCFRMDFORM_Lib {
 	                    $response = $service->spreadsheets_values->append($spreadsheet_id, $sheet_title . '!A1', $valueRange, $conf);
 
 	                    // Debug the response
-	                    error_log('Append response: ' . print_r($response, true));
+	                    // error_log('Append response: ' . print_r($response, true));
 	                }
 	            }
 	        }

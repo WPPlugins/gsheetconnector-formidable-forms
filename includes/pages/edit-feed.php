@@ -208,7 +208,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
         <div class="form-fields-list formidable-list-set">
             <div class="elementorgs-color-code">
                 <div class="color-elementorgs">
-                    <h2>Field List | Special Mail Tags <span class="pro-ver"><?php echo __('PRO', 'gsheetconnector-formidable-forms'); ?></span></h2>
+                    <h2><?php echo __('Field List', 'gsheetconnector-formidable-forms'); ?> | <?php echo __('Special Mail Tags', 'gsheetconnector-formidable-forms'); ?> <span class="pro-ver"><?php echo __('PRO', 'gsheetconnector-formidable-forms'); ?></span></h2>
                 </div>
                
             </div>

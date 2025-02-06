@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.7
+ * Version:      1.0.8
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -56,8 +56,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.7' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.7' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.8' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.8' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -1190,6 +1190,8 @@ class gscfrmdform_onsubmit_data {
 		add_action( 'frm_after_create_entry', array( $this, 'send_form_fields_to_google_sheets_feed' ), 30, 2 );
 	}
 
+
+  // for feed Sends form fields to Google Sheets after a Formidable Forms entry is created.
 	public function send_form_fields_to_google_sheets_feed($entry_id, $form_id) { 
 	    global $wpdb;
 	    $table = $wpdb->prefix . 'postmeta';
@@ -1209,7 +1211,7 @@ class gscfrmdform_onsubmit_data {
 	        $spreadsheetDataRaw = get_post_meta($feed_id, 'gscfrm_form_feeds_sheet_settings', true);
 	        $spreadsheetData = maybe_unserialize($spreadsheetDataRaw);
 
-	        // error_log("spreadsheetData fetched: " . print_r($spreadsheetData, true));
+	      
 	    }
 
 	    // Get all fields associated with the form
@@ -1226,7 +1228,7 @@ class gscfrmdform_onsubmit_data {
 	    $data = [];
 	    foreach ($field_ids as $field_name => $field_id) {
 	        $meta_value = FrmEntryMeta::get_entry_meta_by_field($entry_id, $field_id);
-	        // error_log("Field ID: $field_id, Meta value: " . print_r($meta_value, true));
+	       
 
 	        // Ensure data is associative and mapped correctly
 	        if (is_array($meta_value)) {
@@ -1236,16 +1238,14 @@ class gscfrmdform_onsubmit_data {
 	        }
 	    }
 
-	    // error_log("Processed data for Google Sheets: " . print_r($data, true));
+	  
 
 	    // Extract Google Sheets configuration
 	    $spreadsheet_id = esc_attr($spreadsheetData['sheet-id'] ?? '');
 	    $tab_name = esc_attr($spreadsheetData['sheet-tab-name'] ?? '');
 	    $tab_id = esc_attr($spreadsheetData['tab-id'] ?? '');
 
-	    // error_log("Spreadsheet ID: $spreadsheet_id");
-	    // error_log("Tab Name: $tab_name");
-	    // error_log("Tab ID: $tab_id");
+	   
 
 	    if ($spreadsheet_id && $tab_name && $tab_id) {
 	        try {
@@ -1256,7 +1256,7 @@ class gscfrmdform_onsubmit_data {
 	            $doc->setWorkTabId($tab_id);
 
 	            $doc->add_row_feed($spreadsheet_id, $tab_name, $data, false);
-	            error_log("Data successfully sent to Google Sheets for feed ID: $feed_id");
+	            
 	        } catch (Exception $e) {
 	            error_log("Error sending data to Google Sheets for feed ID: $feed_id. " . $e->getMessage());
 	        }

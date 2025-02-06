@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector Formidable Forms\n"
-"POT-Creation-Date: 2025-01-27 20:38+0530\n"
-"PO-Revision-Date: 2025-01-27 20:38+0530\n"
+"POT-Creation-Date: 2025-02-06 17:22+0530\n"
+"PO-Revision-Date: 2025-02-06 17:22+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es_ES\n"
@@ -57,13 +57,14 @@ msgstr ""
 "Google)"
 
 #: includes/Action/class-frmformsgsheetconnector.php:87
+#: includes/pages/gsc-feed-google-sheet.php:32
 msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
 msgstr ""
 "Usar la clave secreta o de cliente manual (usar la configuración de la API "
 "de Google)"
 
 #: includes/Action/class-frmformsgsheetconnector.php:109
-#: includes/pages/gsc-feed-google-sheet.php:43
+#: includes/pages/gsc-feed-google-sheet.php:46
 msgid "Authentication Required:"
 msgstr "Autenticación requerida:"
 
@@ -264,11 +265,12 @@ msgid "Debug Log ->"
 msgstr "Registro de depuración ->"
 
 #: includes/class-formidable-forms-integration.php:170
+#: includes/pages/gsc-feed-google-sheet.php:131
 msgid "View"
 msgstr "Ver"
 
 #: includes/class-formidable-forms-integration.php:171
-#: includes/pages/formidable-forms-integrate-system-info.php:95
+#: includes/pages/formidable-forms-integrate-system-info.php:33
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -401,7 +403,6 @@ msgstr "Configuración automática de la hoja de cálculo de Google:"
 #: includes/pages/extensions.php:94 includes/pages/extensions.php:120
 #: includes/pages/extensions.php:144 includes/pages/extensions.php:168
 #: includes/pages/extensions.php:193 includes/pages/extensions.php:228
-#: includes/pages/formidable-forms-integrate-system-info.php:23
 msgid "PRO"
 msgstr "PRO"
 
@@ -448,6 +449,14 @@ msgid ""
 msgstr ""
 "<a id=\"gscfrmdform-sync\" data-init=\"yes\" class=\"sync-button\"> Haga "
 "clic aquí </a> para obtener los detalles de la hoja de cálculo."
+
+#: includes/pages/edit-feed.php:211
+msgid "Field List"
+msgstr "Lista de campos"
+
+#: includes/pages/edit-feed.php:211
+msgid "Special Mail Tags"
+msgstr "Etiquetas de correo especiales"
 
 #: includes/pages/edit-feed.php:221
 msgid "Select All"
@@ -715,66 +724,19 @@ msgstr "Información del sistema"
 msgid "Copy System Info to Clipboard"
 msgstr "Copiar información del sistema al portapapeles"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:22
-msgid "Debug Constants"
-msgstr "Constantes de depuración"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:29
-msgid "Key"
-msgstr "Clave"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:30
-msgid "Info"
-msgstr "Información"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:31
-msgid "Status"
-msgstr "Estado"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:34
-msgid "WP_DEBUG"
-msgstr "WP_DEBUG"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:35
-msgid "Enable WP_DEBUG mode"
-msgstr "Habilitar el modo WP_DEBUG"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:44
-#: includes/pages/formidable-forms-integrate-system-info.php:90
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:45
-msgid "Enable Debug logging to the /wp-content/debug.log file"
-msgstr ""
-"Habilitar el registro de depuración en el archivo /wp-content/debug.log"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:54
-msgid "SCRIPT_DEBUG"
-msgstr "SCRIPT_DEBUG"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:55
-msgid "Use the “dev” versions of core CSS and JavaScript files"
-msgstr ""
-"Utilice las versiones \"dev\" de los archivos CSS y JavaScript principales"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:64
-msgid "SAVEQUERIES"
-msgstr "GUARDAR CONSULTAS"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:75
-msgid "Save"
-msgstr "Guardar"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:86
+#: includes/pages/formidable-forms-integrate-system-info.php:24
 msgid "Error Log"
 msgstr "Registro de Errores"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:88
+#: includes/pages/formidable-forms-integrate-system-info.php:26
 msgid "If you have"
 msgstr "Si tienes"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:92
+#: includes/pages/formidable-forms-integrate-system-info.php:28
+msgid "WP_DEBUG_LOG"
+msgstr "WP_DEBUG_LOG"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:30
 msgid ""
 "enabled, errors are stored in a log file. Here you can find the last 100 "
 "lines in reversed order so that you or the GSheetConnector support team can "
@@ -785,11 +747,11 @@ msgstr ""
 "de soporte de GSheetConnector puedan verlas fácilmente. El archivo no se "
 "puede editar aquí."
 
-#: includes/pages/formidable-forms-integrate-system-info.php:94
+#: includes/pages/formidable-forms-integrate-system-info.php:32
 msgid "Copy Error Log to Clipboard"
 msgstr "Copiar el registro de errores en el portapapeles"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:99
+#: includes/pages/formidable-forms-integrate-system-info.php:37
 msgid "Copied"
 msgstr "Copiado"
 
@@ -821,11 +783,11 @@ msgstr "Extensiones"
 msgid "System Status"
 msgstr "Estado del sistema"
 
-#: includes/pages/gsc-feed-google-sheet.php:43
+#: includes/pages/gsc-feed-google-sheet.php:46
 msgid "Make Sure, your selected Method is:"
 msgstr "Asegúrese de que el método seleccionado sea:"
 
-#: includes/pages/gsc-feed-google-sheet.php:43
+#: includes/pages/gsc-feed-google-sheet.php:46
 msgid ""
 "You must have to <a href=\"admin.php?page=gsheetconnector-formidable-"
 "config&tab=integration\" target=\"_blank\">Authenticate using your Google "
@@ -837,48 +799,56 @@ msgstr ""
 "los permisos de Google Drive y Google Sheets para habilitar los ajustes de "
 "configuración."
 
-#: includes/pages/gsc-feed-google-sheet.php:60
+#: includes/pages/gsc-feed-google-sheet.php:63
 msgid "Add Feeds"
 msgstr "Añadir Feeds"
 
-#: includes/pages/gsc-feed-google-sheet.php:63
+#: includes/pages/gsc-feed-google-sheet.php:66
 msgid "Close Feeds"
 msgstr "Cerrar feeds"
 
-#: includes/pages/gsc-feed-google-sheet.php:69
-#: includes/pages/gsc-feed-google-sheet.php:100
+#: includes/pages/gsc-feed-google-sheet.php:72
+#: includes/pages/gsc-feed-google-sheet.php:103
 msgid "Feed Name"
 msgstr "Nombre del conector"
 
-#: includes/pages/gsc-feed-google-sheet.php:72
+#: includes/pages/gsc-feed-google-sheet.php:75
 msgid "Select Form:"
 msgstr "Seleccione Formulario:"
 
-#: includes/pages/gsc-feed-google-sheet.php:74
+#: includes/pages/gsc-feed-google-sheet.php:77
 msgid "Select Form"
 msgstr "Seleccionar formulario"
 
-#: includes/pages/gsc-feed-google-sheet.php:87
+#: includes/pages/gsc-feed-google-sheet.php:90
 msgid "Submit"
 msgstr "Enviar"
 
-#: includes/pages/gsc-feed-google-sheet.php:99
+#: includes/pages/gsc-feed-google-sheet.php:102
 msgid "Sr No"
 msgstr "Sr No"
 
-#: includes/pages/gsc-feed-google-sheet.php:101
+#: includes/pages/gsc-feed-google-sheet.php:104
 msgid "Form Name"
 msgstr "Nombre del Formulario"
 
-#: includes/pages/gsc-feed-google-sheet.php:102
+#: includes/pages/gsc-feed-google-sheet.php:105
 msgid "Form ID"
 msgstr "ID de formulario"
 
-#: includes/pages/gsc-feed-google-sheet.php:103
+#: includes/pages/gsc-feed-google-sheet.php:106
 msgid "Page Name"
 msgstr "Nombre de la página"
 
-#: includes/pages/gsc-feed-google-sheet.php:143
+#: includes/pages/gsc-feed-google-sheet.php:125
+msgid "Edit"
+msgstr "Editar"
+
+#: includes/pages/gsc-feed-google-sheet.php:129
+msgid "Delete"
+msgstr "Borrar"
+
+#: includes/pages/gsc-feed-google-sheet.php:146
 msgid "No feeds found"
 msgstr "¡No se han encontrado feeds!"
 
@@ -927,6 +897,41 @@ msgstr "GSheetConnector"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid "Debug Constants"
+#~ msgstr "Constantes de depuración"
+
+#~ msgid "Key"
+#~ msgstr "Clave"
+
+#~ msgid "Info"
+#~ msgstr "Información"
+
+#~ msgid "Status"
+#~ msgstr "Estado"
+
+#~ msgid "WP_DEBUG"
+#~ msgstr "WP_DEBUG"
+
+#~ msgid "Enable WP_DEBUG mode"
+#~ msgstr "Habilitar el modo WP_DEBUG"
+
+#~ msgid "Enable Debug logging to the /wp-content/debug.log file"
+#~ msgstr ""
+#~ "Habilitar el registro de depuración en el archivo /wp-content/debug.log"
+
+#~ msgid "SCRIPT_DEBUG"
+#~ msgstr "SCRIPT_DEBUG"
+
+#~ msgid "Use the “dev” versions of core CSS and JavaScript files"
+#~ msgstr ""
+#~ "Utilice las versiones \"dev\" de los archivos CSS y JavaScript principales"
+
+#~ msgid "SAVEQUERIES"
+#~ msgstr "GUARDAR CONSULTAS"
+
+#~ msgid "Save"
+#~ msgstr "Guardar"
 
 #~ msgid "Google Sheet Integration (MANUAL)"
 #~ msgstr "Integración de Google Sheet (MANUAL)"
