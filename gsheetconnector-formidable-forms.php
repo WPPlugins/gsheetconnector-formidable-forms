@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.8
+ * Version:      1.0.9
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -56,8 +56,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.8' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.8' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.9' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.9' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -65,6 +65,7 @@ define( 'GSCFRMDFORM_VERSION_BASE_NAME', plugin_basename( __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_PATH', plugin_dir_path( __FILE__ ) ); // use for include files to other files.
 define( 'GSCFRMDFORM_VERSION_PRODUCT_NAME', 'GSheetConnector Formidable Forms' );
 define( 'GSCFRMDFORM_LOAD_TEXTDOMAIN', 'gsheetconnector-formidable-forms' );
+define( 'GSCFRMDFORM_VERSION_API_URL', 'https://oauth.gsheetconnector.com/api-cred.php');
 define( 'GSCFRMDFORM_VERSION_CURRENT_THEME', get_stylesheet_directory() );
 load_plugin_textdomain( 'gsheetconnector-formidable-forms', false, basename( __DIR__ ) . '/languages' );
 
@@ -72,9 +73,9 @@ load_plugin_textdomain( 'gsheetconnector-formidable-forms', false, basename( __D
 /*
  * include utility classes
  */
-if ( ! class_exists( 'Gscfrmdform_Connector_Utility' ) ) {
+if ( ! class_exists( 'Gscfrmdform_Connector_Free_Utility' ) ) {
 	include GSCFRMDFORM_VERSION_ROOT . '/includes/class-formidable-form-utility.php';
-	$gscfrmdform_integration = new Gscfrmdform_Connector_Utility();
+	$gscfrmdform_integration = new Gscfrmdform_Connector_Free_Utility();
 }
 
 /*
@@ -120,6 +121,8 @@ class GSCFRMDFORM_Main {
 
 		// activation n deactivation ajax call
 		add_action( 'wp_ajax_deactivate_wp_integation', array( $this, 'deactivate_wp_integation' ) );
+		// run upgradation
+		add_action('admin_init', array($this, 'run_on_upgrade'));
 
 		//Save integration method using ajax
 	    add_action('wp_ajax_save_method_api_gscfrmdform', array($this, 'save_method_api_gscfrmdform'));
@@ -266,7 +269,7 @@ class GSCFRMDFORM_Main {
                 delete_transient('gs_formidable_success_message'); // Clear the transient after displaying
             }
         } catch (Exception $e) {
-            Gscfrmdform_Connector_Utility::frmgs_debug_log($e->getMessage());
+            Gscfrmdform_Connector_Free_Utility::frmgs_debug_log($e->getMessage());
         }
     }
 
@@ -326,7 +329,7 @@ class GSCFRMDFORM_Main {
 	        
 	        wp_die();
 	    } catch (Exception $e) {
-	        Gscfrmdform_Connector_Utility::frmgsc_debug_log_file($e->getMessage());
+	        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
 	    }
 	}
 
@@ -538,7 +541,7 @@ class GSCFRMDFORM_Main {
 			// for non-network sites only.
 			$this->run_for_site();
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -609,7 +612,7 @@ class GSCFRMDFORM_Main {
 	 * @since 1.0 initial version
 	 */
 	public function gscfrmdform_missing_notice() {
-		$plugin_error = Gscfrmdform_Connector_Utility::instance()->admin_notice(
+		$plugin_error = Gscfrmdform_Connector_Free_Utility::instance()->admin_notice(
 			array(
 				'type'    => 'error',
 				'message' => __( 'GSheetConnector Add-on requires Formidable Form plugin to be installed and activated.', 'gsheetconnector-formidable-forms' ),
@@ -711,10 +714,12 @@ class GSCFRMDFORM_Main {
 			} elseif ( GSCFRMDFORM_VERSION_DB_VERSION != $plugin_options['version'] ) {
 				$this->run_on_upgrade();
 			}
+			// Fetch and save the API credentails.
+			Gscfrmdform_Connector_Free_Utility::instance()->save_api_credentials();
 			$redirect_url = esc_url( admin_url( 'admin.php?page=formidable-form-google-sheet-config' ) );
 			wp_redirect( $redirect_url );
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -726,16 +731,48 @@ class GSCFRMDFORM_Main {
 	 */
 	public function run_on_upgrade() {
 		$plugin_options = get_site_option( 'gscfrmdform_info' );
+		if ($plugin_options['version'] == '1.0.8') {
+			$this->upgrade_database_18();
+
+		}
 
 		// update the version value.
 		$google_sheet_info = array(
-			'version'    => GSCFRMDFORM_VERSION_ROOT,
+					'version'    => GSCFRMDFORM_VERSION_VERSION,
 			'db_version' => GSCFRMDFORM_VERSION_DB_VERSION,
 		);
 		update_site_option( 'gscfrmdform_info', $google_sheet_info );
 	}
 
 
+	/*
+	 * @since 1.0.9
+	 */
+
+	 public function upgrade_database_18()
+	 {
+		 global $wpdb;
+ 
+		 // look through each of the blogs and upgrade the DB
+		 if (function_exists('is_multisite') && is_multisite()) {
+			 // Get all blog ids; foreach them and call the uninstall procedure on each of them
+			 $blog_ids = $wpdb->get_col("SELECT blog_id FROM {$wpdb->base_prefix}blogs");
+ 
+			 // Get all blog ids; foreach them and call the install procedure on each of them if the plugin table is found
+			 foreach ($blog_ids as $blog_id) {
+				 switch_to_blog($blog_id);
+				 $this->upgrade_helper_18();
+				 restore_current_blog();
+			 }
+		 }
+		 $this->upgrade_helper_18();
+	 }
+ 
+	 public function upgrade_helper_18()
+	 {
+		 // Fetch and save the API credentails.
+		 Gscfrmdform_Connector_Free_Utility::instance()->save_api_credentials();
+	 }
 	/**
 	 * Called on activation.
 	 * Creates the options and DB (required by per site)
@@ -757,7 +794,7 @@ class GSCFRMDFORM_Main {
 				update_option( 'frmgsc_gs_access_code', '' );
 			}
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -775,7 +812,7 @@ class GSCFRMDFORM_Main {
 			delete_option( 'frmgsc_gs_access_code' );
 			delete_post_meta_by_key( 'gscfrmdform_settings' );
 		} catch ( Exception $e ) {
-			Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file( 'Something Wrong : - ' . $e->getMessage() );
 		}
 	}
 
@@ -1323,7 +1360,7 @@ class gscfrmdform_onsubmit_data {
 				// Log any errors that occur during the Google Sheets update.
 				$meta_values['ERROR_MSG'] = $e->getMessage();
 				$meta_values['TRACE_STK'] = $e->getTraceAsString();
-				Gscfrmdform_Connector_Utility::frmgsc_debug_log_file( $meta_values );
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file( $meta_values );
 			}
 		}
 	}

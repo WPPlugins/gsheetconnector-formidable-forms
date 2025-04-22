@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector Formidable Forms\n"
-"POT-Creation-Date: 2025-02-06 17:20+0530\n"
-"PO-Revision-Date: 2025-02-06 17:21+0530\n"
+"POT-Creation-Date: 2025-04-22 19:39+0530\n"
+"PO-Revision-Date: 2025-04-22 19:39+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -22,15 +22,15 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:189
+#: gsheetconnector-formidable-forms.php:192
 msgid "Get Formidable Pro"
 msgstr "احصل على Promidable Pro"
 
-#: gsheetconnector-formidable-forms.php:248
+#: gsheetconnector-formidable-forms.php:251
 msgid "Settings saved successfully."
 msgstr "تم حفظ الإعدادات بنجاح."
 
-#: gsheetconnector-formidable-forms.php:615
+#: gsheetconnector-formidable-forms.php:618
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
@@ -38,11 +38,11 @@ msgstr ""
 "تتطلب الوظيفة الإضافية GSheetConnector تثبيت المكون الإضافي Formidable Form "
 "وتنشيطه."
 
-#: gsheetconnector-formidable-forms.php:682
+#: gsheetconnector-formidable-forms.php:685
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: gsheetconnector-formidable-forms.php:811
+#: gsheetconnector-formidable-forms.php:848
 msgid "<img style='width:30px;margin-right: 10px;' src='"
 msgstr "<img النمط = 'العرض: 30px ؛ الهامش الأيمن: 10 بكسل ؛ 'src ='"
 

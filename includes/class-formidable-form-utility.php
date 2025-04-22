@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0
  */
-class Gscfrmdform_Connector_Utility {
+class Gscfrmdform_Connector_Free_Utility {
 
   /**
    * Add Sub Menu in Formidable Forms
    *
-   * @return singleton instance of Gscfrmdform_Connector_Utility
+   * @return singleton instance of Gscfrmdform_Connector_Free_Utility
    */
   public function frm_admin_page() {
     $current_role = $this->get_current_user_role();
@@ -34,14 +34,14 @@ class Gscfrmdform_Connector_Utility {
   }
 
   /**
-   * Get the singleton instance of the Gscfrmdform_Connector_Utility class
+   * Get the singleton instance of the Gscfrmdform_Connector_Free_Utility class
    *
-   * @return singleton instance of Gscfrmdform_Connector_Utility
+   * @return singleton instance of Gscfrmdform_Connector_Free_Utility
    */
   public static function instance() {
     static $instance = null;
     if ( is_null( $instance ) ) {
-      $instance = new Gscfrmdform_Connector_Utility();
+      $instance = new Gscfrmdform_Connector_Free_Utility();
     }
     return $instance;
   }
@@ -111,6 +111,51 @@ class Gscfrmdform_Connector_Utility {
       }
     }
   }
+     	/**
+		 * Fetch and save Auto Integration API credentials
+		 *
+		 * @since 1.0.9
+		 */
+	public function save_api_credentials() {
+		// Create a nonce
+		$nonce = wp_create_nonce('formidablegsc_api_creds');
+
+		// Prepare parameters for the API call
+		$params = array(
+			'action' => 'get_data',
+			'nonce'  => $nonce,
+			'plugin' => 'FORMIDABLEGSC',
+			'method' => 'get',
+		);
+
+		// Add nonce and any other security parameters to the API request
+		$api_url = add_query_arg( $params, GSCFRMDFORM_VERSION_API_URL );
+
+		// Make the API call using wp_remote_get
+		$response = wp_remote_get( $api_url );
+
+		// Check for errors
+		if ( is_wp_error( $response ) ) {
+			// Handle error
+			self::frmgsc_debug_log_file( __METHOD__ . ' Error: ' . $response->get_error_message() );
+		} else {
+			// API call was successful, process the data
+			$response = wp_remote_retrieve_body( $response );
+
+			$decoded_response = json_decode( $response );
+
+			if ( isset( $decoded_response->api_creds ) && ( ! empty( $decoded_response->api_creds ) ) ) {
+				$api_creds = wp_parse_args( $decoded_response->api_creds );
+				if (is_multisite()) {
+					// If it's a multisite, update the site option (network-wide)
+					update_site_option('formidablegsc_api_creds', $api_creds);
+				} else {
+					// If it's not a multisite, update the regular option
+					update_option('formidablegsc_api_creds', $api_creds);
+				}
+			}
+		}
+	}
 
   /**
    * Connected Forms function

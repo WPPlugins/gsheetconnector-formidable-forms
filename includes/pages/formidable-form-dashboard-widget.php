@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="dashboard-content">
 	<?php
-	$gs_connector_service = new Gscfrmdform_Connector_Utility();
+	$gs_connector_service = new Gscfrmdform_Connector_Free_Utility();
 	$forms_list           = $gs_connector_service->get_forms_connected_to_formidable_forms();
 	?>
 	<div class="main-content">

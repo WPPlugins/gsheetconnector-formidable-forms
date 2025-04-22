@@ -76,7 +76,7 @@ class formidable_form_gs_Connector_Adds {
       $review_text .= '</ul>';
       $review_text .= '<input type="hidden" name="formidable_form_gs_auth_expired_adds_ajax_nonce" id="formidable_form_gs_auth_expired_adds_ajax_nonce" value="' . $ajax_nonce . '" /></div>';
 
-      $rating_block = Gscfrmdform_Connector_Utility::instance()->admin_notice( array(
+      $rating_block = Gscfrmdform_Connector_Free_Utility::instance()->admin_notice( array(
          'type'    => 'auth-expired-notice',
          'message' => $review_text
       ) );

@@ -6,7 +6,7 @@ Tested up to: 6.7.1
 Requires at least: 5.6  
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -155,6 +155,9 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.0.9 (22-04-2025) =
+- Added: Moved saving of credentials to database for Auto API Integration.
 
 = 1.0.8 (06-02-2025) =
 - Fixed: Minor changes.
