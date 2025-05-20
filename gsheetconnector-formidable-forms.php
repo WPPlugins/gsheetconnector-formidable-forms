@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.9
+ * Version:      1.0.10
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License:      GPLv3
@@ -56,8 +56,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.9' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.9' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.10' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.10' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
@@ -1291,6 +1291,18 @@ class gscfrmdform_onsubmit_data {
 	            $doc->auth();
 	            $doc->setSpreadsheetId($spreadsheet_id);
 	            $doc->setWorkTabId($tab_id);
+
+	            // Fetch the local date and time
+                $local_date = date_i18n(get_option('date_format'));
+                $local_time = date_i18n(get_option('time_format'));
+
+                // Check if the user has manually added a header for date and time
+                $manual_date_header = isset($meta_values['date_header']) ? $meta_values['date_header'] : 'date';
+                $manual_time_header = isset($meta_values['time_header']) ? $meta_values['time_header'] : 'time';
+
+                // Pass the date and time to the data array using the headers
+                $data[$manual_date_header] = $local_date;
+                $data[$manual_time_header] = $local_time;
 
 	            $doc->add_row_feed($spreadsheet_id, $tab_name, $data, false);
 	            
