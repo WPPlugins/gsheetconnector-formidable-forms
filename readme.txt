@@ -7,10 +7,7 @@ Tags: formidable forms, google sheet, formidable forms google sheets, google she
 Tested up to: 6.8.1
 Requires at least: 5.6  
 Requires PHP: 7.4  
-Requires Plugins: formidable  
-Stable tag: 1.0.10  
-License: GPLv3  
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Requires Plugins: formidable
 
 A powerful and easy-to-use plugin to connect Formidable Forms with Google Sheets for real-time form data sync.
 
@@ -79,6 +76,9 @@ The plugin helps you collect form data and store leads directly in your connecte
 Visit our official site at [https://www.gsheetconnector.com](https://www.gsheetconnector.com) for help and support.
 
 == Changelog ==
+
+= 1.1.0 (22-05-2025) =  
+- Added: Basic UI changes.
 
 = 1.0.10 (19-05-2025) =  
 - Added: Timestamp (date and time) recorded on form submission.

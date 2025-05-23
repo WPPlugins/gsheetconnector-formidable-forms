@@ -4,11 +4,14 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.0.10
+ * Version:      1.1.0
+ * Requires at least: 5.6
+ * Tested up to: 6.8.1
+ * Requires PHP: 7.4
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
- * License:      GPLv3
- * License URI:  https://www.gnu.org/licenses/gpl-3.0.html
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires Plugins: formidable
  */
 
@@ -56,8 +59,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.0.10' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.0.10' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.1.0' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.1.0' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
