@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name:  GSheetConnector Formidable Forms
+ * Plugin Name:  GSheetConnector For Formidable Forms
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.1.0
+ * Version:      1.1.1
  * Requires at least: 5.6
- * Tested up to: 6.8.1
+ * Tested up to: 6.8
  * Requires PHP: 7.4
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
@@ -14,6 +14,8 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires Plugins: formidable
  */
+
+
 
 // Exit if accessed directly.
 
@@ -59,8 +61,8 @@ if ( ! function_exists( 'gscfrmd_fs' ) ) {
 
 /* End Customizing the Opt Message Freemius  */
 
-define( 'GSCFRMDFORM_VERSION_VERSION', '1.1.0' );
-define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.1.0' );
+define( 'GSCFRMDFORM_VERSION_VERSION', '1.1.1' );
+define( 'GSCFRMDFORM_VERSION_DB_VERSION', '1.1.1' );
 define( 'GSCFRMDFORM_VERSION_ROOT', __DIR__ );
 define( 'GSCFRMDFORM_VERSION_URL', plugins_url( '/', __FILE__ ) );
 define( 'GSCFRMDFORM_VERSION_BASE_FILE', basename( __DIR__ ) . '/gsheetconnector-formidable-forms.php' );
