@@ -153,7 +153,7 @@ class GSCFRMDFORM_Lib
 
 			self::setInstance($client);
 		} catch (Exception $e) {
-			throw new LogicException("Auth, Error fetching OAuth2 access token, message: " . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
 			exit();
 		}
 	}
@@ -188,7 +188,8 @@ class GSCFRMDFORM_Lib
 			$tokenJson = json_encode($tokenData);
 			update_option('gscfrmdform_token_manual', $tokenJson);
 		} catch (Exception $e) {
-			throw new LogicException("Auth, Error fetching OAuth2 access token, message: " . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message:  ' . $e->getMessage());
+
 			exit();
 		}
 	}
@@ -285,7 +286,8 @@ class GSCFRMDFORM_Lib
 
 			// ==============permission checking ==========
 		} catch (Exception $e) {
-			throw new LogicException("Auth, Error fetching OAuth2 access token, message: " . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
+
 			exit();
 		}
 	}
@@ -293,61 +295,75 @@ class GSCFRMDFORM_Lib
 	/**
 	 * Generate token for the user and refresh the token if it's expired.
 	 *
-	 * @return array
+	 * @param int $flag Optional flag for return behavior on error.
+	 * @param string $gscff_clientId Google Client ID.
+	 * @param string $gscff_clientSecert Google Client Secret.
+	 *
+	 * @return Google_Client|string|false Google Client object or error message or false.
 	 */
 	public static function getClient_auth($flag = 0, $gscff_clientId = '', $gscff_clientSecert = '')
 	{
 		$gscff_client = new Google_Client();
 		$gscff_client->setApplicationName('Manage Formidable Forms with Google Spreadsheet');
-		$gscff_client->setScopes(Google_Service_Sheets::SPREADSHEETS_READONLY);
-		$gscff_client->setScopes(Google_Service_Drive::DRIVE_METADATA_READONLY);
-		$gscff_client->addScope(Google_Service_Drive::DRIVE_FILE);// added for uploading file
 
+		// Set required scopes.
+		$gscff_client->setScopes(Google_Service_Sheets::SPREADSHEETS_READONLY);
+		$gscff_client->addScope(Google_Service_Drive::DRIVE_METADATA_READONLY);
+		$gscff_client->addScope(Google_Service_Drive::DRIVE_FILE); // For file uploads
 		$gscff_client->addScope(Google_Service_Sheets::SPREADSHEETS);
 		$gscff_client->addScope('https://www.googleapis.com/auth/userinfo.email');
 
+		// Set client credentials.
 		$gscff_client->setClientId($gscff_clientId);
 		$gscff_client->setClientSecret($gscff_clientSecert);
 		$gscff_client->setRedirectUri(esc_html(admin_url('admin.php?page=formidable-form-google-sheet-config')));
 		$gscff_client->setAccessType('offline');
 		$gscff_client->setApprovalPrompt('force');
+
 		try {
+			// Check for existing auth token or access token
 			if (empty($gscff_auth_token)) {
-				$gscff_auth_url = $gscff_client->createAuthUrl();
-				return $gscff_auth_url;
+				return $gscff_client->createAuthUrl();
 			}
+
 			if (!empty($gscff_gscff_accessToken)) {
 				$gscff_accessToken = json_decode($gscff_gscff_accessToken, true);
 			} elseif (empty($gscff_auth_token)) {
-				$gscff_auth_url = $gscff_client->createAuthUrl();
-				return $gscff_auth_url;
+				return $gscff_client->createAuthUrl();
 			}
 
 			$gscff_client->setAccessToken($gscff_accessToken);
-			// Refresh the token if it's expired.
+
+			// Refresh the token if expired
 			if ($gscff_client->isAccessTokenExpired()) {
-				// save refresh token to some variable
 				$gscff_refreshTokenSaved = $gscff_client->getRefreshToken();
-				$gscff_client->fetchAccessTokenWithRefreshToken($gscff_client->getRefreshToken());
-				// pass access token to some variable
+
+				// Fetch new token
+				$gscff_client->fetchAccessTokenWithRefreshToken($gscff_refreshTokenSaved);
 				$gscff_accessTokenUpdated = $gscff_client->getAccessToken();
-				// append refresh token
+
+				// Re-attach refresh token
 				$gscff_accessTokenUpdated['refresh_token'] = $gscff_refreshTokenSaved;
-				// Set the new acces token
-				$gscff_accessToken = $gscff_refreshTokenSaved;
+
+				// Save and set the updated access token
 				gscff::gscff_update_option('ffsheets_google_accessToken', json_encode($gscff_accessTokenUpdated));
 				$gscff_accessToken = json_decode(json_encode($gscff_accessTokenUpdated), true);
 				$gscff_client->setAccessToken($gscff_accessToken);
 			}
 		} catch (Exception $e) {
+			// Log the error message to file
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
+
 			if ($flag) {
-				return $e->getMessage();
+				return $e->getMessage(); // return error message if flag set
 			} else {
-				return false;
+				return false; // else return false
 			}
 		}
+
 		return $gscff_client;
 	}
+
 
 	/**
 	 * Set the ID of the Google Sheet for the instance.
@@ -459,6 +475,8 @@ class GSCFRMDFORM_Lib
 				}
 			}
 		} catch (Exception $e) {
+			// Log the error message to file
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
 			return null;
 			exit();
 		}
@@ -494,7 +512,7 @@ class GSCFRMDFORM_Lib
 								$insert_data[] = isset($data[$header]) ? $data[$header] : '';
 							}
 						} else {
-							error_log('No headers found in the first row of the sheet.');
+							Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('No headers found in the first row of the sheet.');
 							return;
 						}
 
@@ -511,7 +529,7 @@ class GSCFRMDFORM_Lib
 				}
 			}
 		} catch (Exception $e) {
-			error_log("Error appending data to Google Sheets: " . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending data to Google Sheets: "' . $e->getMessage());
 			return null;
 		}
 	}
@@ -545,6 +563,7 @@ class GSCFRMDFORM_Lib
 				}
 			}
 		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
 			return null;
 			exit();
 		}
@@ -576,6 +595,7 @@ class GSCFRMDFORM_Lib
 				);
 			}
 		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
 			return null;
 			exit();
 		}
@@ -603,69 +623,71 @@ class GSCFRMDFORM_Lib
 			$service = new Google_Service_Oauth2($client);
 			$user = $service->userinfo->get();
 		} catch (Exception $e) {
-			throw new LogicException("Auth, Error fetching OAuth2 access token, message: " . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
 			exit();
 		}
 
 		return $user;
 	}
 
-	/** 
+	/**
 	 * GFGSC_googlesheet::gsheet_print_google_account_email
-	 * Get Google Account Email
-	 * @since 3.1 
-	 * @retun string $google_account
-	 **/
+	 * Get Google Account Email (automatic method)
+	 *
+	 * @since 3.1
+	 * @return string|false Google account email or false on failure.
+	 */
 	public function gsheet_print_google_account_email()
 	{
 		try {
-
-			// $google_account = get_option("gscfrmd_email_account");
-
-			// if ($google_account) {
-			//     return $google_account;
-			// } else {
-
+			// Authenticate and fetch Google account email
 			$google_sheet = new GSCFRMDFORM_Lib();
-
 			$google_sheet->auth();
+
 			$email = $google_sheet->gsheet_get_google_account_email();
 
+			// Save to WordPress options for reuse
 			update_option('gscfrmd_email_account', $email);
+
 			return $email;
-			// }
 		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
 			return false;
 		}
 	}
 
 	/**
-	 * GFGSC_googlesheet::gsheet_print_google_account_email
-	 * Get Google Account Email
+	 * GFGSC_googlesheet::gsheet_print_google_account_email_manual
+	 * Get Google Account Email (manual method)
 	 *
 	 * @since 3.1
-	 * @retun string $google_account
-	 **/
+	 * @return string|false Google account email or false on failure.
+	 */
 	public function gsheet_print_google_account_email_manual()
 	{
 		try {
-			// $google_account = get_option( 'frmgsc_email_account_manual' );
-
-			// if ( false && $google_account ) {
-			// 	return $google_account;
-			// } else {
-
+			// Authenticate and fetch Google account email
 			$google_sheet = new GSCFRMDFORM_Lib();
 			$google_sheet->auth();
+
 			$email = $google_sheet->gsheet_get_google_account_email();
+
+			// Save manually authenticated email to options
 			update_option('frmgsc_email_account_manual', $email);
+
 			return $email;
-			// }
 		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
 			return false;
 		}
 	}
 
+	/**
+	 * GSCFRMDFORM_Lib::gsheet_get_google_account_email
+	 * Get only the email address from authenticated Google account
+	 *
+	 * @return string Google account email, or empty string on failure.
+	 */
 	public function gsheet_get_google_account_email()
 	{
 		$google_account = $this->gsheet_get_google_account();
@@ -678,52 +700,62 @@ class GSCFRMDFORM_Lib
 	}
 
 	/**
-	 * Revoke the Google Sheets API token (automatic/manual).
+	 * Revoke the Google Sheets API token for auto/manual integration.
 	 *
-	 * @param string $access_code The access code to be revoked.
+	 * @param string $access_code JSON-encoded token string.
 	 */
 	public static function revokeToken_auto_manual($access_code)
 	{
-
 		$clientId = get_option('gscfrmdform_client_id');
 		$clientSecret = get_option('gscfrmdform_secret_id');
+
 		if (!empty($clientId) && !empty($clientSecret)) {
 			$client = new Google_Client();
 			$client->setClientId($clientId);
 			$client->setClientSecret($clientSecret);
+
 			$tokendecode = json_decode($access_code);
 			if (!empty($tokendecode)) {
 				$token = isset($tokendecode->access_token) ? $tokendecode->access_token : '';
-				if ($token != '') {
+				if (!empty($token)) {
 					$client->revokeToken($token);
 				}
 			}
 		}
 	}
 
+	/**
+	 * Revoke token for auto integration with multisite/client-type detection.
+	 *
+	 * @param string $access_code JSON-encoded token string.
+	 */
 	public static function revokeToken_auto($access_code)
 	{
+		// Fetch API credentials based on site type
 		if (is_multisite()) {
-			// Fetch API creds
 			$api_creds = get_site_option('formidablegsc_api_creds');
 		} else {
-			// Fetch API creds
 			$api_creds = get_option('formidablegsc_api_creds');
 		}
+
 		$newClientSecret = get_option('is_new_client_secret_frmgsc');
+
+		// Determine client ID/Secret based on selected app type
 		$clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
 		$clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
 
 		$client = new Google_Client();
 		$client->setClientId($clientId);
 		$client->setClientSecret($clientSecret);
+
 		$tokendecode = json_decode($access_code);
 		if (!empty($tokendecode)) {
 			$token = isset($tokendecode->access_token) ? $tokendecode->access_token : '';
-			if ($token != '') {
+			if (!empty($token)) {
 				$client->revokeToken($token);
 			}
 		}
 	}
+
 
 }

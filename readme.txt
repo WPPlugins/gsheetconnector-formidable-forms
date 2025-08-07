@@ -6,8 +6,8 @@ Tested up to: 6.8
 Requires at least: 5.6  
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.1.1
-License: GPLv3
+Stable tag: 1.1.2
+License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
 ## Description
@@ -155,6 +155,20 @@ It is essential to understand and agree to the terms of service and privacy poli
 For dedicated support and assistance, visit our official support forum on the [GSheetConnector](https://www.gsheetconnector.com/) website.
 
 == Changelog ==
+
+= 1.1.2 = (07-08-2025)
+- Added General Settings under the Settings tab for better configuration control.
+- Extensions tab to showcase and promote our other plugins.
+- Added user role settings to manage permissions.
+- Resolved issue with incorrect page name in the Form Feed tab.
+- Replaced static <script> and <link> tags with wp_enqueue_script and wp_enqueue_style for proper asset loading and dependency management.
+- Eliminated all remote file inclusions to improve security and meet WordPress repository requirements.
+- Escaped all variables and options before outputting to the frontend or admin interface.
+- Corrected text domain to match the plugin slug for consistent internationalization support.
+- Blocked direct file access by adding appropriate file-level checks (e.g., defined( 'ABSPATH' ) || exit;).
+- Implemented proper nonce verification and security best practices throughout AJAX and form submissions.
+- Passed Plugin Check review with all critical issues resolved.
+- UI Changes.
 
 = 1.1.1 = (16-07-2025)
 - Tested up to latest version of WordPress 6.8.1.
