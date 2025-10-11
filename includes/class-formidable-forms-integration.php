@@ -33,6 +33,10 @@ if (isset($_GET['code'])) {
 <!-- Save Google API Setting Option-->
 
 <div class="card-wp dropdownoption">
+	
+	<h2><?php esc_html_e('Integration', 'gsheetconnector-formidable-forms'); ?></h2>
+	
+	<div class="row">
 	<label
 		for="gscfrmdform_dro_option"><?php esc_html_e('Choose Google API Setting :', 'gsheetconnector-formidable-forms'); ?></label>
 	<select id="gscfrmdform_dro_option" name="gscfrmdform_dro_option">
@@ -45,17 +49,18 @@ if (isset($_GET['code'])) {
 	</select>
 	<p class="int-meth-btn-gscfrmdform">
 		<a href="https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro" target="_blank">
-			<button id="upgrade-gscfrmdform" class="button button-primary">
+			<button id="upgrade-gscfrmdform" class="btn-upgrade">
 				<?php esc_html_e('Upgrade to PRO', 'gsheetconnector-formidable-forms'); ?>
 			</button>
 		</a>
 		&nbsp;
 		<span class="loading-sign-gscfrmdform-method-api">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
 	</p>
-
+	</div>
 </div>
 <input type="hidden" name="get_code" id="get_code"
-	value="<?php echo (isset($_GET['code']) && $_GET['code'] != "") ? '1' : '0'; ?>">
+	value="<?php echo esc_attr( ( isset( $_GET['code'] ) && $_GET['code'] !== '' ) ? '1' : '0' ); ?>">
+
 <input type="hidden" name="gscfrmdform_manual_setting" id="gscfrmdform_manual_setting" value="">
 
 <input type="hidden" name="redirect_auth_gscfrmdform" id="redirect_auth_gscfrmdform"
@@ -69,10 +74,9 @@ if (isset($_GET['code'])) {
 
 <div class="card-wp api_existing_setting_gscfrmdfrm">
 	<h2 class="titles">
-		<span class="title1"><?php esc_html_e('Formidable Forms - ', 'gsheetconnector-formidable-forms'); ?></span>
-		<span class="title"><?php esc_html_e('Google Sheet Integration', 'gsheetconnector-formidable-forms'); ?></span>
+		 <?php esc_html_e('Formidable Forms - Google Sheet Integration', 'gsheetconnector-formidable-forms'); ?> 
 	</h2>
-	<hr>
+	 
 	<?php if (empty(get_option('frmgsc_gs_token'))) { ?>
 		<div class="wpform-gs-alert-kk" id="google-drive-msg">
 			<p class="wpform-gs-alert-heading">
@@ -81,33 +85,29 @@ if (isset($_GET['code'])) {
 			<ol class="wpform-gs-alert-steps">
 				<li><?php esc_html_e('Click on the "Sign In With Google" button.', 'gsheetconnector-formidable-forms'); ?>
 				</li>
-				<li><?php esc_html_e('Grant permissions for the following:', 'gsheetconnector-formidable-forms'); ?>
-					<ul class="wpform-gs-alert-permissions">
-						<li><?php esc_html_e('Google Drive', 'gsheetconnector-formidable-forms'); ?></li>
-						<li><?php esc_html_e('Google Sheets', 'gsheetconnector-formidable-forms'); ?>
-							<span><?php esc_html_e('* Ensure that you enable the checkbox for each of these services.', 'gsheetconnector-formidable-forms'); ?></span>
-						</li>
-					</ul>
-
+				<li><?php esc_html_e('Grant permissions for the following:', 'gsheetconnector-formidable-forms'); ?></li>
+				<li><?php esc_html_e('Google Drive', 'gsheetconnector-formidable-forms'); ?></li>
+				<li><?php esc_html_e('Google Sheets', 'gsheetconnector-formidable-forms'); ?>
+					<span><?php esc_html_e('* Ensure that you enable the checkbox for each of these services.', 'gsheetconnector-formidable-forms'); ?></span>
 				</li>
 				<li><?php esc_html_e('This will allow the integration to access your Google Drive and Google Sheets.', 'gsheetconnector-formidable-forms'); ?>
 				</li>
 			</ol>
 		</div>
 	<?php } ?>
-	<p>
-		<label><?php esc_html_e('Google Access Code', 'gsheetconnector-formidable-forms'); ?></label>
+	<div class="row">
+		<label><?php esc_html_e('Google Access Code : ', 'gsheetconnector-formidable-forms'); ?></label>
 		<?php if (!empty(get_option('frmgsc_gs_token')) && get_option('frmgsc_gs_token') !== '') { ?>
 			<input type="text" name="google-access-code" id="ffforms-setting-google-access-code" value="" disabled
 				placeholder="<?php esc_attr_e('Currently Active', 'gsheetconnector-formidable-forms'); ?>" />
 			<input type="button" name="wp-deactivate-log" id="wp-deactivate-log"
 				value="<?php esc_attr_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>"
-				class="button button-primary" />
-			<span class="tooltip2">
-				<img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL); ?>assets/img/help.png" class="help-icon">
-				<span
-					class="tooltiptext2 tooltip-right"><?php esc_html_e('On deactivation, all your data saved with authentication will be removed, and you need to reauthenticate with your Google account and configure sheet name and tab.', 'gsheetconnector-formidable-forms'); ?></span>
-			</span>
+				class="button button-primary" /> 
+		
+		 <span class="tooltip-new" data-tooltip="<?php esc_html_e('On deactivation, all your data saved with authentication will be removed and you need to reauthenticate with your google account and configure sheet name and tab.', 'gsheetconnector-wpforms-pro'); ?>" data-tooltip-pos="right" data-tooltip-length="medium">
+                        <i class="gswoo-helop-icon fa fa-question-circle"></i></span> 
+		
+		
 			<span class="loading-sign-gscfrmdform-deactive">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
 			<?php
 		} else {
@@ -135,7 +135,7 @@ if (isset($_GET['code'])) {
 			<?php } ?>
 		<?php } ?>
 		<span class="loading-sign-gscfrmdform">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-	</p>
+	</div>
 	<?php
 	// Resolved - Google Sheet permission issues - START
 	if (!empty(get_option('gscfrmdform_verify')) && (get_option('gscfrmdform_verify') == 'invalid-auth')) {
@@ -180,18 +180,14 @@ if (isset($_GET['code'])) {
 		}
 	}
 	?>
-
-	<div id="woogsc-gsc-cta" class="woogsc-gsc-privacy-box">
-		<div class="woogsc-gsc-table">
-			<div class="woogsc-gsc-less-free">
-				<p><i class="dashicons dashicons-lock"></i>
-					<?php esc_html_e('We do not store any of the data from your Google account on our servers, everything is processed & stored on your server. We take your privacy extremely seriously and ensure it is never misused.', 'gsheetconnector-formidable-forms'); ?>
-				</p> <a href="https://gsheetconnector.com/usage-tracking/" target="_blank"
-					rel="noopener noreferrer"><?php esc_html_e('Learn more.', 'gsheetconnector-formidable-forms'); ?></a>
-			</div>
-		</div>
+	
+	<div class="msg success-msg">
+		<i class="fa-solid fa-lock"></i>
+			<p>
+			<?php esc_html_e('We do not store any of the data from your Google account on our servers, everything is processed & stored on your server. We take your privacy extremely seriously and ensure it is never misused.', 'gsheetconnector-formidable-forms'); ?> <a href="https://gsheetconnector.com/usage-tracking/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Learn more.', 'gsheetconnector-formidable-forms'); ?></a></p>
 	</div>
 
+	 
 	<span class="ffforms-setting-fields">
 		<label><?php esc_html_e('Debug Log ->', 'gsheetconnector-formidable-forms'); ?></label>
 		<button class="fmdgsc-logs"><?php esc_html_e('View', 'gsheetconnector-formidable-forms'); ?></button>
@@ -237,8 +233,7 @@ if (isset($_GET['code'])) {
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
 							</button>
-							<strong
-								style="color: black; font-weight: bold;"><?php esc_html_e('Compatibility', 'gsheetconnector-formidable-forms'); ?></strong>
+							<strong><?php esc_html_e('Compatibility', 'gsheetconnector-formidable-forms'); ?></strong>
 							<p><?php esc_html_e('Compatibility with Formidable-Forms Third-Party Plugins', 'gsheetconnector-formidable-forms'); ?>
 							</p>
 						</div>
@@ -250,8 +245,7 @@ if (isset($_GET['code'])) {
 							<button class="icon-button">
 								<span class="dashicons dashicons-chart-bar"></span>
 							</button>
-							<strong
-								style="color: black; font-weight: bold;"><?php esc_html_e('Multi Languages', 'gsheetconnector-formidable-forms'); ?></strong>
+							<strong><?php esc_html_e('Multi Languages', 'gsheetconnector-formidable-forms'); ?></strong>
 							<p><?php esc_html_e('This plugin supports multi-languages as well', 'gsheetconnector-formidable-forms'); ?>!
 							</p>
 						</div>
@@ -263,8 +257,7 @@ if (isset($_GET['code'])) {
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
 							</button>
-							<strong
-								style="color: black; font-weight: bold;"><?php esc_html_e('Support Wordpress multisites', 'gsheetconnector-formidable-forms'); ?></strong>
+							<strong><?php esc_html_e('Support Wordpress multisites', 'gsheetconnector-formidable-forms'); ?></strong>
 							<p><?php esc_html_e('With the use of a Multisite, you’ll also have a new level of user-available: the Super Admin.', 'gsheetconnector-formidable-forms'); ?>
 							</p>
 						</div>

@@ -2,7 +2,7 @@
 <?php
 function gsheetconnector_admin_footer_text()
 {
-  $review_url = 'https://wordpress.org/support/plugin/gsheetconnector-gravity-forms/reviews/';
+  $review_url = 'https://wordpress.org/support/plugin/gsheetconnector-formidable-forms/reviews/';
   $plugin_name = 'GSheetConnector For Formidable Forms';
 
   $text = sprintf(

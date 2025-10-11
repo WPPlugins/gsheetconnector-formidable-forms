@@ -15,10 +15,10 @@
 .system-debug-logs{
     position: relative;
     background-color: #fff;
-    padding: 20px;
+    padding:0;
     border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border: 1px solid #b5bfc9;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.1);
+    border:none;
     margin: 20px auto;
     width: 100%;
     box-sizing: border-box;

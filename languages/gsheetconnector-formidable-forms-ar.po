@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-08-07 20:27+0530\n"
-"PO-Revision-Date: 2025-08-07 20:27+0530\n"
+"POT-Creation-Date: 2025-08-13 18:13+0530\n"
+"PO-Revision-Date: 2025-08-13 18:13+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -27,15 +27,15 @@ msgid "Get Formidable Pro"
 msgstr "احصل على Promidable Pro"
 
 #: gsheetconnector-formidable-forms.php:236
-#: includes/class-formidable-forms-integration.php:87
+#: includes/class-formidable-forms-integration.php:90
 msgid "Google Sheets"
 msgstr "جداول بيانات جوجل"
 
-#: gsheetconnector-formidable-forms.php:306
+#: gsheetconnector-formidable-forms.php:298
 msgid "Settings saved successfully."
 msgstr "تم حفظ الإعدادات بنجاح."
 
-#: gsheetconnector-formidable-forms.php:763
+#: gsheetconnector-formidable-forms.php:755
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
@@ -43,17 +43,17 @@ msgstr ""
 "تتطلب الوظيفة الإضافية GSheetConnector تثبيت المكون الإضافي Formidable Form "
 "وتنشيطه."
 
-#: gsheetconnector-formidable-forms.php:865
-#: includes/pages/formidable-gs-setting-info.php:61
+#: gsheetconnector-formidable-forms.php:857
+#: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: gsheetconnector-formidable-forms.php:1031
+#: gsheetconnector-formidable-forms.php:1023
 msgid "Formidable Forms - GSheetConnector"
 msgstr "نماذج هائلة - GSheetConnector"
 
 #: includes/Action/class-frmformsgsheetconnector.php:31
-#: includes/Action/class-frmformsgsheetconnector.php:184
+#: includes/Action/class-frmformsgsheetconnector.php:191
 msgid "Send Your Forms Data To Google Sheet"
 msgstr "إرسال بيانات النماذج إلى جدول بيانات Google"
 
@@ -70,20 +70,20 @@ msgstr ""
 "استخدام العميل اليدوي / المفتاح السري (استخدم تكوين واجهة برمجة تطبيقات "
 "Google)"
 
-#: includes/Action/class-frmformsgsheetconnector.php:109
+#: includes/Action/class-frmformsgsheetconnector.php:110
 #: includes/pages/gsc-feed-google-sheet.php:58
 msgid "Authentication Required:"
 msgstr "المصادقة المطلوبة:"
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "You must have to"
 msgstr "  يجب أن تضطر إلى"
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "Authenticate using your Google Account"
 msgstr "المصادقة باستخدام حسابك على Google"
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid ""
 "along with Google Drive and Google Sheets Permissions in order to enable the "
 "settings for configuration."
@@ -91,46 +91,51 @@ msgstr ""
 "جنبا إلى جنب مع Google Drive وأذونات جداول بيانات Google لتمكين إعدادات "
 "التكوين."
 
-#: includes/Action/class-frmformsgsheetconnector.php:122
-#: includes/pages/edit-feed.php:51
+#: includes/Action/class-frmformsgsheetconnector.php:123
 msgid "Sheet Name"
 msgstr "اسم الورقة"
 
-#: includes/Action/class-frmformsgsheetconnector.php:130
-#: includes/pages/edit-feed.php:64
+#: includes/Action/class-frmformsgsheetconnector.php:131
 msgid "Sheet ID"
 msgstr "معرف الورقة"
 
-#: includes/Action/class-frmformsgsheetconnector.php:138
-#: includes/pages/edit-feed.php:77
+#: includes/Action/class-frmformsgsheetconnector.php:139
 msgid "Tab Name"
 msgstr "اسم علامة التبويب"
 
-#: includes/Action/class-frmformsgsheetconnector.php:146
-#: includes/pages/edit-feed.php:91
+#: includes/Action/class-frmformsgsheetconnector.php:147
 msgid "Tab ID"
 msgstr "تبويب ID"
 
-#: includes/Action/class-frmformsgsheetconnector.php:162
+#: includes/Action/class-frmformsgsheetconnector.php:163
 msgid "Google Sheets Link"
 msgstr "رابط جداول بيانات Google"
+
+#: includes/Action/class-frmformsgsheetconnector.php:176
+msgid "View Google Sheet"
+msgstr "عرض جوجل شيت"
 
 #: includes/class-formidable-form-utility.php:90
 msgid "There's something wrong with your code..."
 msgstr "هناك خطأ ما في التعليمات البرمجية الخاصة بك ..."
 
 #: includes/class-formidable-forms-integration.php:37
+#: includes/pages/formidable-gs-setting-info.php:68
+msgid "Integration"
+msgstr "دمج"
+
+#: includes/class-formidable-forms-integration.php:41
 msgid "Choose Google API Setting :"
 msgstr "اختر إعداد واجهة برمجة تطبيقات Google:"
 
-#: includes/class-formidable-forms-integration.php:40
+#: includes/class-formidable-forms-integration.php:44
 #: includes/pages/gsc-feed-google-sheet.php:39
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr ""
 "استخدام العميل / المفتاح السري الحالي (تكوين واجهة برمجة تطبيقات Google "
 "التلقائي)"
 
-#: includes/class-formidable-forms-integration.php:43
+#: includes/class-formidable-forms-integration.php:47
 msgid ""
 "Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To "
 "PRO)"
@@ -138,36 +143,32 @@ msgstr ""
 "استخدم العميل اليدوي / المفتاح السري (استخدم تكوين واجهة برمجة تطبيقات "
 "Google) (الترقية إلى PRO)"
 
-#: includes/class-formidable-forms-integration.php:49
-#: includes/pages/extensions/extensions.php:316
+#: includes/class-formidable-forms-integration.php:53
+#: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "التطور للنسخة المدفوعة المتطورة"
 
-#: includes/class-formidable-forms-integration.php:72
-msgid "Formidable Forms - "
-msgstr "أشكال هائلة - "
+#: includes/class-formidable-forms-integration.php:77
+msgid "Formidable Forms - Google Sheet Integration"
+msgstr "ورقة جوجل - تكامل نماذج النينجا"
 
-#: includes/class-formidable-forms-integration.php:73
-msgid "Google Sheet Integration"
-msgstr "جوجل شيت التكامل"
-
-#: includes/class-formidable-forms-integration.php:79
+#: includes/class-formidable-forms-integration.php:83
 msgid "Authenticate with your Google account, follow these steps:"
 msgstr "المصادقة باستخدام حساب Google الخاص بك ، اتبع الخطوات التالية:"
 
-#: includes/class-formidable-forms-integration.php:82
+#: includes/class-formidable-forms-integration.php:86
 msgid "Click on the \"Sign In With Google\" button."
 msgstr "انقر فوق الزر \"تسجيل الدخول باستخدام Google\"."
 
-#: includes/class-formidable-forms-integration.php:84
+#: includes/class-formidable-forms-integration.php:88
 msgid "Grant permissions for the following:"
 msgstr "منح أذونات لما يلي:"
 
-#: includes/class-formidable-forms-integration.php:86
+#: includes/class-formidable-forms-integration.php:89
 msgid "Google Drive"
 msgstr "غوغل درايف"
 
-#: includes/class-formidable-forms-integration.php:88
+#: includes/class-formidable-forms-integration.php:91
 msgid "* Ensure that you enable the checkbox for each of these services."
 msgstr "* تأكد من تمكين خانة الاختيار لكل من هذه الخدمات."
 
@@ -178,7 +179,7 @@ msgid ""
 msgstr "سيسمح هذا للتكامل بالوصول إلى Google Drive وجداول بيانات Google."
 
 #: includes/class-formidable-forms-integration.php:99
-msgid "Google Access Code"
+msgid "Google Access Code : "
 msgstr "رمز الوصول إلى جوجل"
 
 #: includes/class-formidable-forms-integration.php:102
@@ -189,11 +190,11 @@ msgstr "نشط حاليا"
 msgid "Deactivate"
 msgstr "تعطيل"
 
-#: includes/class-formidable-forms-integration.php:109
+#: includes/class-formidable-forms-integration.php:107
 msgid ""
-"On deactivation, all your data saved with authentication will be removed, "
-"and you need to reauthenticate with your Google account and configure sheet "
-"name and tab."
+"On deactivation, all your data saved with authentication will be removed and "
+"you need to reauthenticate with your google account and configure sheet name "
+"and tab."
 msgstr ""
 "عند إلغاء التنشيط ، ستتم إزالة جميع بياناتك المحفوظة باستخدام المصادقة ، "
 "وتحتاج إلى إعادة المصادقة باستخدام حساب Google الخاص بك وتكوين اسم الورقة "
@@ -222,7 +223,7 @@ msgid "Also,"
 msgstr "أيضًا"
 
 #: includes/class-formidable-forms-integration.php:152
-#: includes/pages/edit-feed.php:207
+#: includes/pages/edit-feed.php:199
 msgid "Click Here"
 msgstr "اضغط هنا"
 
@@ -248,7 +249,7 @@ msgstr ""
 "هناك خطأ ما! قد يكون رمز المصادقة الخاص بك غير صحيح أو منتهي الصلاحية. يرجى "
 "إلغاء التنشيط وإعادة المصادقة باستخدام الرمز."
 
-#: includes/class-formidable-forms-integration.php:188
+#: includes/class-formidable-forms-integration.php:187
 msgid ""
 "We do not store any of the data from your Google account on our servers, "
 "everything is processed & stored on your server. We take your privacy "
@@ -258,57 +259,57 @@ msgstr ""
 "كل شيء وتخزينه على الخادم الخاص بك. نحن نأخذ خصوصيتك على محمل الجد ونضمن عدم "
 "إساءة استخدامها أبدا."
 
-#: includes/class-formidable-forms-integration.php:190
+#: includes/class-formidable-forms-integration.php:187
 msgid "Learn more."
 msgstr "اعرف المزيد."
 
-#: includes/class-formidable-forms-integration.php:196
+#: includes/class-formidable-forms-integration.php:192
 msgid "Debug Log ->"
 msgstr "سجل التصحيح ->"
 
-#: includes/class-formidable-forms-integration.php:197
+#: includes/class-formidable-forms-integration.php:193
 #: includes/pages/gsc-feed-google-sheet.php:172
 msgid "View"
 msgstr "عرض"
 
-#: includes/class-formidable-forms-integration.php:198
+#: includes/class-formidable-forms-integration.php:194
 #: includes/pages/formidable-forms-integrate-system-info.php:36
 msgid "Clear"
 msgstr "مسح"
 
-#: includes/class-formidable-forms-integration.php:216
+#: includes/class-formidable-forms-integration.php:212
 msgid "No errors found."
 msgstr "لم يتم العثور على أخطاء."
 
-#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:216
 msgid "No log file exists as no errors are generated"
 msgstr "لا يوجد ملف سجل حيث لا يتم إنشاء أخطاء"
 
-#: includes/class-formidable-forms-integration.php:230
+#: includes/class-formidable-forms-integration.php:226
 msgid "Next steps…"
 msgstr "الخطوات التالية..."
 
-#: includes/class-formidable-forms-integration.php:241
+#: includes/class-formidable-forms-integration.php:236
 msgid "Compatibility"
 msgstr "التوافق"
 
-#: includes/class-formidable-forms-integration.php:242
+#: includes/class-formidable-forms-integration.php:237
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "التوافق مع المكونات الإضافية لجهات خارجية لأشكال الجاذبية"
 
-#: includes/class-formidable-forms-integration.php:254
+#: includes/class-formidable-forms-integration.php:248
 msgid "Multi Languages"
 msgstr "متعدد اللغات"
 
-#: includes/class-formidable-forms-integration.php:255
+#: includes/class-formidable-forms-integration.php:249
 msgid "This plugin supports multi-languages as well"
 msgstr "يدعم هذا البرنامج المساعد لغات متعددة أيضا!"
 
-#: includes/class-formidable-forms-integration.php:267
+#: includes/class-formidable-forms-integration.php:260
 msgid "Support Wordpress multisites"
 msgstr "دعم وورد متعدد المواقع"
 
-#: includes/class-formidable-forms-integration.php:268
+#: includes/class-formidable-forms-integration.php:261
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
@@ -316,35 +317,35 @@ msgstr ""
 "باستخدام متعدد المواقع ، سيكون لديك أيضا مستوى جديد من المستخدمين المتاحين: "
 "المشرف المتميز."
 
-#: includes/class-formidable-forms-integration.php:280
+#: includes/class-formidable-forms-integration.php:273
 msgid "Product Support"
 msgstr "دعم المنتج"
 
-#: includes/class-formidable-forms-integration.php:288
+#: includes/class-formidable-forms-integration.php:281
 msgid "Online Documentation"
 msgstr "التوثيق عبر الإنترنت..."
 
-#: includes/class-formidable-forms-integration.php:289
+#: includes/class-formidable-forms-integration.php:282
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "فهم جميع إمكانات النماذج الهائلة GsheetConnector"
 
-#: includes/class-formidable-forms-integration.php:298
+#: includes/class-formidable-forms-integration.php:291
 msgid "Ticket Support"
 msgstr "دعم التذاكر"
 
-#: includes/class-formidable-forms-integration.php:299
+#: includes/class-formidable-forms-integration.php:292
 msgid "Direct help from our qualified support team"
 msgstr "مساعدة مباشرة من فريق الدعم المؤهل لدينا"
 
-#: includes/class-formidable-forms-integration.php:308
+#: includes/class-formidable-forms-integration.php:301
 msgid "Affiliate Program"
 msgstr "برنامج الانتساب"
 
-#: includes/class-formidable-forms-integration.php:309
+#: includes/class-formidable-forms-integration.php:302
 msgid "Earn flat 30"
 msgstr "اربح ٣٠"
 
-#: includes/class-formidable-forms-integration.php:310
+#: includes/class-formidable-forms-integration.php:303
 msgid "on every sale"
 msgstr "على كل عملية بيع"
 
@@ -361,7 +362,11 @@ msgstr "WordPress.org"
 msgid "Edit Feed and Integrate with Google Sheets"
 msgstr "تعديل الخلاصة والتكامل مع جداول بيانات Google"
 
-#: includes/pages/edit-feed.php:58
+#: includes/pages/edit-feed.php:51
+msgid "Sheet Name :"
+msgstr "اسم الورقة:"
+
+#: includes/pages/edit-feed.php:54
 msgid ""
 "Go to your google account and click on Google apps icon and than click "
 "Sheet, Select the name of the appropriate sheet you want to link your "
@@ -371,11 +376,19 @@ msgstr ""
 "فوق \"جداول البيانات\". حدد اسم الورقة المناسبة التي تريد ربط نموذج الاتصال "
 "الخاص بك أو إنشاء ورقة جديدة."
 
+#: includes/pages/edit-feed.php:61
+msgid "Sheet ID :"
+msgstr "معرف الورقة:"
+
 #: includes/pages/edit-feed.php:71
 msgid "you can get sheet id from your sheet URL"
 msgstr "يمكنك الحصول على معرف الورقة من عنوان URL للورقة"
 
-#: includes/pages/edit-feed.php:84
+#: includes/pages/edit-feed.php:77
+msgid "Tab Name :"
+msgstr "اسم علامة التبويب:"
+
+#: includes/pages/edit-feed.php:82
 msgid ""
 "Open your Google Sheet with which you want to link your contact form . You "
 "will notice a tab names at bottom of the screen. Copy the tab name where you "
@@ -384,37 +397,45 @@ msgstr ""
 "افتح ورقة Google التي تريد ربط نموذج الاتصال بها . ستلاحظ أسماء علامات "
 "التبويب في أسفل الشاشة. انسخ اسم علامة التبويب حيث تريد إدخال نموذج الاتصال."
 
-#: includes/pages/edit-feed.php:98
+#: includes/pages/edit-feed.php:89
+msgid "Tab ID :"
+msgstr "معرف علامة التبويب:"
+
+#: includes/pages/edit-feed.php:94
 msgid "you can get tab id from your sheet URL"
 msgstr "يمكنك الحصول على معرف علامة التبويب من عنوان URL للورقة"
 
-#: includes/pages/edit-feed.php:116
+#: includes/pages/edit-feed.php:112
 msgid "Sheet URL"
 msgstr "عنوان URL للورقة"
 
-#: includes/pages/edit-feed.php:140
+#: includes/pages/edit-feed.php:123
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+#: includes/pages/edit-feed.php:137
 msgid "Auto Google Sheet Settings "
 msgstr "MetForm - إعدادات ورقة جوجل"
 
-#: includes/pages/edit-feed.php:141 includes/pages/edit-feed.php:264
-#: includes/pages/edit-feed.php:328 includes/pages/edit-feed.php:433
+#: includes/pages/edit-feed.php:138 includes/pages/edit-feed.php:256
+#: includes/pages/edit-feed.php:320 includes/pages/edit-feed.php:407
 #: includes/pages/formidable-general-settings.php:17
 msgid "PRO"
 msgstr "النسخة المميزة"
 
-#: includes/pages/edit-feed.php:147
+#: includes/pages/edit-feed.php:144
 msgid "Google Spreadsheet Name"
 msgstr "اسم جدول بيانات Google"
 
-#: includes/pages/edit-feed.php:149 includes/pages/edit-feed.php:172
+#: includes/pages/edit-feed.php:146 includes/pages/edit-feed.php:165
 msgid "Select"
 msgstr "تحديد"
 
-#: includes/pages/edit-feed.php:153
+#: includes/pages/edit-feed.php:150
 msgid "Create New"
 msgstr "إنشاء جديد"
 
-#: includes/pages/edit-feed.php:161
+#: includes/pages/edit-feed.php:154
 msgid ""
 "Not fetching sheet details to the dropdown than add sheet and tab name "
 "manually."
@@ -422,11 +443,11 @@ msgstr ""
 "عدم جلب تفاصيل الورقة إلى القائمة المنسدلة بدلا من إضافة اسم الورقة وعلامة "
 "التبويب يدويا."
 
-#: includes/pages/edit-feed.php:170
+#: includes/pages/edit-feed.php:163
 msgid "Google Sheet Tab Name"
 msgstr "اسم علامة تبويب ورقة Google"
 
-#: includes/pages/edit-feed.php:181
+#: includes/pages/edit-feed.php:172
 msgid ""
 "Not fetching sheet Tab details to the dropdown than add sheet and tab name "
 "manually."
@@ -434,29 +455,25 @@ msgstr ""
 "عدم جلب تفاصيل الورقة إلى القائمة المنسدلة بدلا من إضافة اسم الورقة وعلامة "
 "التبويب يدويا."
 
-#: includes/pages/edit-feed.php:194
+#: includes/pages/edit-feed.php:186
 msgid "Create Spreadsheet"
 msgstr "إنشاء جدول بيانات"
 
-#: includes/pages/edit-feed.php:209
+#: includes/pages/edit-feed.php:201
 msgid " to fetch spreadsheet details."
 msgstr ""
 "<a id=\"gscfrmdform-sync\" data-init=\"yes\" class=\"sync-button\"> انقر هنا "
 "</a> لجلب تفاصيل جدول البيانات."
 
-#: includes/pages/edit-feed.php:327
+#: includes/pages/edit-feed.php:319
 msgid "Header Management "
 msgstr "إدارة الرأس "
 
-#: includes/pages/edit-feed.php:395
-msgid ""
-"Apply colors to the entire sheet, distinguishing odd and even rows for "
-"enhanced readability."
-msgstr ""
-"قم بتطبيق الألوان على الورقة بأكملها ، مع تمييز الصفوف الفردية والزوجية "
-"لتحسين إمكانية القراءة."
+#: includes/pages/edit-feed.php:338
+msgid "Freeze First Header Row."
+msgstr "تجميد صف الرأس الأول."
 
-#: includes/pages/edit-feed.php:417
+#: includes/pages/edit-feed.php:355 includes/pages/edit-feed.php:391
 msgid ""
 "This feature locks the top row in your selected sheet, providing a "
 "consistent reference point as you scroll through your data."
@@ -464,21 +481,29 @@ msgstr ""
 "تعمل هذه الميزة على تأمين الصف العلوي في الورقة المحددة، مما يوفر نقطة "
 "مرجعية متسقة أثناء التمرير عبر بياناتك."
 
-#: includes/pages/edit-feed.php:432
+#: includes/pages/edit-feed.php:373
+msgid ""
+"Apply colors to the entire sheet, distinguishing odd and even rows for "
+"enhanced readability."
+msgstr ""
+"قم بتطبيق الألوان على الورقة بأكملها ، مع تمييز الصفوف الفردية والزوجية "
+"لتحسين إمكانية القراءة."
+
+#: includes/pages/edit-feed.php:406
 msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "مزامنة إدخالات النماذج الهائلة مع جدول بيانات Google"
 
-#: includes/pages/extensions/extensions.php:290
-#: includes/pages/extensions/extensions.php:414
-#: includes/pages/extensions/extensions.php:428
+#: includes/pages/extensions/extensions.php:287
+#: includes/pages/extensions/extensions.php:411
+#: includes/pages/extensions/extensions.php:425
 msgid "Activate"
 msgstr "تفعيل"
 
-#: includes/pages/extensions/extensions.php:348
+#: includes/pages/extensions/extensions.php:345
 msgid "Already using PRO version"
 msgstr "تستخدم بالفعل إصدار PRO"
 
-#: includes/pages/extensions/extensions.php:409
+#: includes/pages/extensions/extensions.php:406
 msgid "Activated"
 msgstr "مفعل"
 
@@ -536,19 +561,15 @@ msgstr "موصل GSheetConnector الهائل"
 msgid "Version :"
 msgstr "الإصدار:"
 
-#: includes/pages/formidable-gs-setting-info.php:52
+#: includes/pages/formidable-gs-setting-info.php:59
 msgid "DASHBOARD"
 msgstr "DASHBOARD"
 
-#: includes/pages/formidable-gs-setting-info.php:59
-msgid "Integration"
-msgstr "دمج"
-
-#: includes/pages/formidable-gs-setting-info.php:60
+#: includes/pages/formidable-gs-setting-info.php:69
 msgid "Form Feeds"
 msgstr "موجزات النماذج"
 
-#: includes/pages/formidable-gs-setting-info.php:62
+#: includes/pages/formidable-gs-setting-info.php:71
 msgid "Extensions"
 msgstr "ملحقات"
 
@@ -595,3 +616,9 @@ msgstr "جموصل شيت"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com"
+
+#~ msgid "Formidable Forms - "
+#~ msgstr "أشكال هائلة - "
+
+#~ msgid "Google Sheet Integration"
+#~ msgstr "جوجل شيت التكامل"

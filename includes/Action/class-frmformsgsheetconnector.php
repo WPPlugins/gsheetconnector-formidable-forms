@@ -81,11 +81,12 @@ class GSCFrmdFromFields extends FrmFormAction {
 	    // Correctly derive $gscfrmdform_manual_setting from $options
 	    $gscfrmdform_manual_setting = get_option('gscfrmdform_manual_setting');
 	    
-	    if ($gscfrmdform_manual_setting == 0) {
-	        $selected_method = __('Use Existing Client/Secret Key (Auto Google API Configuration) ', 'gsheetconnector-formidable-forms');
-	    } elseif ($gscfrmdform_manual_setting == 1) {
-	        $selected_method = __('Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-formidable-forms');
-	    }
+	    if ( $gscfrmdform_manual_setting == 0 ) {
+        $selected_method = esc_html__( 'Use Existing Client/Secret Key (Auto Google API Configuration) ', 'gsheetconnector-formidable-forms' );
+      } elseif ( $gscfrmdform_manual_setting == 1 ) {
+        $selected_method = esc_html__( 'Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-formidable-forms' );
+      }
+
 
 	    if (!empty($authenticated) && $gsc_per == 'valid' && $gscfrmdform_manual_setting == 0) {
 	        $show_setting = 1;
@@ -167,8 +168,14 @@ class GSCFrmdFromFields extends FrmFormAction {
 				$sheet_id = trim( $sheet_id );
 				$tab_id   = trim( $tab_id );
 
-				$link = 'https://docs.google.com/spreadsheets/d/' . $sheet_id . '/edit#gid=' . $tab_id;
-				echo '<a href="' . esc_url( $link ) . '" target="_blank" class="google-sheets-button" style="background-color: #4CAF50; color: white; padding: 10px 20px; text-align: center; text-decoration: none; display: inline-block; border-radius: 5px;" >View Google Sheet</a>';
+				$link = 'https://docs.google.com/spreadsheets/d/' . rawurlencode( $sheet_id ) . '/edit#gid=' . rawurlencode( $tab_id );
+
+           printf(
+              '<a href="%1$s" target="_blank" class="google-sheets-button" style="background-color: #4CAF50; color: white; padding: 10px 20px; text-align: center; text-decoration: none; display: inline-block; border-radius: 5px;">%2$s</a>',
+            esc_url( $link ),
+               esc_html__( 'View Google Sheet', 'gsheetconnector-formidable-forms' )
+                );
+
 				?>
 				</td>
 			</tr>
@@ -181,7 +188,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 
 $obj = new GSCFrmdFromFields();
 // $obj->description = __('Send Your Forms Data To Google Sheet', 'gsheetconnector-formidableforms');
-$description           = __( 'Send Your Forms Data To Google Sheet', 'gsheetconnector-formidable-forms' );
+$description = esc_html__( 'Send Your Forms Data To Google Sheet', 'gsheetconnector-formidable-forms' );
 $group                 = 'GSheetConnector';
 $icon                  = 'frm_googlesheets_icon frm_icon_font'; // Set the icon to the custom icon path
 $post_type             = 'frm_form_action';

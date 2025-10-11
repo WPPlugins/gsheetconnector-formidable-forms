@@ -43,18 +43,15 @@ class Gscfrmdform_Connector_Free_Utility
    *
    * @param mixed $message
    */
-  public function logger($message)
-  {
-    if (defined('WP_DEBUG') && WP_DEBUG) {
-      if (is_array($message) || is_object($message)) {
-
-        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending data to Google Sheets: "' . $message, true);
-
-      } else {
-        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending data to Google Sheets: "' . $message->getMessage());
+  public function logger($message) {
+      if (WP_DEBUG === true) {
+         if (is_array($message) || is_object($message)) {
+            error_log(print_r($message, true));
+         } else {
+            error_log($message);
+         }
       }
-    }
-  }
+   }
 
 
   /**

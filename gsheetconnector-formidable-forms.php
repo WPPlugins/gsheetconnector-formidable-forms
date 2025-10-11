@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.1.2
+ * Version:      1.1.3
  * Requires at least: 5.6
  * Tested up to: 6.8
  * Requires PHP: 7.4
@@ -63,8 +63,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 
 /* End Customizing the Opt Message Freemius  */
 
-define('GSCFRMDFORM_VERSION_VERSION', '1.1.2');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.2');
+define('GSCFRMDFORM_VERSION_VERSION', '1.1.3');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.3');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');
@@ -244,15 +244,7 @@ class GSCFRMDFORM_Main
 	{
 		include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-gs-setting-info.php';
 	}
-	public function formidableforms_uninstall_plugin_notice()
-	{
-		$success_msg = Gscfrmdform_Connector_Free_Utility::instance()->admin_notice(array(
-			'type' => 'update',
-			'message' => esc_html('Uninstall Plugin Settings saved successfully.', 'gsheetconnector-formidable-forms')
-		));
-		echo wp_kses_post($success_msg);
-
-	}
+	
 
 	/**
 	 * Save feed settings in the database.
@@ -794,7 +786,7 @@ class GSCFRMDFORM_Main
 	{
 		if (is_admin() && (isset($_GET['page']) && ($_GET['page'] == 'formidable-form-google-sheet-config'))) {
 			wp_enqueue_style('frmdform-gs-connector-css', GSCFRMDFORM_VERSION_URL . 'assets/css/formidable-form-gs-connector.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-font', GSCFRMDFORM_VERSION_URL . 'assets/css/font-awesome.min.css', GSCFRMDFORM_VERSION_VERSION, true);
+			wp_enqueue_style('frmdform-gs-connector-font', GSCFRMDFORM_VERSION_URL . 'assets/css/fontawesome.css', GSCFRMDFORM_VERSION_VERSION, true);
 			wp_enqueue_style('frmdform-gs-connector-system', GSCFRMDFORM_VERSION_URL . 'assets/css/system-debug.css', GSCFRMDFORM_VERSION_VERSION, true);
 		}
 	}

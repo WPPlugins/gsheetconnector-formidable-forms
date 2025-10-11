@@ -1,13 +1,15 @@
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-08-07 20:25+0530\n"
-"PO-Revision-Date: 2025-08-07 20:32+0530\n"
+"POT-Creation-Date: 2025-08-13 18:16+0530\n"
+"PO-Revision-Date: 2025-08-13 18:16+0530\n"
+"Last-Translator: \n"
 "Language-Team: \n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 2.4.3\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
@@ -16,8 +18,6 @@ msgstr ""
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"Last-Translator: \n"
-"Language: zh_CN\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
@@ -26,31 +26,31 @@ msgid "Get Formidable Pro"
 msgstr "获取 Formidable Pro"
 
 #: gsheetconnector-formidable-forms.php:236
-#: includes/class-formidable-forms-integration.php:87
+#: includes/class-formidable-forms-integration.php:90
 msgid "Google Sheets"
 msgstr "Google表格"
 
-#: gsheetconnector-formidable-forms.php:306
+#: gsheetconnector-formidable-forms.php:298
 msgid "Settings saved successfully."
 msgstr "设置已成功保存。"
 
-#: gsheetconnector-formidable-forms.php:763
+#: gsheetconnector-formidable-forms.php:755
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
 msgstr "GSheetConnector Add-on 需要安装并激活 Formidable Form 插件。"
 
-#: gsheetconnector-formidable-forms.php:865
-#: includes/pages/formidable-gs-setting-info.php:61
+#: gsheetconnector-formidable-forms.php:857
+#: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "設置"
 
-#: gsheetconnector-formidable-forms.php:1031
+#: gsheetconnector-formidable-forms.php:1023
 msgid "Formidable Forms - GSheetConnector"
 msgstr "强大的形式 - GSheetConnector"
 
 #: includes/Action/class-frmformsgsheetconnector.php:31
-#: includes/Action/class-frmformsgsheetconnector.php:184
+#: includes/Action/class-frmformsgsheetconnector.php:191
 msgid "Send Your Forms Data To Google Sheet"
 msgstr "将表单数据发送到 Google 表格"
 
@@ -63,98 +63,99 @@ msgstr "使用现有客户端/密钥（自动 Google API 配置）"
 msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
 msgstr "使用手动客户端/密钥（使用您的 Google API 配置）"
 
-#: includes/Action/class-frmformsgsheetconnector.php:109
+#: includes/Action/class-frmformsgsheetconnector.php:110
 #: includes/pages/gsc-feed-google-sheet.php:58
 msgid "Authentication Required:"
 msgstr "需要身份验证："
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "You must have to"
 msgstr " 你必须必须 "
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "Authenticate using your Google Account"
 msgstr "使用您的 Google 帐号进行身份验证"
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
+#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid ""
 "along with Google Drive and Google Sheets Permissions in order to enable the "
 "settings for configuration."
 msgstr "以及 Google Drive 和 Google Sheets 权限，以便启用配置设置。"
 
-#: includes/Action/class-frmformsgsheetconnector.php:122
-#: includes/pages/edit-feed.php:51
+#: includes/Action/class-frmformsgsheetconnector.php:123
 msgid "Sheet Name"
 msgstr "工作表名称"
 
-#: includes/Action/class-frmformsgsheetconnector.php:130
-#: includes/pages/edit-feed.php:64
+#: includes/Action/class-frmformsgsheetconnector.php:131
 msgid "Sheet ID"
 msgstr "表 ID"
 
-#: includes/Action/class-frmformsgsheetconnector.php:138
-#: includes/pages/edit-feed.php:77
+#: includes/Action/class-frmformsgsheetconnector.php:139
 msgid "Tab Name"
 msgstr "选项卡名称"
 
-#: includes/Action/class-frmformsgsheetconnector.php:146
-#: includes/pages/edit-feed.php:91
+#: includes/Action/class-frmformsgsheetconnector.php:147
 msgid "Tab ID"
 msgstr "标签ID"
 
-#: includes/Action/class-frmformsgsheetconnector.php:162
+#: includes/Action/class-frmformsgsheetconnector.php:163
 msgid "Google Sheets Link"
 msgstr "Google 表格链接"
+
+#: includes/Action/class-frmformsgsheetconnector.php:176
+msgid "View Google Sheet"
+msgstr "查看 Google 表格"
 
 #: includes/class-formidable-form-utility.php:90
 msgid "There's something wrong with your code..."
 msgstr "您的代碼有問題..."
 
 #: includes/class-formidable-forms-integration.php:37
+#: includes/pages/formidable-gs-setting-info.php:68
+msgid "Integration"
+msgstr "集成"
+
+#: includes/class-formidable-forms-integration.php:41
 msgid "Choose Google API Setting :"
 msgstr "选择 Google API 设置："
 
-#: includes/class-formidable-forms-integration.php:40
+#: includes/class-formidable-forms-integration.php:44
 #: includes/pages/gsc-feed-google-sheet.php:39
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr "使用现有客户端/密钥（自动 Google API 配置）"
 
-#: includes/class-formidable-forms-integration.php:43
+#: includes/class-formidable-forms-integration.php:47
 msgid ""
 "Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To "
 "PRO)"
 msgstr "使用手动客户端/密钥（使用您的 Google API 配置）（升级到专业版）"
 
-#: includes/class-formidable-forms-integration.php:49
-#: includes/pages/extensions/extensions.php:316
+#: includes/class-formidable-forms-integration.php:53
+#: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "升级到专业版"
 
-#: includes/class-formidable-forms-integration.php:72
-msgid "Formidable Forms - "
-msgstr "强大的形式 -"
+#: includes/class-formidable-forms-integration.php:77
+msgid "Formidable Forms - Google Sheet Integration"
+msgstr "强大的表格 - Google 表格集成"
 
-#: includes/class-formidable-forms-integration.php:73
-msgid "Google Sheet Integration"
-msgstr "Google 表格集成"
-
-#: includes/class-formidable-forms-integration.php:79
+#: includes/class-formidable-forms-integration.php:83
 msgid "Authenticate with your Google account, follow these steps:"
 msgstr "使用您的 Google 帐户进行身份验证，请按照以下步骤操作："
 
-#: includes/class-formidable-forms-integration.php:82
+#: includes/class-formidable-forms-integration.php:86
 msgid "Click on the \"Sign In With Google\" button."
 msgstr "点击“使用 Google 登录”按钮。"
 
-#: includes/class-formidable-forms-integration.php:84
+#: includes/class-formidable-forms-integration.php:88
 msgid "Grant permissions for the following:"
 msgstr "授予以下权限："
 
-#: includes/class-formidable-forms-integration.php:86
+#: includes/class-formidable-forms-integration.php:89
 msgid "Google Drive"
 msgstr "谷歌云盘"
 
-#: includes/class-formidable-forms-integration.php:88
+#: includes/class-formidable-forms-integration.php:91
 msgid "* Ensure that you enable the checkbox for each of these services."
 msgstr "* 确保为其中每一项服务启用复选框。"
 
@@ -165,7 +166,7 @@ msgid ""
 msgstr "这将允许集成访问您的 Google Drive 和 Google 表格。"
 
 #: includes/class-formidable-forms-integration.php:99
-msgid "Google Access Code"
+msgid "Google Access Code : "
 msgstr "谷歌访问代码"
 
 #: includes/class-formidable-forms-integration.php:102
@@ -176,11 +177,11 @@ msgstr "目前活跃的"
 msgid "Deactivate"
 msgstr "停用"
 
-#: includes/class-formidable-forms-integration.php:109
+#: includes/class-formidable-forms-integration.php:107
 msgid ""
-"On deactivation, all your data saved with authentication will be removed, "
-"and you need to reauthenticate with your Google account and configure sheet "
-"name and tab."
+"On deactivation, all your data saved with authentication will be removed and "
+"you need to reauthenticate with your google account and configure sheet name "
+"and tab."
 msgstr ""
 "停用后，使用身份验证保存的所有数据都将被删除，您需要使用您的 Google 帐户重新"
 "进行身份验证并配置工作表名称和选项卡。"
@@ -207,7 +208,7 @@ msgid "Also,"
 msgstr "还 ，    "
 
 #: includes/class-formidable-forms-integration.php:152
-#: includes/pages/edit-feed.php:207
+#: includes/pages/edit-feed.php:199
 msgid "Click Here"
 msgstr "点击这里"
 
@@ -232,7 +233,7 @@ msgid ""
 msgstr ""
 "出事了！您的授权码可能不正确或已过期。请停用并使用代码重新进行身份验证。"
 
-#: includes/class-formidable-forms-integration.php:188
+#: includes/class-formidable-forms-integration.php:187
 msgid ""
 "We do not store any of the data from your Google account on our servers, "
 "everything is processed & stored on your server. We take your privacy "
@@ -241,91 +242,91 @@ msgstr ""
 "我们不会将您的Google帐户中的任何数据存储在我们的服务器上，所有内容都经过处理"
 "并存储在您的服务器上。我们非常重视您的隐私，并确保它永远不会被滥用。"
 
-#: includes/class-formidable-forms-integration.php:190
+#: includes/class-formidable-forms-integration.php:187
 msgid "Learn more."
 msgstr "了解更多。"
 
-#: includes/class-formidable-forms-integration.php:196
+#: includes/class-formidable-forms-integration.php:192
 msgid "Debug Log ->"
 msgstr "调试日志 ->"
 
-#: includes/class-formidable-forms-integration.php:197
+#: includes/class-formidable-forms-integration.php:193
 #: includes/pages/gsc-feed-google-sheet.php:172
 msgid "View"
 msgstr "查看"
 
-#: includes/class-formidable-forms-integration.php:198
+#: includes/class-formidable-forms-integration.php:194
 #: includes/pages/formidable-forms-integrate-system-info.php:36
 msgid "Clear"
 msgstr "清除"
 
-#: includes/class-formidable-forms-integration.php:216
+#: includes/class-formidable-forms-integration.php:212
 msgid "No errors found."
 msgstr "没有发现错误."
 
-#: includes/class-formidable-forms-integration.php:220
+#: includes/class-formidable-forms-integration.php:216
 msgid "No log file exists as no errors are generated"
 msgstr "不存在日志文件，因为不会生成任何错误"
 
-#: includes/class-formidable-forms-integration.php:230
+#: includes/class-formidable-forms-integration.php:226
 msgid "Next steps…"
 msgstr "下一步…"
 
-#: includes/class-formidable-forms-integration.php:241
+#: includes/class-formidable-forms-integration.php:236
 msgid "Compatibility"
 msgstr "兼容性"
 
-#: includes/class-formidable-forms-integration.php:242
+#: includes/class-formidable-forms-integration.php:237
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "与 Formidable-Forms 第三方插件的兼容性"
 
-#: includes/class-formidable-forms-integration.php:254
+#: includes/class-formidable-forms-integration.php:248
 msgid "Multi Languages"
 msgstr "多语言"
 
-#: includes/class-formidable-forms-integration.php:255
+#: includes/class-formidable-forms-integration.php:249
 msgid "This plugin supports multi-languages as well"
 msgstr "这个插件也支持多种语言！"
 
-#: includes/class-formidable-forms-integration.php:267
+#: includes/class-formidable-forms-integration.php:260
 msgid "Support Wordpress multisites"
 msgstr "支持Wordpress多站点"
 
-#: includes/class-formidable-forms-integration.php:268
+#: includes/class-formidable-forms-integration.php:261
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
 msgstr "通过使用多站点，您还将拥有一个新的用户可用级别：超级管理员。"
 
-#: includes/class-formidable-forms-integration.php:280
+#: includes/class-formidable-forms-integration.php:273
 msgid "Product Support"
 msgstr "产品支持"
 
-#: includes/class-formidable-forms-integration.php:288
+#: includes/class-formidable-forms-integration.php:281
 msgid "Online Documentation"
 msgstr "在线文档"
 
-#: includes/class-formidable-forms-integration.php:289
+#: includes/class-formidable-forms-integration.php:282
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "了解 Formidable-Forms GsheetConnector 的所有功能"
 
-#: includes/class-formidable-forms-integration.php:298
+#: includes/class-formidable-forms-integration.php:291
 msgid "Ticket Support"
 msgstr "购买支持"
 
-#: includes/class-formidable-forms-integration.php:299
+#: includes/class-formidable-forms-integration.php:292
 msgid "Direct help from our qualified support team"
 msgstr "官方专业团队为您直接提供帮助"
 
-#: includes/class-formidable-forms-integration.php:308
+#: includes/class-formidable-forms-integration.php:301
 msgid "Affiliate Program"
 msgstr "联盟计划"
 
-#: includes/class-formidable-forms-integration.php:309
+#: includes/class-formidable-forms-integration.php:302
 msgid "Earn flat 30"
 msgstr "赚取固定 30"
 
-#: includes/class-formidable-forms-integration.php:310
+#: includes/class-formidable-forms-integration.php:303
 msgid "on every sale"
 msgstr "在每笔销售中"
 
@@ -342,7 +343,11 @@ msgstr "WordPress.org"
 msgid "Edit Feed and Integrate with Google Sheets"
 msgstr "编辑 Feed 并与 Google 表格集成"
 
-#: includes/pages/edit-feed.php:58
+#: includes/pages/edit-feed.php:51
+msgid "Sheet Name :"
+msgstr "片材名称："
+
+#: includes/pages/edit-feed.php:54
 msgid ""
 "Go to your google account and click on Google apps icon and than click "
 "Sheet, Select the name of the appropriate sheet you want to link your "
@@ -351,11 +356,19 @@ msgstr ""
 "转到您的Google帐户，然后单击Google应用程序图标，然后单击“工作表”，选择要链接"
 "联系表单的相应工作表的名称或创建新工作表。"
 
+#: includes/pages/edit-feed.php:61
+msgid "Sheet ID :"
+msgstr "工作表 ID："
+
 #: includes/pages/edit-feed.php:71
 msgid "you can get sheet id from your sheet URL"
 msgstr "您可以从工作表 URL 获取工作表 ID"
 
-#: includes/pages/edit-feed.php:84
+#: includes/pages/edit-feed.php:77
+msgid "Tab Name :"
+msgstr "选项卡名称："
+
+#: includes/pages/edit-feed.php:82
 msgid ""
 "Open your Google Sheet with which you want to link your contact form . You "
 "will notice a tab names at bottom of the screen. Copy the tab name where you "
@@ -364,92 +377,104 @@ msgstr ""
 "打开要链接联系表单的 Google 表格。您会注意到屏幕底部的选项卡名称。将选项卡名"
 "称复制到要输入联系人表单的位置。"
 
-#: includes/pages/edit-feed.php:98
+#: includes/pages/edit-feed.php:89
+msgid "Tab ID :"
+msgstr "选项卡 ID："
+
+#: includes/pages/edit-feed.php:94
 msgid "you can get tab id from your sheet URL"
 msgstr "您可以从工作表 URL 获取选项卡 ID"
 
-#: includes/pages/edit-feed.php:116
+#: includes/pages/edit-feed.php:112
 msgid "Sheet URL"
 msgstr "工作表 URL"
 
-#: includes/pages/edit-feed.php:140
+#: includes/pages/edit-feed.php:123
+msgid "Save Changes"
+msgstr "保存更改"
+
+#: includes/pages/edit-feed.php:137
 msgid "Auto Google Sheet Settings "
 msgstr "自动 Google 表格设置 ："
 
-#: includes/pages/edit-feed.php:141 includes/pages/edit-feed.php:264
-#: includes/pages/edit-feed.php:328 includes/pages/edit-feed.php:433
+#: includes/pages/edit-feed.php:138 includes/pages/edit-feed.php:256
+#: includes/pages/edit-feed.php:320 includes/pages/edit-feed.php:407
 #: includes/pages/formidable-general-settings.php:17
 msgid "PRO"
 msgstr "升级到专业版"
 
-#: includes/pages/edit-feed.php:147
+#: includes/pages/edit-feed.php:144
 msgid "Google Spreadsheet Name"
 msgstr "Google 电子表格名称"
 
-#: includes/pages/edit-feed.php:149 includes/pages/edit-feed.php:172
+#: includes/pages/edit-feed.php:146 includes/pages/edit-feed.php:165
 msgid "Select"
 msgstr "选择 "
 
-#: includes/pages/edit-feed.php:153
+#: includes/pages/edit-feed.php:150
 msgid "Create New"
 msgstr "创建新的"
 
-#: includes/pages/edit-feed.php:161
+#: includes/pages/edit-feed.php:154
 msgid ""
 "Not fetching sheet details to the dropdown than add sheet and tab name "
 "manually."
 msgstr "不获取工作表详细信息到下拉列表，而是手动添加工作表和选项卡名称。"
 
-#: includes/pages/edit-feed.php:170
+#: includes/pages/edit-feed.php:163
 msgid "Google Sheet Tab Name"
 msgstr "Google 表格标签页名称"
 
-#: includes/pages/edit-feed.php:181
+#: includes/pages/edit-feed.php:172
 msgid ""
 "Not fetching sheet Tab details to the dropdown than add sheet and tab name "
 "manually."
 msgstr "不将工作表标签详细信息提取到下拉列表中，而是手动添加工作表和标签名称。"
 
-#: includes/pages/edit-feed.php:194
+#: includes/pages/edit-feed.php:186
 msgid "Create Spreadsheet"
 msgstr "创建新电子表格"
 
-#: includes/pages/edit-feed.php:209
+#: includes/pages/edit-feed.php:201
 msgid " to fetch spreadsheet details."
 msgstr "以获取电子表格详细信息。"
 
-#: includes/pages/edit-feed.php:327
+#: includes/pages/edit-feed.php:319
 msgid "Header Management "
 msgstr "标头管理"
 
-#: includes/pages/edit-feed.php:395
-msgid ""
-"Apply colors to the entire sheet, distinguishing odd and even rows for "
-"enhanced readability."
-msgstr "将颜色应用于整个工作表，区分奇数行和偶数行，以提高可读性。"
+#: includes/pages/edit-feed.php:338
+msgid "Freeze First Header Row."
+msgstr "冻结第一个标题行。"
 
-#: includes/pages/edit-feed.php:417
+#: includes/pages/edit-feed.php:355 includes/pages/edit-feed.php:391
 msgid ""
 "This feature locks the top row in your selected sheet, providing a "
 "consistent reference point as you scroll through your data."
 msgstr ""
 "此功能可锁定所选工作表中的顶行，从而在您滚动浏览数据时提供一致的参考点。"
 
-#: includes/pages/edit-feed.php:432
+#: includes/pages/edit-feed.php:373
+msgid ""
+"Apply colors to the entire sheet, distinguishing odd and even rows for "
+"enhanced readability."
+msgstr "将颜色应用于整个工作表，区分奇数行和偶数行，以提高可读性。"
+
+#: includes/pages/edit-feed.php:406
 msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "同步 - 将 Avada 表单条目同步到 Google 表格"
 
-#: includes/pages/extensions/extensions.php:290
-#: includes/pages/extensions/extensions.php:414
-#: includes/pages/extensions/extensions.php:428
+#: includes/pages/extensions/extensions.php:287
+#: includes/pages/extensions/extensions.php:411
+#: includes/pages/extensions/extensions.php:425
 msgid "Activate"
 msgstr "启用"
 
-#: includes/pages/extensions/extensions.php:348
+#: includes/pages/extensions/extensions.php:345
 msgid "Already using PRO version"
 msgstr "已在使用 PRO 版本"
 
-#: includes/pages/extensions/extensions.php:409
+#: includes/pages/extensions/extensions.php:406
 msgid "Activated"
 msgstr "激活"
 
@@ -506,19 +531,15 @@ msgstr "强大的 GSheetConnector"
 msgid "Version :"
 msgstr "版本："
 
-#: includes/pages/formidable-gs-setting-info.php:52
+#: includes/pages/formidable-gs-setting-info.php:59
 msgid "DASHBOARD"
 msgstr "仪表盘"
 
-#: includes/pages/formidable-gs-setting-info.php:59
-msgid "Integration"
-msgstr "集成"
-
-#: includes/pages/formidable-gs-setting-info.php:60
+#: includes/pages/formidable-gs-setting-info.php:69
 msgid "Form Feeds"
 msgstr "换页"
 
-#: includes/pages/formidable-gs-setting-info.php:62
+#: includes/pages/formidable-gs-setting-info.php:71
 msgid "Extensions"
 msgstr "扩展"
 
@@ -564,3 +585,9 @@ msgstr "GSheet连接器"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid "Formidable Forms - "
+#~ msgstr "强大的形式 -"
+
+#~ msgid "Google Sheet Integration"
+#~ msgstr "Google 表格集成"

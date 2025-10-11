@@ -45,14 +45,23 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 		<small><?php echo esc_html(__('Version :', 'gsheetconnector-formidable-forms')); ?>
 			<?php echo esc_html($plugin_version, 'gsheetconnector-formidable-forms'); ?> </small>
 	</h1>
-	<a href="https://support.gsheetconnector.com/kb" title="gsheet Knowledge Base" target="_blank"
-		class="button gsheet-help"><i class="dashicons dashicons-editor-help"></i></a>
+	<ul>
+        <li><a href="<?php echo admin_url( 'admin.php?page=formidable-form-google-sheet-config&tab=extensions', 'gsconnector' ); ?>" title="Extensions">
+          <i class="fa-solid fa-puzzle-piece"></i></a></li>
+        <li><a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/installation-process-free-version" title="Document" target="_blank" rel="noopener noreferrer">
+			<i class="fa-regular fa-file-lines"></i></a></li>
+        <li><a href="https://www.gsheetconnector.com/support" title="Support" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-life-ring"></i></a></li>
+        <li><a href="https://wordpress.org/plugins/gsheetconnector-formidable-forms/#developers" title="Changelog" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bullhorn"></i></a></li>
+    </ul>
 </div>
 
+<div class="breadcrumb">
 <span class="dashboard-gsc"><?php echo esc_html(__('DASHBOARD', 'gsheetconnector-formidable-forms')); ?></span>
 <span class="divider-gsc"> / </span>
 <span class="modules-gsc"> <?php echo esc_html($active_tab_name); ?></span>
-<div class="wrap">
+</div>
+
+
 	<?php
 
 	$tabs = array(
@@ -65,7 +74,7 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 	);
 
 	echo '<div id="icon-themes" class="icon32"><br></div>';
-	echo '<h2 class="nav-tab-wrapper">';
+	echo '<div class="nav-tab-wrapper">';
 
 	foreach ($tabs as $tab => $name) {
 		$class = ($tab == $active_tab) ? ' nav-tab-active' : '';
@@ -78,7 +87,7 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 			)
 		) . '">' . wp_kses($name, $allowed_tags) . '</a>';
 	}
-	echo '</h2>';
+	echo '</div><div class="wrap-gsc">';
 
 	switch ($active_tab) {
 		case 'integration':

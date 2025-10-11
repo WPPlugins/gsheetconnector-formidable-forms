@@ -46,62 +46,58 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             <h2 class="info-headers">
                 <?php echo esc_html(__('Edit Feed and Integrate with Google Sheets', 'gsheetconnector-formidable-forms')); ?>
             </h2>
-            <div class="field-row">
+            <div class="field-row row">
                 <label
-                    for="edit-sheet-name"><?php echo esc_html(__('Sheet Name', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-sheet-name"><?php echo esc_html(__('Sheet Name :', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-sheet-name" name="formidable-gs[sheet-name-custom]"
                     value="<?php echo esc_attr($sheet_name); ?>">
-                <div class="tooltip-new">
-                    <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                        class="help-icon">
-                    <span
-                        class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("Go to your google account and click on Google apps icon and than click Sheet, Select the name of the appropriate sheet you want to link your contact form or create new sheet.", "gsheetconnector-formidable-forms")); ?></span>
-                </div>
+              	<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Go to your google account and click on Google apps icon and than click Sheet, Select the name of the appropriate sheet you want to link your contact form or create new sheet.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium">
+                        <i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+				
             </div> <!-- field row #end -->
 
-            <div class="field-row">
+            <div class="field-row row">
                 <label
-                    for="edit-sheet-id"><?php echo esc_html(__('Sheet ID', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-sheet-id"><?php echo esc_html(__('Sheet ID :', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-sheet-id" name="formidable-gs[sheet-id-custom]"
                     value="<?php echo esc_attr($sheet_id); ?>">
-                <div class="tooltip-new">
+               <?php /*?> <div class="tooltip-new">
                     <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
                         class="help-icon">
                     <span
                         class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("you can get sheet id from your sheet URL", "gsheetconnector-formidable-forms")); ?></span>
-                </div>
+                </div><?php */?>
+				
+				<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("you can get sheet id from your sheet URL", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+				
             </div> <!-- field row #end -->
 
-            <div class="field-row">
+            <div class="field-row row">
                 <label
-                    for="edit-tab-name"><?php echo esc_html(__('Tab Name', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-tab-name"><?php echo esc_html(__('Tab Name :', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-tab-name" name="formidable-gs[sheet-tab-name-custom]"
                     value="<?php echo esc_attr($tab_name); ?>">
-                <div class="tooltip-new">
-                    <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                        class="help-icon">
-                    <span
-                        class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("Open your Google Sheet with which you want to link your contact form . You will notice a tab names at bottom of the screen. Copy the tab name where you want to have an entry of contact form.", "gsheetconnector-formidable-forms")); ?></span>
-                </div>
+              
+				
+				<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Open your Google Sheet with which you want to link your contact form . You will notice a tab names at bottom of the screen. Copy the tab name where you want to have an entry of contact form.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+				
             </div> <!-- field row #end -->
 
-            <div class="field-row">
+            <div class="field-row row">
 
                 <label
-                    for="edit-tab-id"><?php echo esc_html(__('Tab ID', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-tab-id"><?php echo esc_html(__('Tab ID :', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-tab-id" name="formidable-gs[tab-id-custom]"
                     value="<?php echo esc_attr($tab_id); ?>">
-                <div class="tooltip-new">
-                    <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                        class="help-icon">
-                    <span
-                        class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("you can get tab id from your sheet URL", "gsheetconnector-formidable-forms")); ?></span>
-                </div>
+               
+				
+				<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("you can get tab id from your sheet URL", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+				
             </div> <!-- field row #end -->
             <div class="sheet-url" id="sheet-url" style="display: flex;">
                 <?php if ((isset($sheet_id) && $sheet_id != "") && (isset($tab_id) && $tab_id != "")) {
                     ?>
-                    <label><?php echo esc_html('Google Sheet URL', 'gsheetconnector-formidable-forms'); ?>
+                    <label><?php echo esc_html('Google Sheet URL :', 'gsheetconnector-formidable-forms'); ?>
                     </label>
                     <?php
                     $sheet_url = sprintf(
@@ -111,7 +107,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                     );
                     ?>
 
-                    <a class="sheet-url-formidable button-secondary" href="<?php echo esc_url($sheet_url); ?>"
+                    <a class="sheet-url-formidable" href="<?php echo esc_url($sheet_url); ?>"
                         target="_blank">
                         <?php echo esc_html__('Sheet URL', 'gsheetconnector-formidable-forms'); ?>
                     </a>
@@ -124,7 +120,8 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             <input type="hidden" name="gs-ajax-nonce" id="gs-ajax-nonce"
                 value="<?php echo esc_attr(wp_create_nonce('gs-ajax-nonce')); ?>" />
             <input type="submit" name="execute-edit-feed-formidable" id="execute-save" class="button button-primary"
-                value="Save Changes">
+    value="<?php echo esc_attr__( 'Save Changes', 'gsheetconnector-formidable-forms' ); ?>">
+
 
         </div>
 
@@ -152,14 +149,10 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                             <option value="create_new">
                                 <?php echo esc_html(__('Create New', 'gsheetconnector-formidable-forms')); ?>
                             </option>
-                        </select>
-
-                        <span class="tooltip-new">
-                            <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                                class="help-icon">
-                            <span
-                                class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("Not fetching sheet details to the dropdown than add sheet and tab name manually.", "gsheetconnector-formidable-forms")); ?></span>
-                        </span>
+                        </select> 
+						
+						<span class="tooltip-new" data-tooltip="><?php echo esc_html(__("Not fetching sheet details to the dropdown than add sheet and tab name manually.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+						
                         <span class="error_msg" id="error_spread"></span>
                         <span class="loading-sign">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
 
@@ -174,12 +167,11 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
 
                         </select>
 
-                        <span class="tooltip-new">
-                            <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                                class="help-icon">
-                            <span
-                                class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("Not fetching sheet Tab details to the dropdown than add sheet and tab name manually.", "gsheetconnector-formidable-forms")); ?></span>
-                        </span>
+                        
+						
+						<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Not fetching sheet Tab details to the dropdown than add sheet and tab name manually.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+						
+						
                     </p>
 
                 </div>
@@ -341,15 +333,10 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                         <span
                             class="label-text"><?php echo esc_html('Freeze Header Row', 'gsheetconnector-formidable-forms'); ?></span>
 
-                    </div>
-
-                    <span class="tooltip-new">
-                        <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL); ?>assets/img/help.png" class="help-icon">
-                        <span
-                            class="tooltiptext tooltip-right-msg"><?php echo esc_html("Freeze First Header Row.", "gsheetconnector-formidable-forms"); ?>
-
-                        </span>
-                    </span>
+                    </div> 
+                    
+					<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Freeze First Header Row.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+					
                 </div>
                 <!-- Freeze header END-->
 
@@ -364,13 +351,8 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                             </label>
                             <span
                                 class="label-text"><?php echo esc_html('Header - Font Settings', 'gsheetconnector-formidable-forms'); ?></span>
-
-                            <span class="tooltip-new">
-                                <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                                    class="help-icon" alt="Help">
-                                <span
-                                    class="tooltiptext tooltip-right-msg"><?php echo esc_html("This feature locks the top row in your selected sheet, providing a consistent reference point as you scroll through your data.", "gsheetconnector-formidable-forms"); ?></span>
-                            </span>
+ 	
+							<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("This feature locks the top row in your selected sheet, providing a consistent reference point as you scroll through your data.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
                         </div>
                     </div>
                 </div>
@@ -386,14 +368,10 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                             <span class="slider round"></span>
                         </label>
                         <span
-                            class="label-text"><?php echo esc_html('Sheet Background Color', 'gsheetconnector-formidable-forms'); ?></span>
-
-                        <span class="tooltip-new">
-                            <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                                class="help-icon">
-                            <span
-                                class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("Apply colors to the entire sheet, distinguishing odd and even rows for enhanced readability.", 'gsheetconnector-formidable-forms')); ?></span>
-                        </span>
+                            class="label-text"><?php echo esc_html('Sheet Background Color', 'gsheetconnector-formidable-forms'); ?></span> 
+						
+						<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Apply colors to the entire sheet, distinguishing odd and even rows for enhanced readability.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+						
                     </div>
                 </div>
 
@@ -408,14 +386,10 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
                                 <span class="slider round"></span>
                             </label>
                             <span
-                                class="label-text"><?php echo esc_html('Row - Font Settings', 'gsheetconnector-formidable-forms'); ?></span>
-
-                            <span class="tooltip-new">
-                                <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/help.png'); ?>"
-                                    class="help-icon" alt="Help">
-                                <span
-                                    class="tooltiptext tooltip-right-msg"><?php echo esc_html(__("This feature locks the top row in your selected sheet, providing a consistent reference point as you scroll through your data.", 'gsheetconnector-formidable-forms')); ?></span>
-                            </span>
+                                class="label-text"><?php echo esc_html('Row - Font Settings', 'gsheetconnector-formidable-forms'); ?></span> 
+							
+							<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("This feature locks the top row in your selected sheet, providing a consistent reference point as you scroll through your data.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium"><i class="gswoo-helop-icon fa fa-question-circle"></i></span>
+							
                         </div>
                     </div>
                 </div>
