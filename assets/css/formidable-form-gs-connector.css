@@ -46,6 +46,12 @@ body {
 #wpbody-content .wrap-gsc p {
     font-size: 14px;
 }
+#wpbody-content p.sub-desc {
+    margin: 0 0 30px;
+    line-height: 22px;
+    font-size: 14px;
+    color: #64748b;
+}
 
 .wrap-gsc a {
     outline: none;
@@ -417,7 +423,7 @@ a.nav-tab img {
     border: 1px solid #d8d8d8 !important;
     border-radius: 5px !important;
     height: 44px !important;
-    max-width: 55%;
+    max-width: 38%;
 }
 
 .wrap-gsc select:focus {
@@ -575,23 +581,6 @@ a.nav-tab img {
     height: auto;
 }
 
-
-.btn-upgrade {
-	font-size:16px;
-	font-weight: 600;
-	padding:12px 20px;
-	border-radius: 5px;
-	background-color: #FFD700;
-    color: #873d10;
-	cursor: pointer;
-	margin-left: 10px;
-	border:1px solid #FFD700;
-}
-.btn-upgrade:hover {
-	color: #873d10;
-	background-color: #fff;
-	border:1px solid #873d10;
-}
 .license-tooltip {
     display: flex;
 }
@@ -1550,6 +1539,32 @@ input:disabled {
     background: #516f7a;
 }
 
+.btn-upgrade {
+	font-size: 15px;
+    font-weight: 500;
+    border: 1px solid #199436;
+    padding: 0 15px;
+    min-width: 200px;
+    height: 43px;
+    text-align: center;
+    background: #fff;
+    min-height: 28px;
+    border-radius: 5px;
+    color: #199436;
+    cursor: pointer;
+    transition-property: color;
+    transition-property: background;
+    transition-duration: .4s;
+    -webkit-transition-duration: 0.4s;
+    transition-timing-function: ease-in-out, ease-out;
+}
+.btn-upgrade:hover {
+	color: #fff;
+    background: #22af43;
+    border: 1px solid #22af43;
+}
+
+
 /* Loading spinner */
 .loading,
 .loading-select {
@@ -1958,14 +1973,19 @@ a.debug-clear-kk {
     cursor: pointer;
     margin-left: 5px;
 }
+#gscfrmdform_dro_option {
+	margin-right:10px;
+}
 
 /* Connected email account */
-span.connected-account {
-    color: #10AC84;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    /*    margin: 1em;*/
+.connected-account  {
+    color: #0085ba;
+    font-size: 15px;
+}
+
+.connected-account label {
+	font-size:13px;
+	color:#4a4a4a;
 }
 
 /* Connected email account */
@@ -2129,10 +2149,6 @@ input#wp-deactivate-log:hover {
 .gscfrmd-form-list-icon12 li p,
 .gscfrmd-form-list-icon13 li p {
     margin: 0;
-}
-
-input#ffforms-setting-google-access-code {
-    margin-left: 10px;
 }
 
 input#save-method-api-gscfrmdform {

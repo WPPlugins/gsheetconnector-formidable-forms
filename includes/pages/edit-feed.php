@@ -48,7 +48,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             </h2>
             <div class="field-row row">
                 <label
-                    for="edit-sheet-name"><?php echo esc_html(__('Sheet Name :', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-sheet-name"><?php echo esc_html(__('Sheet Name', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-sheet-name" name="formidable-gs[sheet-name-custom]"
                     value="<?php echo esc_attr($sheet_name); ?>">
               	<span class="tooltip-new" data-tooltip="<?php echo esc_html(__("Go to your google account and click on Google apps icon and than click Sheet, Select the name of the appropriate sheet you want to link your contact form or create new sheet.", "gsheetconnector-formidable-forms")); ?>" data-tooltip-pos="right" data-tooltip-length="medium">
@@ -58,7 +58,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
 
             <div class="field-row row">
                 <label
-                    for="edit-sheet-id"><?php echo esc_html(__('Sheet ID :', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-sheet-id"><?php echo esc_html(__('Sheet ID', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-sheet-id" name="formidable-gs[sheet-id-custom]"
                     value="<?php echo esc_attr($sheet_id); ?>">
                <?php /*?> <div class="tooltip-new">
@@ -74,7 +74,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
 
             <div class="field-row row">
                 <label
-                    for="edit-tab-name"><?php echo esc_html(__('Tab Name :', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-tab-name"><?php echo esc_html(__('Tab Name', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-tab-name" name="formidable-gs[sheet-tab-name-custom]"
                     value="<?php echo esc_attr($tab_name); ?>">
               
@@ -86,7 +86,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             <div class="field-row row">
 
                 <label
-                    for="edit-tab-id"><?php echo esc_html(__('Tab ID :', 'gsheetconnector-formidable-forms')); ?></label>
+                    for="edit-tab-id"><?php echo esc_html(__('Tab ID', 'gsheetconnector-formidable-forms')); ?></label>
                 <input type="text" id="edit-tab-id" name="formidable-gs[tab-id-custom]"
                     value="<?php echo esc_attr($tab_id); ?>">
                
@@ -97,7 +97,7 @@ $tab_id = isset($feed_data['tab-id']) ? esc_attr($feed_data['tab-id']) : '';
             <div class="sheet-url" id="sheet-url" style="display: flex;">
                 <?php if ((isset($sheet_id) && $sheet_id != "") && (isset($tab_id) && $tab_id != "")) {
                     ?>
-                    <label><?php echo esc_html('Google Sheet URL :', 'gsheetconnector-formidable-forms'); ?>
+                    <label><?php echo esc_html('Google Sheet URL', 'gsheetconnector-formidable-forms'); ?>
                     </label>
                     <?php
                     $sheet_url = sprintf(

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-08-13 18:16+0530\n"
-"PO-Revision-Date: 2025-08-13 18:16+0530\n"
+"POT-Creation-Date: 2025-10-14 18:31+0530\n"
+"PO-Revision-Date: 2025-10-14 18:31+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -21,31 +21,31 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:209
+#: gsheetconnector-formidable-forms.php:230
 msgid "Get Formidable Pro"
 msgstr "获取 Formidable Pro"
 
-#: gsheetconnector-formidable-forms.php:236
-#: includes/class-formidable-forms-integration.php:90
+#: gsheetconnector-formidable-forms.php:257
+#: includes/class-formidable-forms-integration.php:96
 msgid "Google Sheets"
 msgstr "Google表格"
 
-#: gsheetconnector-formidable-forms.php:298
+#: gsheetconnector-formidable-forms.php:319
 msgid "Settings saved successfully."
 msgstr "设置已成功保存。"
 
-#: gsheetconnector-formidable-forms.php:755
+#: gsheetconnector-formidable-forms.php:776
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
 msgstr "GSheetConnector Add-on 需要安装并激活 Formidable Form 插件。"
 
-#: gsheetconnector-formidable-forms.php:857
+#: gsheetconnector-formidable-forms.php:878
 #: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "設置"
 
-#: gsheetconnector-formidable-forms.php:1023
+#: gsheetconnector-formidable-forms.php:1044
 msgid "Formidable Forms - GSheetConnector"
 msgstr "强大的形式 - GSheetConnector"
 
@@ -59,12 +59,11 @@ msgid "Use Existing Client/Secret Key (Auto Google API Configuration) "
 msgstr "使用现有客户端/密钥（自动 Google API 配置）"
 
 #: includes/Action/class-frmformsgsheetconnector.php:87
-#: includes/pages/gsc-feed-google-sheet.php:41
 msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
 msgstr "使用手动客户端/密钥（使用您的 Google API 配置）"
 
 #: includes/Action/class-frmformsgsheetconnector.php:110
-#: includes/pages/gsc-feed-google-sheet.php:58
+#: includes/pages/gsc-feed-google-sheet.php:50
 msgid "Authentication Required:"
 msgstr "需要身份验证："
 
@@ -83,18 +82,22 @@ msgid ""
 msgstr "以及 Google Drive 和 Google Sheets 权限，以便启用配置设置。"
 
 #: includes/Action/class-frmformsgsheetconnector.php:123
+#: includes/pages/edit-feed.php:51
 msgid "Sheet Name"
 msgstr "工作表名称"
 
 #: includes/Action/class-frmformsgsheetconnector.php:131
+#: includes/pages/edit-feed.php:61
 msgid "Sheet ID"
 msgstr "表 ID"
 
 #: includes/Action/class-frmformsgsheetconnector.php:139
+#: includes/pages/edit-feed.php:77
 msgid "Tab Name"
 msgstr "选项卡名称"
 
 #: includes/Action/class-frmformsgsheetconnector.php:147
+#: includes/pages/edit-feed.php:89
 msgid "Tab ID"
 msgstr "标签ID"
 
@@ -106,95 +109,115 @@ msgstr "Google 表格链接"
 msgid "View Google Sheet"
 msgstr "查看 Google 表格"
 
-#: includes/class-formidable-form-utility.php:90
+#: includes/class-formidable-form-utility.php:87
 msgid "There's something wrong with your code..."
 msgstr "您的代碼有問題..."
 
 #: includes/class-formidable-forms-integration.php:37
-#: includes/pages/formidable-gs-setting-info.php:68
-msgid "Integration"
-msgstr "集成"
+msgid "Formidable Forms - Google Sheet Integration"
+msgstr "强大的表格 - Google 表格集成"
 
-#: includes/class-formidable-forms-integration.php:41
-msgid "Choose Google API Setting :"
+#: includes/class-formidable-forms-integration.php:38
+msgid ""
+"Choose your Google API Setting from the dropdown. You can select Use "
+"Existing Client/Secret Key (Auto Google API Configuration) or Use Manual "
+"Client/Secret Key (Use Your Google API Configuration - Pro Version) or Use "
+"Service Account (Recommended- Pro Version) . After saving, the related "
+"integration settings will appear, and you can complete the setup."
+msgstr ""
+"从下拉菜单中选择 Google API 设置。你可以选择使用现有客户端/秘钥（自动 Google "
+"API 配置）或使用手动客户端/秘钥（使用你的 Google API 配置 - 专业版）或使用服"
+"务账户（建议使用 - 专业版）。保存后，将显示相关的集成设置，然后即可完成设置。"
+
+#: includes/class-formidable-forms-integration.php:42
+msgid "Choose Google API Setting"
 msgstr "选择 Google API 设置："
 
-#: includes/class-formidable-forms-integration.php:44
-#: includes/pages/gsc-feed-google-sheet.php:39
+#: includes/class-formidable-forms-integration.php:45
+#: includes/pages/gsc-feed-google-sheet.php:35
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr "使用现有客户端/密钥（自动 Google API 配置）"
 
-#: includes/class-formidable-forms-integration.php:47
+#: includes/class-formidable-forms-integration.php:48
 msgid ""
 "Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To "
 "PRO)"
 msgstr "使用手动客户端/密钥（使用您的 Google API 配置）（升级到专业版）"
 
-#: includes/class-formidable-forms-integration.php:53
+#: includes/class-formidable-forms-integration.php:51
+msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:57
 #: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "升级到专业版"
 
-#: includes/class-formidable-forms-integration.php:77
-msgid "Formidable Forms - Google Sheet Integration"
-msgstr "强大的表格 - Google 表格集成"
+#: includes/class-formidable-forms-integration.php:81
+msgid ""
+"Google Sheet Integration - Use Existing Client/Secret Key (Auto Google API "
+"Configuration)"
+msgstr "Google Sheet 集成 - 使用现有客户端/密钥（自动 Google API 配置）"
 
-#: includes/class-formidable-forms-integration.php:83
+#: includes/class-formidable-forms-integration.php:84
+msgid ""
+"Automatic integration allows you to connect Formidable Forms with Google "
+"Sheets using built-in Google API configuration. By authorizing your Google "
+"account, the plugin will handle API setup and authentication automatically, "
+"enabling seamless form data sync. Learn more in the documentation"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:84
+msgid "click here"
+msgstr "点击这里"
+
+#: includes/class-formidable-forms-integration.php:89
 msgid "Authenticate with your Google account, follow these steps:"
 msgstr "使用您的 Google 帐户进行身份验证，请按照以下步骤操作："
 
-#: includes/class-formidable-forms-integration.php:86
+#: includes/class-formidable-forms-integration.php:92
 msgid "Click on the \"Sign In With Google\" button."
 msgstr "点击“使用 Google 登录”按钮。"
 
-#: includes/class-formidable-forms-integration.php:88
+#: includes/class-formidable-forms-integration.php:94
 msgid "Grant permissions for the following:"
 msgstr "授予以下权限："
 
-#: includes/class-formidable-forms-integration.php:89
+#: includes/class-formidable-forms-integration.php:95
 msgid "Google Drive"
 msgstr "谷歌云盘"
 
-#: includes/class-formidable-forms-integration.php:91
+#: includes/class-formidable-forms-integration.php:97
 msgid "* Ensure that you enable the checkbox for each of these services."
 msgstr "* 确保为其中每一项服务启用复选框。"
 
-#: includes/class-formidable-forms-integration.php:93
+#: includes/class-formidable-forms-integration.php:99
 msgid ""
 "This will allow the integration to access your Google Drive and Google "
 "Sheets."
 msgstr "这将允许集成访问您的 Google Drive 和 Google 表格。"
 
-#: includes/class-formidable-forms-integration.php:99
-msgid "Google Access Code : "
+#: includes/class-formidable-forms-integration.php:105
+msgid "Google Access Code "
 msgstr "谷歌访问代码"
 
-#: includes/class-formidable-forms-integration.php:102
+#: includes/class-formidable-forms-integration.php:108
 msgid "Currently Active"
 msgstr "目前活跃的"
 
-#: includes/class-formidable-forms-integration.php:104
+#: includes/class-formidable-forms-integration.php:110
 msgid "Deactivate"
 msgstr "停用"
 
-#: includes/class-formidable-forms-integration.php:107
-msgid ""
-"On deactivation, all your data saved with authentication will be removed and "
-"you need to reauthenticate with your google account and configure sheet name "
-"and tab."
-msgstr ""
-"停用后，使用身份验证保存的所有数据都将被删除，您需要使用您的 Google 帐户重新"
-"进行身份验证并配置工作表名称和选项卡。"
-
-#: includes/class-formidable-forms-integration.php:118
+#: includes/class-formidable-forms-integration.php:121
 msgid "Click on Sign in with Google button"
 msgstr "点击“使用 Google 登录”按钮"
 
-#: includes/class-formidable-forms-integration.php:134
+#: includes/class-formidable-forms-integration.php:137
 msgid "Save & Authenticate"
 msgstr "保存并验证"
 
-#: includes/class-formidable-forms-integration.php:144
+#: includes/class-formidable-forms-integration.php:147
 msgid ""
 "Something went wrong! It looks like you have not given the permission for "
 "Google Drive and Google Sheets from your Google account. Please Deactivate "
@@ -203,16 +226,16 @@ msgstr ""
 "出了点问题！您似乎没有从您的 Google 帐户授予 Google Drive 和 Google 表格的权"
 "限。请停用身份验证并使用所需权限重新进行身份验证。"
 
-#: includes/class-formidable-forms-integration.php:150
+#: includes/class-formidable-forms-integration.php:153
 msgid "Also,"
 msgstr "还 ，    "
 
-#: includes/class-formidable-forms-integration.php:152
+#: includes/class-formidable-forms-integration.php:155
 #: includes/pages/edit-feed.php:199
 msgid "Click Here"
 msgstr "点击这里"
 
-#: includes/class-formidable-forms-integration.php:153
+#: includes/class-formidable-forms-integration.php:156
 msgid ""
 "and check if \"GSheetConnector for WP Contact Forms\" is listed under Third-"
 "party apps with account access; if it is, remove it."
@@ -221,19 +244,23 @@ msgstr ""
 "Contact Forms”，则将其删除。"
 
 #. translators: %s is the connected Google email address.
-#: includes/class-formidable-forms-integration.php:167
-#, php-format
-msgid "Connected email: %s"
-msgstr "连接的电子邮件：%s"
+#: includes/class-formidable-forms-integration.php:170
+msgid "Connected Email Account"
+msgstr "关联的电子邮件帐户："
 
-#: includes/class-formidable-forms-integration.php:176
+#: includes/class-formidable-forms-integration.php:174
+#, php-format
+msgid "%s"
+msgstr "%s"
+
+#: includes/class-formidable-forms-integration.php:183
 msgid ""
 "Something is wrong! Your Auth code may be incorrect or expired. Please "
 "Deactivate and Re-Authenticate with the code."
 msgstr ""
 "出事了！您的授权码可能不正确或已过期。请停用并使用代码重新进行身份验证。"
 
-#: includes/class-formidable-forms-integration.php:187
+#: includes/class-formidable-forms-integration.php:194
 msgid ""
 "We do not store any of the data from your Google account on our servers, "
 "everything is processed & stored on your server. We take your privacy "
@@ -242,91 +269,91 @@ msgstr ""
 "我们不会将您的Google帐户中的任何数据存储在我们的服务器上，所有内容都经过处理"
 "并存储在您的服务器上。我们非常重视您的隐私，并确保它永远不会被滥用。"
 
-#: includes/class-formidable-forms-integration.php:187
+#: includes/class-formidable-forms-integration.php:194
 msgid "Learn more."
 msgstr "了解更多。"
 
-#: includes/class-formidable-forms-integration.php:192
-msgid "Debug Log ->"
-msgstr "调试日志 ->"
+#: includes/class-formidable-forms-integration.php:199
+msgid "Debug Log"
+msgstr "调试日志"
 
-#: includes/class-formidable-forms-integration.php:193
-#: includes/pages/gsc-feed-google-sheet.php:172
+#: includes/class-formidable-forms-integration.php:200
+#: includes/pages/gsc-feed-google-sheet.php:164
 msgid "View"
 msgstr "查看"
 
-#: includes/class-formidable-forms-integration.php:194
+#: includes/class-formidable-forms-integration.php:201
 #: includes/pages/formidable-forms-integrate-system-info.php:36
 msgid "Clear"
 msgstr "清除"
 
-#: includes/class-formidable-forms-integration.php:212
+#: includes/class-formidable-forms-integration.php:222
 msgid "No errors found."
 msgstr "没有发现错误."
 
-#: includes/class-formidable-forms-integration.php:216
-msgid "No log file exists as no errors are generated"
-msgstr "不存在日志文件，因为不会生成任何错误"
-
 #: includes/class-formidable-forms-integration.php:226
+msgid "No log file exists as no errors are generated."
+msgstr "不存在日志文件，因为不会生成任何错误。"
+
+#: includes/class-formidable-forms-integration.php:236
 msgid "Next steps…"
 msgstr "下一步…"
 
-#: includes/class-formidable-forms-integration.php:236
+#: includes/class-formidable-forms-integration.php:246
 msgid "Compatibility"
 msgstr "兼容性"
 
-#: includes/class-formidable-forms-integration.php:237
+#: includes/class-formidable-forms-integration.php:247
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "与 Formidable-Forms 第三方插件的兼容性"
 
-#: includes/class-formidable-forms-integration.php:248
+#: includes/class-formidable-forms-integration.php:258
 msgid "Multi Languages"
 msgstr "多语言"
 
-#: includes/class-formidable-forms-integration.php:249
+#: includes/class-formidable-forms-integration.php:259
 msgid "This plugin supports multi-languages as well"
 msgstr "这个插件也支持多种语言！"
 
-#: includes/class-formidable-forms-integration.php:260
+#: includes/class-formidable-forms-integration.php:270
 msgid "Support Wordpress multisites"
 msgstr "支持Wordpress多站点"
 
-#: includes/class-formidable-forms-integration.php:261
+#: includes/class-formidable-forms-integration.php:271
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
 msgstr "通过使用多站点，您还将拥有一个新的用户可用级别：超级管理员。"
 
-#: includes/class-formidable-forms-integration.php:273
+#: includes/class-formidable-forms-integration.php:283
 msgid "Product Support"
 msgstr "产品支持"
 
-#: includes/class-formidable-forms-integration.php:281
+#: includes/class-formidable-forms-integration.php:291
 msgid "Online Documentation"
 msgstr "在线文档"
 
-#: includes/class-formidable-forms-integration.php:282
+#: includes/class-formidable-forms-integration.php:292
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "了解 Formidable-Forms GsheetConnector 的所有功能"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:301
 msgid "Ticket Support"
 msgstr "购买支持"
 
-#: includes/class-formidable-forms-integration.php:292
+#: includes/class-formidable-forms-integration.php:302
 msgid "Direct help from our qualified support team"
 msgstr "官方专业团队为您直接提供帮助"
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:311
 msgid "Affiliate Program"
 msgstr "联盟计划"
 
-#: includes/class-formidable-forms-integration.php:302
+#: includes/class-formidable-forms-integration.php:312
 msgid "Earn flat 30"
 msgstr "赚取固定 30"
 
-#: includes/class-formidable-forms-integration.php:303
+#: includes/class-formidable-forms-integration.php:313
 msgid "on every sale"
 msgstr "在每笔销售中"
 
@@ -343,10 +370,6 @@ msgstr "WordPress.org"
 msgid "Edit Feed and Integrate with Google Sheets"
 msgstr "编辑 Feed 并与 Google 表格集成"
 
-#: includes/pages/edit-feed.php:51
-msgid "Sheet Name :"
-msgstr "片材名称："
-
 #: includes/pages/edit-feed.php:54
 msgid ""
 "Go to your google account and click on Google apps icon and than click "
@@ -356,17 +379,9 @@ msgstr ""
 "转到您的Google帐户，然后单击Google应用程序图标，然后单击“工作表”，选择要链接"
 "联系表单的相应工作表的名称或创建新工作表。"
 
-#: includes/pages/edit-feed.php:61
-msgid "Sheet ID :"
-msgstr "工作表 ID："
-
 #: includes/pages/edit-feed.php:71
 msgid "you can get sheet id from your sheet URL"
 msgstr "您可以从工作表 URL 获取工作表 ID"
-
-#: includes/pages/edit-feed.php:77
-msgid "Tab Name :"
-msgstr "选项卡名称："
 
 #: includes/pages/edit-feed.php:82
 msgid ""
@@ -376,10 +391,6 @@ msgid ""
 msgstr ""
 "打开要链接联系表单的 Google 表格。您会注意到屏幕底部的选项卡名称。将选项卡名"
 "称复制到要输入联系人表单的位置。"
-
-#: includes/pages/edit-feed.php:89
-msgid "Tab ID :"
-msgstr "选项卡 ID："
 
 #: includes/pages/edit-feed.php:94
 msgid "you can get tab id from your sheet URL"
@@ -535,6 +546,10 @@ msgstr "版本："
 msgid "DASHBOARD"
 msgstr "仪表盘"
 
+#: includes/pages/formidable-gs-setting-info.php:68
+msgid "Integration"
+msgstr "集成"
+
 #: includes/pages/formidable-gs-setting-info.php:69
 msgid "Form Feeds"
 msgstr "换页"
@@ -543,11 +558,11 @@ msgstr "换页"
 msgid "Extensions"
 msgstr "扩展"
 
-#: includes/pages/gsc-feed-google-sheet.php:56
+#: includes/pages/gsc-feed-google-sheet.php:48
 msgid "Make Sure, your selected Method is:"
 msgstr "确保您选择的 Method （方法） 为："
 
-#: includes/pages/gsc-feed-google-sheet.php:59
+#: includes/pages/gsc-feed-google-sheet.php:51
 msgid ""
 "You must have to <a href=\"admin.php?page=formidable-form-google-sheet-"
 "config&tab=integration\" target=\"_blank\">Authenticate using your Google "
@@ -558,15 +573,15 @@ msgstr ""
 "config&tab=integration\" target=\"_blank\">使用您的 Google 帐户</a> 以及 "
 "Google Drive 和 Google 表格权限进行身份验证，才能启用配置设置。"
 
-#: includes/pages/gsc-feed-google-sheet.php:165
+#: includes/pages/gsc-feed-google-sheet.php:157
 msgid "Edit"
 msgstr "编辑"
 
-#: includes/pages/gsc-feed-google-sheet.php:169
+#: includes/pages/gsc-feed-google-sheet.php:161
 msgid "Delete"
 msgstr "删除"
 
-#: includes/pages/gsc-feed-google-sheet.php:190
+#: includes/pages/gsc-feed-google-sheet.php:182
 msgid "No Page Add"
 msgstr "无页面添加"
 
@@ -585,6 +600,26 @@ msgstr "GSheet连接器"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid ""
+#~ "On deactivation, all your data saved with authentication will be removed "
+#~ "and you need to reauthenticate with your google account and configure "
+#~ "sheet name and tab."
+#~ msgstr ""
+#~ "停用后，使用身份验证保存的所有数据都将被删除，您需要使用您的 Google 帐户重"
+#~ "新进行身份验证并配置工作表名称和选项卡。"
+
+#~ msgid "Sheet Name :"
+#~ msgstr "片材名称："
+
+#~ msgid "Sheet ID :"
+#~ msgstr "工作表 ID："
+
+#~ msgid "Tab Name :"
+#~ msgstr "选项卡名称："
+
+#~ msgid "Tab ID :"
+#~ msgstr "选项卡 ID："
 
 #~ msgid "Formidable Forms - "
 #~ msgstr "强大的形式 -"

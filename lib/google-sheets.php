@@ -483,57 +483,115 @@ class GSCFRMDFORM_Lib
 	}
 
 	public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
-	{
-		try {
-			$client = self::getInstance();
-			$service = new Google_Service_Sheets($client);
-			$work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
+{
+    try {
+        $client = self::getInstance();
+        $service = new Google_Service_Sheets($client);
+        $work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
 
-			if (!empty($work_sheets) && !empty($data)) {
-				foreach ($work_sheets as $sheet) {
-					$properties = $sheet->getProperties();
-					$sheet_id = $properties->getSheetId();
-					$worksheet_id = $this->getWorkTabId();
+        if (!empty($work_sheets) && !empty($data)) {
+            foreach ($work_sheets as $sheet) {
+                $properties = $sheet->getProperties();
+                $sheet_id = $properties->getSheetId();
+                $worksheet_id = $this->getWorkTabId();
 
-					if ($sheet_id == $worksheet_id) {
-						// Fetch headers
-						$worksheetCell = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title . '!1:1');
-						$insert_data = [];
+                if ($sheet_id == $worksheet_id) {
 
-						// Debugging headers
-						// error_log('Headers in Google Sheet: ' . print_r($worksheetCell->values[0], true));
+                    // Fetch all data from sheet
+                    $allData = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title)->getValues();
+                    if (empty($allData) || !isset($allData[0])) {
+                        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('No headers found in the sheet.');
+                        return;
+                    }
 
-						if (isset($worksheetCell->values[0])) {
-							$headers = $worksheetCell->values[0];
+                    $headers = $allData[0];
+                    $insert_data = [];
 
-							// Map the $data to the headers
-							foreach ($headers as $header) {
-								// Use the header as the key to find the corresponding value
-								$insert_data[] = isset($data[$header]) ? $data[$header] : '';
-							}
-						} else {
-							Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('No headers found in the first row of the sheet.');
-							return;
-						}
+                    // Map the $data to the headers
+                    foreach ($headers as $header) {
+                        $insert_data[] = isset($data[$header]) ? $data[$header] : '';
+                    }
 
-						// Append data to the sheet
-						$valueRange = new Google_Service_Sheets_ValueRange();
-						$valueRange->setValues([$insert_data]);
+                    // Find Entry ID column
+                    $entryIdColumnIndex = array_search('Entry ID', $headers);
+                    if ($entryIdColumnIndex === false) {
+                        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Entry ID column not found.');
+                        return;
+                    }
 
-						$conf = ['valueInputOption' => 'USER_ENTERED'];
-						$response = $service->spreadsheets_values->append($spreadsheet_id, $sheet_title . '!A1', $valueRange, $conf);
+                    // Check for existing Entry ID
+                    $foundRow = null;
+                    foreach ($allData as $rowIndex => $row) {
+                        if ($rowIndex === 0) continue; // skip header
+                        if (isset($row[$entryIdColumnIndex]) && $row[$entryIdColumnIndex] == $data['Entry ID']) {
+                            $foundRow = $rowIndex + 1; // Google Sheets rows are 1-indexed
+                            break;
+                        }
+                    }
 
-						// Debug the response
-						// error_log('Append response: ' . print_r($response, true));
-					}
-				}
-			}
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending data to Google Sheets: "' . $e->getMessage());
-			return null;
-		}
-	}
+                    // Prepare value range
+                    $valueRange = new Google_Service_Sheets_ValueRange();
+                    $valueRange->setValues([$insert_data]);
+                    $conf = ['valueInputOption' => 'USER_ENTERED'];
 
+                    if ($foundRow) {
+                        // Update existing row
+                        $range = $sheet_title . '!' . $foundRow . ':' . $foundRow;
+                        $response = $service->spreadsheets_values->update($spreadsheet_id, $range, $valueRange, $conf);
+                        // Debug log
+                        // error_log('Updated row: ' . $foundRow);
+                    } else {
+                        // Append as new row
+                        $range = $sheet_title . '!A1';
+                        $response = $service->spreadsheets_values->append($spreadsheet_id, $range, $valueRange, $conf);
+                        // Debug log
+                        // error_log('Appended new row.');
+                    }
+                }
+            }
+        }
+    } catch (Exception $e) {
+        Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending/updating data in Google Sheets: "' . $e->getMessage() . '"');
+        return null;
+    }
+}
+public function update_row_by_entry_id($spreadsheet_id, $tab_name, $row_data) {
+     $client = self::getInstance();
+    $service = new Google_Service_Sheets($client);
+
+    // Fetch all existing rows
+    $range = $tab_name . '!A:Z'; // Adjust columns as needed
+    $response = $service->spreadsheets_values->get($spreadsheet_id, $range);
+    $values = $response->getValues() ?? [];
+
+    // Entry ID is assumed to be the first column
+    $entry_id = $row_data[0];
+    $row_index = null;
+
+    foreach ($values as $index => $row) {
+        if (isset($row[0]) && $row[0] == $entry_id) {
+            $row_index = $index + 1; // Google Sheets rows start at 1
+            break;
+        }
+    }
+
+    // if ($row_index === null) {
+    //     // Entry ID not found → optionally throw exception or log
+    //     throw new Exception("Entry ID {$entry_id} not found in the sheet.");
+    // }
+
+    // Update (replace) the row
+    $update_range = $tab_name . '!A' . $row_index;
+    $body = new Google_Service_Sheets_ValueRange([
+        'values' => [$row_data]
+    ]);
+    $params = ['valueInputOption' => 'RAW'];
+
+    $service->spreadsheets_values->update($spreadsheet_id, $update_range, $body, $params);
+
+    // Optional: log success
+    Gscfrmdform_Connector_Utility::frmgsc_debug_log_file("Entry ID {$entry_id} updated in Google Sheet {$tab_name}.");
+}
 
 	/**
 	 * Get a list of available Google Sheets.

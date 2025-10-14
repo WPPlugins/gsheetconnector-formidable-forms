@@ -34,17 +34,21 @@ if (isset($_GET['code'])) {
 
 <div class="card-wp dropdownoption">
 	
-	<h2><?php esc_html_e('Integration', 'gsheetconnector-formidable-forms'); ?></h2>
+	<h2><?php esc_html_e('Formidable Forms - Google Sheet Integration', 'gsheetconnector-formidable-forms'); ?></h2>
+	<p class="sub-desc"><?php esc_html_e('Choose your Google API Setting from the dropdown. You can select Use Existing Client/Secret Key (Auto Google API Configuration) or Use Manual Client/Secret Key (Use Your Google API Configuration - Pro Version) or Use Service Account (Recommended- Pro Version) . After saving, the related integration settings will appear, and you can complete the setup.', 'gsheetconnector-formidable-forms'); ?></p>
 	
 	<div class="row">
 	<label
-		for="gscfrmdform_dro_option"><?php esc_html_e('Choose Google API Setting :', 'gsheetconnector-formidable-forms'); ?></label>
+		for="gscfrmdform_dro_option"><?php esc_html_e('Choose Google API Setting', 'gsheetconnector-formidable-forms'); ?></label>
 	<select id="gscfrmdform_dro_option" name="gscfrmdform_dro_option">
 		<option value="gscfrmdform_existing" selected>
 			<?php echo esc_html__('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms'); ?>
 		</option>
 		<option value="gscfrmdform_manual" disabled="">
 			<?php esc_html_e('Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To PRO)', 'gsheetconnector-formidable-forms'); ?>
+		</option>
+		<option value="gscfrmdform_service" disabled="">
+			<?php esc_html_e('Use Service Account (Recommended- Pro Version) (Upgrade To PRO)', 'gsheetconnector-formidable-forms'); ?>
 		</option>
 	</select>
 	<p class="int-meth-btn-gscfrmdform">
@@ -73,9 +77,11 @@ if (isset($_GET['code'])) {
 <!-- Auto Settings START -->
 
 <div class="card-wp api_existing_setting_gscfrmdfrm">
-	<h2 class="titles">
-		 <?php esc_html_e('Formidable Forms - Google Sheet Integration', 'gsheetconnector-formidable-forms'); ?> 
+	<h2>
+		 <?php esc_html_e('Google Sheet Integration - Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms'); ?> 
 	</h2>
+	<p class="sub-desc">
+		 <?php esc_html_e('Automatic integration allows you to connect Formidable Forms with Google Sheets using built-in Google API configuration. By authorizing your Google account, the plugin will handle API setup and authentication automatically, enabling seamless form data sync. Learn more in the documentation', 'gsheetconnector-formidable-forms'); ?> <a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/integration-with-google-existing-method" target="_blank"> <?php esc_html_e('click here', 'gsheetconnector-formidable-forms'); ?> </a>	</p>
 	 
 	<?php if (empty(get_option('frmgsc_gs_token'))) { ?>
 		<div class="wpform-gs-alert-kk" id="google-drive-msg">
@@ -96,16 +102,13 @@ if (isset($_GET['code'])) {
 		</div>
 	<?php } ?>
 	<div class="row">
-		<label><?php esc_html_e('Google Access Code : ', 'gsheetconnector-formidable-forms'); ?></label>
+		<label><?php esc_html_e('Google Access Code ', 'gsheetconnector-formidable-forms'); ?></label>
 		<?php if (!empty(get_option('frmgsc_gs_token')) && get_option('frmgsc_gs_token') !== '') { ?>
 			<input type="text" name="google-access-code" id="ffforms-setting-google-access-code" value="" disabled
 				placeholder="<?php esc_attr_e('Currently Active', 'gsheetconnector-formidable-forms'); ?>" />
 			<input type="button" name="wp-deactivate-log" id="wp-deactivate-log"
 				value="<?php esc_attr_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>"
-				class="button button-primary" /> 
-		
-		 <span class="tooltip-new" data-tooltip="<?php esc_html_e('On deactivation, all your data saved with authentication will be removed and you need to reauthenticate with your google account and configure sheet name and tab.', 'gsheetconnector-wpforms-pro'); ?>" data-tooltip-pos="right" data-tooltip-length="medium">
-                        <i class="gswoo-helop-icon fa fa-question-circle"></i></span> 
+				class="button button-primary" />
 		
 		
 			<span class="loading-sign-gscfrmdform-deactive">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
@@ -161,13 +164,17 @@ if (isset($_GET['code'])) {
 			if ($email_account) {
 				update_option('formidable_form_gs_auth_expired_free', 'false');
 				?>
-				<span class="cconnected-account">
-					<?php
+				<div class="connected-account row">
+					<label><?php
 					// translators: %s is the connected Google email address.
-					printf(esc_html__('Connected email: %s', 'gsheetconnector-formidable-forms'), esc_html($email_account));
+					printf(esc_html__('Connected Email Account', 'gsheetconnector-formidable-forms'), esc_html($email_account));
+
+					?></label>
+					<?php 
+					printf(esc_html__('%s', 'gsheetconnector-formidable-forms'), esc_html($email_account));
 
 					?>
-				</span>
+				</div>
 
 			<?php } else {
 				update_option('formidable_form_gs_auth_expired_free', 'true');
@@ -189,7 +196,7 @@ if (isset($_GET['code'])) {
 
 	 
 	<span class="ffforms-setting-fields">
-		<label><?php esc_html_e('Debug Log ->', 'gsheetconnector-formidable-forms'); ?></label>
+		<label><?php esc_html_e('Debug Log', 'gsheetconnector-formidable-forms'); ?></label>
 		<button class="fmdgsc-logs"><?php esc_html_e('View', 'gsheetconnector-formidable-forms'); ?></button>
 		<label><a class="debug-clear-kk"><?php esc_html_e('Clear', 'gsheetconnector-formidable-forms'); ?></a></label>
 		<span class="clear-loading-sign-gscfrmdform">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
@@ -203,22 +210,25 @@ if (isset($_GET['code'])) {
 	<div class="frmdisplayLogs">
 		<?php
 		$frmexistdebugfile = get_option('frmgsc_debug_log_file');
-		// check if debug unique log file exist or not
+
+		// Check if debug log file exists
 		if (!empty($frmexistdebugfile) && file_exists($frmexistdebugfile)) {
-			$display_frm_free_logs = nl2br(file_get_contents($frmexistdebugfile));
+			$display_frm_free_logs = file_get_contents($frmexistdebugfile);
+
 			if (!empty($display_frm_free_logs)) {
-				echo esc_attr($display_frm_free_logs);
+				// Escape safely and preserve newlines
+				echo nl2br(esc_html($display_frm_free_logs));
 			} else {
 				esc_html_e('No errors found.', 'gsheetconnector-formidable-forms');
 			}
 		} else {
-			// check if debug unique log file not exist
-			esc_html_e('No log file exists as no errors are generated', 'gsheetconnector-formidable-forms');
-
+			// If no log file exists
+			esc_html_e('No log file exists as no errors are generated.', 'gsheetconnector-formidable-forms');
 		}
 		?>
 	</div>
 </div>
+
 <!-- 2nd div -->
 <div class="two-col gscfrmd-form-box-help12">
 	<div class="col gscfrmd-form-box12">
@@ -228,7 +238,7 @@ if (isset($_GET['code'])) {
 		<div class="gscfrmd-form-box-content12">
 			<ul class="gscfrmd-form-list-icon12">
 				<li>
-					<a href="https://support.gsheetconnector.com/kb/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
@@ -240,7 +250,7 @@ if (isset($_GET['code'])) {
 					</a>
 				</li>
 				<li>
-					<a href="https://support.gsheetconnector.com/kb/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-chart-bar"></span>
@@ -252,7 +262,7 @@ if (isset($_GET['code'])) {
 					</a>
 				</li>
 				<li>
-					<a href="https://support.gsheetconnector.com/kb/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
@@ -275,7 +285,7 @@ if (isset($_GET['code'])) {
 		<div class="gscfrmd-form-box-content13">
 			<ul class="gscfrmd-form-list-icon13">
 				<li>
-					<a href="https://support.gsheetconnector.com/kb/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
 						<span class="dashicons dashicons-book"></span>
 						<div>
 							<strong><?php esc_html_e('Online Documentation', 'gsheetconnector-formidable-forms'); ?></strong>

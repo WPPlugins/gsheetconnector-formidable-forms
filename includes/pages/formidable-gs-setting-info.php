@@ -66,8 +66,8 @@ $plugin_version = defined('GSCFRMDFORM_VERSION_VERSION') ? GSCFRMDFORM_VERSION_V
 
 	$tabs = array(
 		'integration' => esc_html__('Integration', 'gsheetconnector-formidable-forms'),
-		'form_feed_settings' => __('Form Feeds', 'gsheetconnector-formidable-forms'),
-		'settings' => __('Settings', 'gsheetconnector-formidable-forms'),
+		'form_feed_settings' => esc_html__('Form Feeds', 'gsheetconnector-formidable-forms'),
+		'settings' => esc_html__('Settings', 'gsheetconnector-formidable-forms'),
 		'extensions' => esc_html__('Extensions', 'gsheetconnector-formidable-forms'),
 		//'system_status' => esc_html__('System Status', 'gsheetconnector-formidable-forms'),
 		//'general_settings' => esc_html('General Settings', 'gsheetconnector-formidable-forms'),

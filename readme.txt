@@ -7,7 +7,7 @@ Tested up to: 6.8
 Requires at least: 5.6  
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -133,6 +133,12 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+= 1.1.4 (14-10-2025) =
+Added: Compatibility with Formidable Pro plugin.
+Added: 'Entry ID' support to prevent duplicate entries in Google Sheets.
+Fixed:  Solved the issue in multi-step form when saving as draft.
+Fixed: Compatibility issues with the GSheetConnector Formidable Pro plugin.
 
 = 1.1.3 (13-08-2025) =
 Added: Design & UI Updates.

@@ -29,26 +29,18 @@ $feedList = $wpdb->get_results($query);
 
 // Check if the user is authenticated
 $authenticated = get_option('frmgsc_gs_token');
-$authenticatedManual = get_option('gscfrmdform_token_manual');
-$formidablegs_manual_setting = get_option('gscfrmdform_manual_setting');
 $formidable_per = get_option('gscfrmdform_verify');
 $show_setting = 0;
 $selected_method = '';
+$selected_method = __('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms');
 
-if ($formidablegs_manual_setting == 0) {
-    $selected_method = __('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-formidable-forms');
-} elseif ($formidablegs_manual_setting == 1) {
-    $selected_method = __('Use Manual Client/Secret Key (Use Your Google API Configuration)', 'gsheetconnector-formidable-forms');
-}
+
 
 // Check if the user is authenticated when saving existing API method
-if ((!empty($authenticated) && $formidable_per == 'valid' && $formidablegs_manual_setting == 0)) {
+if (!empty($authenticated) && $formidable_per == 'valid') {
     $show_setting = 1;
 }
-// Check if the user is authenticated when saving manual API method
-elseif (!empty($authenticatedManual) && $formidable_per == 'valid' && $formidablegs_manual_setting == 1) {
-    $show_setting = 1;
-} else {
+else {
     ?>
 
     <p class='formidable-gs-display-note'>
@@ -88,7 +80,7 @@ if ($show_setting == 1) {
                     <input type="text" id="feed_name" class="feedName" name="feed_name" />
 
                     <label
-                        for="formidable_form_select"><?php echo esc_html('Select Form:', 'gsheetconnector-formidable-forms'); ?></label>
+                        for="formidable_form_select"><?php echo esc_html('Select Form', 'gsheetconnector-formidable-forms'); ?></label>
                     <select id="formidable_form_select" name="formidableforms" class="formidableForms">
                         <option value=""><?php echo esc_html('Select Form', 'gsheetconnector-formidable-forms'); ?></option>
 

@@ -4,7 +4,7 @@
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.1.3
+ * Version:      1.1.4
  * Requires at least: 5.6
  * Tested up to: 6.8
  * Requires PHP: 7.4
@@ -22,6 +22,11 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
+
+if (GSCFRMDFORM_Main::gscfrmdform_is_pugin_active('GSCFRMDFORM_Main_Pro')) {
+    return;
+}
+
 if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php')) {
 	if (!function_exists('gscfrmd_fs')) {
 		// Create a helper function for easy SDK access.
@@ -63,8 +68,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 
 /* End Customizing the Opt Message Freemius  */
 
-define('GSCFRMDFORM_VERSION_VERSION', '1.1.3');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.3');
+define('GSCFRMDFORM_VERSION_VERSION', '1.1.4');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.4');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');
@@ -189,6 +194,22 @@ class GSCFRMDFORM_Main
 		add_filter('plugin_action_links_' . GSCFRMDFORM_VERSION_BASE_NAME, [$this, 'plugin_action_links']);
 	}
 
+
+    /**
+     * Add function to check plugins is Activate or not
+     * @param string $class of plugins main class .
+     * @return true/false    * 
+     * @since 1.0.15
+     */
+
+    public static function gscfrmdform_is_pugin_active($class)
+    {
+        if (class_exists($class)) {
+            return true;
+        }
+        return false;
+    }
+    
 	/**
 	 * Plugin action links.
 	 *
@@ -1099,6 +1120,7 @@ class GSCFRMDFORM_Main
 		$system_info .= '<div id="info-container" class="info-content" style="display:none;">';
 		$system_info .= '<h3>GSheetConnector</h3>';
 		$system_info .= '<table>';
+		$system_info .= '<tr><td>Plugin Name</td><td>GSheetConnector For Formidable Forms</td></tr>';
 		$system_info .= '<tr><td>Plugin Version</td><td>' . esc_html($plugin_version) . '</td></tr>';
 		$system_info .= '<tr><td>Plugin Subscription Plan</td><td>' . esc_html($subscription_plan) . '</td></tr>';
 		$system_info .= '<tr><td>Connected Email Account</td><td>' . $connected_email . '</td></tr>';
@@ -1436,38 +1458,35 @@ class gscfrmdform_onsubmit_data
 
 		// for feed
 		add_action('frm_after_create_entry', array($this, 'send_form_fields_to_google_sheets_feed'), 30, 2);
+			add_action( 'frm_after_update_entry', array( $this, 'formidable_after_update_entry' ), 30, 2 );
 	}
-
-
-	// for feed Sends form fields to Google Sheets after a Formidable Forms entry is created.
-	public function send_form_fields_to_google_sheets_feed($entry_id, $form_id)
+	public function formidable_after_update_entry($entry_id, $form_id)
 	{
-		global $wpdb;
+			global $wpdb;
 		$table = $wpdb->prefix . 'postmeta';
-
-		$feeds = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE meta_value = %s AND post_id = %d",
-				'gscfrm_form_feeds',
-				$form_id
-			)
-		);
-
+		$feeds = $wpdb->get_var(
+    $wpdb->prepare(
+        "SELECT meta_id 
+         FROM {$table} 
+         WHERE post_id = %d AND meta_value = %s 
+         ORDER BY meta_id ASC
+         LIMIT 1",
+        $form_id,
+        'gscfrm_form_feeds'
+    )
+);
+		
 		if (empty($feeds)) {
 			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("No feeds found for Form ID: $form_id");
-			return; // Exit early if no feeds found
+			return;
 		}
 
 		$spreadsheetData = [];
-		foreach ($feeds as $feed) {
-			$feed_id = $feed->meta_id;
-
-			$spreadsheetDataRaw = get_post_meta($feed_id, 'gscfrm_form_feeds_sheet_settings', true);
+		
+			$spreadsheetDataRaw = get_post_meta($feeds, 'gscfrm_form_feeds_sheet_settings', true);
 			$spreadsheetData = maybe_unserialize($spreadsheetDataRaw);
-
-
-		}
-
+		
+	
 		// Get all fields associated with the form
 		$fields = FrmField::getAll();
 		$field_ids = [];
@@ -1480,17 +1499,22 @@ class gscfrmdform_onsubmit_data
 
 		// Retrieve meta values for the submitted entry
 		$data = [];
-		foreach ($field_ids as $field_name => $field_id) {
-			$meta_value = FrmEntryMeta::get_entry_meta_by_field($entry_id, $field_id);
 
+// Add Entry ID first
+$data['Entry ID'] = $entry_id;
 
-			// Ensure data is associative and mapped correctly
-			if (is_array($meta_value)) {
-				$data[$field_name] = implode(',', array_map('esc_url', $meta_value)); // Handle file fields
-			} else {
-				$data[$field_name] = esc_html($meta_value);
-			}
-		}
+// Now loop through form fields
+foreach ($field_ids as $field_name => $field_id) {
+    $meta_value = FrmEntryMeta::get_entry_meta_by_field($entry_id, $field_id);
+
+    // Ensure data is associative and mapped correctly
+    if (is_array($meta_value)) {
+        $data[$field_name] = implode(',', array_map('esc_url', $meta_value)); // Handle file fields
+    } else {
+        $data[$field_name] = esc_html($meta_value);
+    }
+}
+
 
 
 
@@ -1499,10 +1523,9 @@ class gscfrmdform_onsubmit_data
 		$tab_name = esc_attr($spreadsheetData['sheet-tab-name'] ?? '');
 		$tab_id = esc_attr($spreadsheetData['tab-id'] ?? '');
 
-
-
-		if ($spreadsheet_id && $tab_name && $tab_id) {
+	if ($spreadsheet_id != "" && $tab_name != "" && $tab_id != "") {
 			try {
+				error_log("if condition");
 				include_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
 				$doc = new GSCFRMDFORM_Lib();
 				$doc->auth();
@@ -1524,15 +1547,113 @@ class gscfrmdform_onsubmit_data
 				 */
 				$data[$manual_date_header] = $local_date;
 				$data[$manual_time_header] = $local_time;
-
-				$doc->add_row_feed($spreadsheet_id, $tab_name, $data, false);
+				
+				$doc->update_row_by_entry_id($spreadsheet_id, $tab_name, $data, false);
+				
 
 			} catch (Exception $e) {
-				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Error sending data to Google Sheets for feed ID: $feed_id. " . $e->getMessage());
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Error sending data to Google Sheets for feed ID: $feeds. " . $e->getMessage());
 
 			}
 		} else {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Missing spreadsheet configuration for feed ID: $feed_id");
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Missing spreadsheet configuration for feed ID: $feeds");
+
+		}
+	}
+
+	// for feed Sends form fields to Google Sheets after a Formidable Forms entry is created.
+	public function send_form_fields_to_google_sheets_feed($entry_id, $form_id)
+	{
+		
+		global $wpdb;
+		$table = $wpdb->prefix . 'postmeta';
+		$feeds = $wpdb->get_var(
+    $wpdb->prepare(
+        "SELECT meta_id 
+         FROM {$table} 
+         WHERE post_id = %d AND meta_value = %s 
+         ORDER BY meta_id ASC
+         LIMIT 1",
+        $form_id,
+        'gscfrm_form_feeds'
+			)
+		);
+				
+		if (empty($feeds)) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("No feeds found for Form ID: $form_id");
+			return;
+		}
+
+		$spreadsheetData = [];
+		
+			$spreadsheetDataRaw = get_post_meta($feeds, 'gscfrm_form_feeds_sheet_settings', true);
+			$spreadsheetData = maybe_unserialize($spreadsheetDataRaw);
+		
+	
+		// Get all fields associated with the form
+		$fields = FrmField::getAll();
+		$field_ids = [];
+
+		foreach ($fields as $field) {
+			if ($field->form_id == $form_id) {
+				$field_ids[$field->name] = $field->id;
+			}
+		}
+
+		// Retrieve meta values for the submitted entry
+		$data = [];
+		// Add Entry ID first
+		$data['Entry ID'] = $entry_id;
+		// Now loop through form fields
+		foreach ($field_ids as $field_name => $field_id) {
+			$meta_value = FrmEntryMeta::get_entry_meta_by_field($entry_id, $field_id);
+
+			// Ensure data is associative and mapped correctly
+			if (is_array($meta_value)) {
+				$data[$field_name] = implode(',', array_map('esc_url', $meta_value)); // Handle file fields
+			} else {
+				$data[$field_name] = esc_html($meta_value);
+			}
+		}
+		// Extract Google Sheets configuration
+		$spreadsheet_id = esc_attr($spreadsheetData['sheet-id'] ?? '');
+		$tab_name = esc_attr($spreadsheetData['sheet-tab-name'] ?? '');
+		$tab_id = esc_attr($spreadsheetData['tab-id'] ?? '');
+
+	if ($spreadsheet_id != "" && $tab_name != "" && $tab_id != "") {
+			try {
+			
+				include_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
+				$doc = new GSCFRMDFORM_Lib();
+				$doc->auth();
+				$doc->setSpreadsheetId($spreadsheet_id);
+				$doc->setWorkTabId($tab_id);
+
+				// Fetch the local date and time
+				$local_date = date_i18n(get_option('date_format'));
+				$local_time = date_i18n(get_option('time_format'));
+
+				// Check if the user has manually added a header for date and time
+				$manual_date_header = isset($meta_values['date_header']) ? $meta_values['date_header'] : 'date';
+				$manual_time_header = isset($meta_values['time_header']) ? $meta_values['time_header'] : 'time';
+
+				/* 
+				 * This assigns the manually set header value `$manual_date_header`
+				 * to the current formatted date `$local_date`, which is based on 
+				 * the site's timezone, date format, and time format settings.
+				 */
+				$data[$manual_date_header] = $local_date;
+				$data[$manual_time_header] = $local_time;
+				
+				$doc->add_row_feed($spreadsheet_id, $tab_name, $data, false);
+				
+
+			} catch (Exception $e) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Error sending data to Google Sheets for feed ID: $feeds. " . $e->getMessage());
+
+			}
+		} else {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Missing spreadsheet configuration for feed ID: $feeds");
 
 		}
 	}
