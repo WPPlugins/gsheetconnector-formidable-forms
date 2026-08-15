@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-10-14 18:30+0530\n"
-"PO-Revision-Date: 2025-10-14 18:31+0530\n"
+"POT-Creation-Date: 2025-11-21 19:26+0530\n"
+"PO-Revision-Date: 2025-11-21 19:27+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -21,20 +21,20 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:230
+#: gsheetconnector-formidable-forms.php:231
 msgid "Get Formidable Pro"
 msgstr "Obtenez Formidable Pro"
 
-#: gsheetconnector-formidable-forms.php:257
+#: gsheetconnector-formidable-forms.php:258
 #: includes/class-formidable-forms-integration.php:96
 msgid "Google Sheets"
 msgstr "Feuilles Google"
 
-#: gsheetconnector-formidable-forms.php:319
+#: gsheetconnector-formidable-forms.php:320
 msgid "Settings saved successfully."
 msgstr "Réglages bien enregistrés."
 
-#: gsheetconnector-formidable-forms.php:776
+#: gsheetconnector-formidable-forms.php:777
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
@@ -42,14 +42,14 @@ msgstr ""
 "Le module complémentaire GSheetConnector nécessite l’installation et "
 "l’activation du plugin Formidable Form."
 
-#: gsheetconnector-formidable-forms.php:878
+#: gsheetconnector-formidable-forms.php:879
 #: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "Paramètres"
 
-#: gsheetconnector-formidable-forms.php:1044
-msgid "Formidable Forms - GSheetConnector"
-msgstr "Formulaires redoutables - GSheetConnector"
+#: gsheetconnector-formidable-forms.php:1045
+msgid "GSheetConnector for Formidable Forms"
+msgstr "GSheetConnector pour les formes formidables"
 
 #: includes/Action/class-frmformsgsheetconnector.php:31
 #: includes/Action/class-frmformsgsheetconnector.php:191
@@ -126,6 +126,7 @@ msgid "Formidable Forms - Google Sheet Integration"
 msgstr "Formidable Forms - Intégration de Google Sheet"
 
 #: includes/class-formidable-forms-integration.php:38
+#, fuzzy
 msgid ""
 "Choose your Google API Setting from the dropdown. You can select Use "
 "Existing Client/Secret Key (Auto Google API Configuration) or Use Manual "
@@ -133,6 +134,13 @@ msgid ""
 "Service Account (Recommended- Pro Version) . After saving, the related "
 "integration settings will appear, and you can complete the setup."
 msgstr ""
+"Choisissez votre paramètre d'API Google dans la liste déroulante. Vous "
+"pouvez sélectionner Utiliser la clé client/secret existante (configuration "
+"automatique de l'API Google) ou Utiliser la clé client/secret manuelle "
+"(Utiliser votre configuration de l'API Google - Version Pro) ou Utiliser le "
+"compte de service (Recommandé - Version Pro). Après l'enregistrement, les "
+"paramètres d'intégration correspondants s'affichent et vous pouvez terminer "
+"la configuration."
 
 #: includes/class-formidable-forms-integration.php:42
 msgid "Choose Google API Setting"
@@ -154,10 +162,14 @@ msgstr ""
 "API Google) (mise à niveau vers PRO)"
 
 #: includes/class-formidable-forms-integration.php:51
+#, fuzzy
 msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
 msgstr ""
+"Utiliser un compte de service (recommandé - version Pro) (Passer à la "
+"version PRO)"
 
 #: includes/class-formidable-forms-integration.php:57
+#: includes/class-formidable-forms-integration.php:246
 #: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "Passer à la Version Pro"
@@ -171,12 +183,18 @@ msgstr ""
 "(configuration automatique de l’API Google)"
 
 #: includes/class-formidable-forms-integration.php:84
+#, fuzzy
 msgid ""
 "Automatic integration allows you to connect Formidable Forms with Google "
 "Sheets using built-in Google API configuration. By authorizing your Google "
 "account, the plugin will handle API setup and authentication automatically, "
 "enabling seamless form data sync. Learn more in the documentation"
 msgstr ""
+"L'intégration automatique vous permet de connecter Formidable Forms à Google "
+"Sheets à l'aide de la configuration API Google intégrée. En autorisant votre "
+"compte Google, le plugin gérera automatiquement la configuration et "
+"l'authentification API, permettant une synchronisation transparente des "
+"données du formulaire. Pour en savoir plus, consultez la documentation."
 
 #: includes/class-formidable-forms-integration.php:84
 msgid "click here"
@@ -302,7 +320,7 @@ msgid "View"
 msgstr "Voir"
 
 #: includes/class-formidable-forms-integration.php:201
-#: includes/pages/formidable-forms-integrate-system-info.php:36
+#: includes/pages/formidable-forms-integrate-system-info.php:42
 msgid "Clear"
 msgstr "Effacer"
 
@@ -318,27 +336,33 @@ msgstr "Aucun fichier journal n’existe car aucune erreur n’est générée"
 msgid "Next steps…"
 msgstr "Prochaines étapes..."
 
-#: includes/class-formidable-forms-integration.php:246
+#: includes/class-formidable-forms-integration.php:247
+msgid "Sync Orders, Order wise data and much more..."
+msgstr ""
+"Synchronisez les commandes, les données relatives aux commandes et bien plus "
+"encore..."
+
+#: includes/class-formidable-forms-integration.php:258
 msgid "Compatibility"
 msgstr "Compatibilité"
 
-#: includes/class-formidable-forms-integration.php:247
+#: includes/class-formidable-forms-integration.php:259
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "Compatibilité avec les plugins tiers Formidable-Forms"
 
-#: includes/class-formidable-forms-integration.php:258
+#: includes/class-formidable-forms-integration.php:270
 msgid "Multi Languages"
 msgstr "Multi langues"
 
-#: includes/class-formidable-forms-integration.php:259
+#: includes/class-formidable-forms-integration.php:271
 msgid "This plugin supports multi-languages as well"
 msgstr "Ce plugin prend également en charge plusieurs langues !"
 
-#: includes/class-formidable-forms-integration.php:270
+#: includes/class-formidable-forms-integration.php:282
 msgid "Support Wordpress multisites"
 msgstr "Prise en charge des multisites Wordpress"
 
-#: includes/class-formidable-forms-integration.php:271
+#: includes/class-formidable-forms-integration.php:283
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
@@ -346,36 +370,36 @@ msgstr ""
 "Avec l’utilisation d’un multisite, vous disposerez également d’un nouveau "
 "niveau d’utilisateur : le Super Admin."
 
-#: includes/class-formidable-forms-integration.php:283
+#: includes/class-formidable-forms-integration.php:295
 msgid "Product Support"
 msgstr "Support produits"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:303
 msgid "Online Documentation"
 msgstr "Documentation en ligne"
 
-#: includes/class-formidable-forms-integration.php:292
+#: includes/class-formidable-forms-integration.php:304
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr ""
 "Comprendre toutes les fonctionnalités de Formidable-Forms GsheetConnector"
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:313
 msgid "Ticket Support"
 msgstr "Ticket de support"
 
-#: includes/class-formidable-forms-integration.php:302
+#: includes/class-formidable-forms-integration.php:314
 msgid "Direct help from our qualified support team"
 msgstr "Aide en ligne de notre assistance qualifiée"
 
-#: includes/class-formidable-forms-integration.php:311
+#: includes/class-formidable-forms-integration.php:323
 msgid "Affiliate Program"
 msgstr "Programme d'affiliation"
 
-#: includes/class-formidable-forms-integration.php:312
+#: includes/class-formidable-forms-integration.php:324
 msgid "Earn flat 30"
 msgstr "Gagnez 30"
 
-#: includes/class-formidable-forms-integration.php:313
+#: includes/class-formidable-forms-integration.php:325
 msgid "on every sale"
 msgstr "sur chaque vente"
 
@@ -510,16 +534,16 @@ msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "Synchroniser les entrées Formidable Forms avec Google Sheet"
 
 #: includes/pages/extensions/extensions.php:287
-#: includes/pages/extensions/extensions.php:411
-#: includes/pages/extensions/extensions.php:425
+#: includes/pages/extensions/extensions.php:413
+#: includes/pages/extensions/extensions.php:427
 msgid "Activate"
 msgstr "Activer"
 
-#: includes/pages/extensions/extensions.php:345
+#: includes/pages/extensions/extensions.php:346
 msgid "Already using PRO version"
 msgstr "Déjà utilisé la version PRO"
 
-#: includes/pages/extensions/extensions.php:406
+#: includes/pages/extensions/extensions.php:408
 msgid "Activated"
 msgstr "Activé"
 
@@ -531,27 +555,31 @@ msgstr "Formulaires formidables connectés à Google Sheets"
 msgid "No Formidable Forms are connected with Google Sheets."
 msgstr "Aucun Formidable Forms n’est connecté à Google Sheets."
 
-#: includes/pages/formidable-forms-integrate-system-info.php:10
+#: includes/pages/formidable-forms-integrate-system-info.php:9
+msgid "You do not have permission to access this page."
+msgstr "Vous n’avez pas la permission d'accéder à cette page."
+
+#: includes/pages/formidable-forms-integrate-system-info.php:16
 msgid "System Info"
 msgstr "Info système"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:12
+#: includes/pages/formidable-forms-integrate-system-info.php:18
 msgid "Copy System Info to Clipboard"
 msgstr "Copier les informations système dans le presse-papier"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:25
+#: includes/pages/formidable-forms-integrate-system-info.php:31
 msgid "Error Log"
 msgstr "Log des erreurs"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:27
+#: includes/pages/formidable-forms-integrate-system-info.php:33
 msgid "If you have"
 msgstr "Vous avez utilisé un courriel invalide"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:29
+#: includes/pages/formidable-forms-integrate-system-info.php:35
 msgid "WP_DEBUG_LOG"
 msgstr "WP_DEBUG_LOG"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:31
+#: includes/pages/formidable-forms-integrate-system-info.php:37
 msgid ""
 "enabled, errors are stored in a log file. Here you can find the last 100 "
 "lines in reversed order so that you or the GSheetConnector support team can "
@@ -562,11 +590,11 @@ msgstr ""
 "l’équipe d’assistance GSheetConnector puissiez les visualiser facilement. Le "
 "fichier ne peut pas être modifié ici."
 
-#: includes/pages/formidable-forms-integrate-system-info.php:34
+#: includes/pages/formidable-forms-integrate-system-info.php:40
 msgid "Copy Error Log to Clipboard"
 msgstr "Copier le journal des erreurs dans le presse-papiers"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:42
+#: includes/pages/formidable-forms-integrate-system-info.php:48
 msgid "Copied"
 msgstr "Copié"
 
@@ -626,6 +654,13 @@ msgstr "Pas d’ajout de page"
 msgid "GSheetConnector For Formidable Forms"
 msgstr "GSheetConnector pour les formes formidables"
 
+#. Plugin URI of the plugin/theme
+#, fuzzy
+msgid ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+msgstr ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+
 #. Description of the plugin/theme
 msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
 msgstr ""
@@ -638,6 +673,9 @@ msgstr "GSheetConnector"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid "Formidable Forms - GSheetConnector"
+#~ msgstr "Formulaires redoutables - GSheetConnector"
 
 #~ msgid ""
 #~ "On deactivation, all your data saved with authentication will be removed "

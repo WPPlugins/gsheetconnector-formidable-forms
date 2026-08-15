@@ -3,6 +3,12 @@
 if (!defined('ABSPATH')) {
 	exit();
 }
+
+// 🔒 Prevent Subscribers from seeing sensitive info
+if ( ! current_user_can( 'manage_options' ) ) {
+    wp_die( __( 'You do not have permission to access this page.', 'gsheetconnector-formidable-forms' ) );
+}
+
 $frm_free_system_log = new GSCFRMDFORM_Main();
 ?>
 <div class="system-statuswc">

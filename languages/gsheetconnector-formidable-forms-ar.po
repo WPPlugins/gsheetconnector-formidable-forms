@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-10-14 18:29+0530\n"
-"PO-Revision-Date: 2025-10-14 18:29+0530\n"
+"POT-Creation-Date: 2025-11-21 19:22+0530\n"
+"PO-Revision-Date: 2025-11-21 19:22+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -22,20 +22,20 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:230
+#: gsheetconnector-formidable-forms.php:231
 msgid "Get Formidable Pro"
 msgstr "احصل على Promidable Pro"
 
-#: gsheetconnector-formidable-forms.php:257
+#: gsheetconnector-formidable-forms.php:258
 #: includes/class-formidable-forms-integration.php:96
 msgid "Google Sheets"
 msgstr "جداول بيانات جوجل"
 
-#: gsheetconnector-formidable-forms.php:319
+#: gsheetconnector-formidable-forms.php:320
 msgid "Settings saved successfully."
 msgstr "تم حفظ الإعدادات بنجاح."
 
-#: gsheetconnector-formidable-forms.php:776
+#: gsheetconnector-formidable-forms.php:777
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
@@ -43,14 +43,14 @@ msgstr ""
 "تتطلب الوظيفة الإضافية GSheetConnector تثبيت المكون الإضافي Formidable Form "
 "وتنشيطه."
 
-#: gsheetconnector-formidable-forms.php:878
+#: gsheetconnector-formidable-forms.php:879
 #: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: gsheetconnector-formidable-forms.php:1044
-msgid "Formidable Forms - GSheetConnector"
-msgstr "نماذج هائلة - GSheetConnector"
+#: gsheetconnector-formidable-forms.php:1045
+msgid "GSheetConnector for Formidable Forms"
+msgstr "GSheetConnector للنماذج الهائلة"
 
 #: includes/Action/class-frmformsgsheetconnector.php:31
 #: includes/Action/class-frmformsgsheetconnector.php:191
@@ -161,10 +161,14 @@ msgstr ""
 "Google) (الترقية إلى PRO)"
 
 #: includes/class-formidable-forms-integration.php:51
+#, fuzzy
 msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
 msgstr ""
+"استخدام حساب الخدمة (موصى به - الإصدار الاحترافي) (الترقية إلى الإصدار "
+"الاحترافي)"
 
 #: includes/class-formidable-forms-integration.php:57
+#: includes/class-formidable-forms-integration.php:246
 #: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "التطور للنسخة المدفوعة المتطورة"
@@ -178,12 +182,17 @@ msgstr ""
 "التلقائي لواجهة برمجة تطبيقات Google)"
 
 #: includes/class-formidable-forms-integration.php:84
+#, fuzzy
 msgid ""
 "Automatic integration allows you to connect Formidable Forms with Google "
 "Sheets using built-in Google API configuration. By authorizing your Google "
 "account, the plugin will handle API setup and authentication automatically, "
 "enabling seamless form data sync. Learn more in the documentation"
 msgstr ""
+"يتيح لك التكامل التلقائي ربط Formidable Forms بـ Google Sheets باستخدام "
+"تكوين Google API المدمج. من خلال تفويض حساب Google الخاص بك، سيتولى المكون "
+"الإضافي إعداد API والمصادقة تلقائيًا، مما يتيح مزامنة بيانات النموذج بسلاسة. "
+"تعرف على المزيد في الوثائق"
 
 #: includes/class-formidable-forms-integration.php:84
 msgid "click here"
@@ -304,7 +313,7 @@ msgid "View"
 msgstr "عرض"
 
 #: includes/class-formidable-forms-integration.php:201
-#: includes/pages/formidable-forms-integrate-system-info.php:36
+#: includes/pages/formidable-forms-integrate-system-info.php:42
 msgid "Clear"
 msgstr "مسح"
 
@@ -320,27 +329,32 @@ msgstr "لا يوجد ملف سجل حيث لا يتم إنشاء أي أخطا�
 msgid "Next steps…"
 msgstr "الخطوات التالية..."
 
-#: includes/class-formidable-forms-integration.php:246
+#: includes/class-formidable-forms-integration.php:247
+#, fuzzy
+msgid "Sync Orders, Order wise data and much more..."
+msgstr "مزامنة الطلبات والبيانات المتعلقة بالطلبات وغير ذلك الكثير..."
+
+#: includes/class-formidable-forms-integration.php:258
 msgid "Compatibility"
 msgstr "التوافق"
 
-#: includes/class-formidable-forms-integration.php:247
+#: includes/class-formidable-forms-integration.php:259
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "التوافق مع المكونات الإضافية لجهات خارجية لأشكال الجاذبية"
 
-#: includes/class-formidable-forms-integration.php:258
+#: includes/class-formidable-forms-integration.php:270
 msgid "Multi Languages"
 msgstr "متعدد اللغات"
 
-#: includes/class-formidable-forms-integration.php:259
+#: includes/class-formidable-forms-integration.php:271
 msgid "This plugin supports multi-languages as well"
 msgstr "يدعم هذا البرنامج المساعد لغات متعددة أيضا!"
 
-#: includes/class-formidable-forms-integration.php:270
+#: includes/class-formidable-forms-integration.php:282
 msgid "Support Wordpress multisites"
 msgstr "دعم وورد متعدد المواقع"
 
-#: includes/class-formidable-forms-integration.php:271
+#: includes/class-formidable-forms-integration.php:283
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
@@ -348,35 +362,35 @@ msgstr ""
 "باستخدام متعدد المواقع ، سيكون لديك أيضا مستوى جديد من المستخدمين المتاحين: "
 "المشرف المتميز."
 
-#: includes/class-formidable-forms-integration.php:283
+#: includes/class-formidable-forms-integration.php:295
 msgid "Product Support"
 msgstr "دعم المنتج"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:303
 msgid "Online Documentation"
 msgstr "التوثيق عبر الإنترنت..."
 
-#: includes/class-formidable-forms-integration.php:292
+#: includes/class-formidable-forms-integration.php:304
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "فهم جميع إمكانات النماذج الهائلة GsheetConnector"
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:313
 msgid "Ticket Support"
 msgstr "دعم التذاكر"
 
-#: includes/class-formidable-forms-integration.php:302
+#: includes/class-formidable-forms-integration.php:314
 msgid "Direct help from our qualified support team"
 msgstr "مساعدة مباشرة من فريق الدعم المؤهل لدينا"
 
-#: includes/class-formidable-forms-integration.php:311
+#: includes/class-formidable-forms-integration.php:323
 msgid "Affiliate Program"
 msgstr "برنامج الانتساب"
 
-#: includes/class-formidable-forms-integration.php:312
+#: includes/class-formidable-forms-integration.php:324
 msgid "Earn flat 30"
 msgstr "اربح ٣٠"
 
-#: includes/class-formidable-forms-integration.php:313
+#: includes/class-formidable-forms-integration.php:325
 msgid "on every sale"
 msgstr "على كل عملية بيع"
 
@@ -509,16 +523,16 @@ msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "مزامنة إدخالات النماذج الهائلة مع جدول بيانات Google"
 
 #: includes/pages/extensions/extensions.php:287
-#: includes/pages/extensions/extensions.php:411
-#: includes/pages/extensions/extensions.php:425
+#: includes/pages/extensions/extensions.php:413
+#: includes/pages/extensions/extensions.php:427
 msgid "Activate"
 msgstr "تفعيل"
 
-#: includes/pages/extensions/extensions.php:345
+#: includes/pages/extensions/extensions.php:346
 msgid "Already using PRO version"
 msgstr "تستخدم بالفعل إصدار PRO"
 
-#: includes/pages/extensions/extensions.php:406
+#: includes/pages/extensions/extensions.php:408
 msgid "Activated"
 msgstr "مفعل"
 
@@ -530,27 +544,31 @@ msgstr "نماذج النينجا المرتبطة بجداول بيانات Goo
 msgid "No Formidable Forms are connected with Google Sheets."
 msgstr "نماذج النينجا المرتبطة بجداول بيانات Google"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:10
+#: includes/pages/formidable-forms-integrate-system-info.php:9
+msgid "You do not have permission to access this page."
+msgstr "ليس لديك إذن للوصول إلى هذه الصفحة."
+
+#: includes/pages/formidable-forms-integrate-system-info.php:16
 msgid "System Info"
 msgstr "معلومات النظام"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:12
+#: includes/pages/formidable-forms-integrate-system-info.php:18
 msgid "Copy System Info to Clipboard"
 msgstr "نسخ معلومات النظام إلى الحافظة"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:25
+#: includes/pages/formidable-forms-integrate-system-info.php:31
 msgid "Error Log"
 msgstr "سجل الأخطاء"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:27
+#: includes/pages/formidable-forms-integrate-system-info.php:33
 msgid "If you have"
 msgstr "إذا كان لديك"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:29
+#: includes/pages/formidable-forms-integrate-system-info.php:35
 msgid "WP_DEBUG_LOG"
 msgstr "سجل تصحيح أخطاء الفسفور الأبيض"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:31
+#: includes/pages/formidable-forms-integrate-system-info.php:37
 msgid ""
 "enabled, errors are stored in a log file. Here you can find the last 100 "
 "lines in reversed order so that you or the GSheetConnector support team can "
@@ -560,11 +578,11 @@ msgstr ""
 "عكسي حتى تتمكن أنت أو فريق دعم GSheetConnector من مشاهدتها بسهولة. لا يمكن "
 "تحرير الملف هنا."
 
-#: includes/pages/formidable-forms-integrate-system-info.php:34
+#: includes/pages/formidable-forms-integrate-system-info.php:40
 msgid "Copy Error Log to Clipboard"
 msgstr "نسخ سجل الأخطاء إلى الحافظة"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:42
+#: includes/pages/formidable-forms-integrate-system-info.php:48
 msgid "Copied"
 msgstr "تم النسخ"
 
@@ -624,6 +642,13 @@ msgstr "لا توجد إضافة صفحة"
 msgid "GSheetConnector For Formidable Forms"
 msgstr "GSheetConnector للنماذج الهائلة"
 
+#. Plugin URI of the plugin/theme
+#, fuzzy
+msgid ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+msgstr ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+
 #. Description of the plugin/theme
 msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
 msgstr "أرسل بيانات النماذج الهائلة إلى جدول بيانات \"جداول بيانات Google\"."
@@ -635,6 +660,9 @@ msgstr "جموصل شيت"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com"
+
+#~ msgid "Formidable Forms - GSheetConnector"
+#~ msgstr "نماذج هائلة - GSheetConnector"
 
 #~ msgid ""
 #~ "On deactivation, all your data saved with authentication will be removed "

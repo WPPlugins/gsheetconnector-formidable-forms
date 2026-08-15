@@ -311,7 +311,8 @@
                     <div class="addon-item-header-meta-excerpt">
                       <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank" class="addon-link">
                         <?php esc_attr_e('Upgrade to PRO', 'gsheetconnector-formidable-forms'); ?>
-                      </a>
+                      </a><br>
+                      <?php echo esc_html($details['text']); ?>
                     </div>
                   </div>
                 </div>
@@ -343,6 +344,7 @@
                 </div>
                 <div class="addon-item-header-meta-excerpt">
                   <strong><?php esc_attr_e('Already using PRO version', 'gsheetconnector-formidable-forms'); ?></strong>
+                   <?php echo esc_html($details['text']); ?>
                 </div>
               </div>
             </div>

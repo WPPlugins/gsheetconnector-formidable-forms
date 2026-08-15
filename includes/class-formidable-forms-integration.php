@@ -238,7 +238,19 @@ if (isset($_GET['code'])) {
 		<div class="gscfrmd-form-box-content12">
 			<ul class="gscfrmd-form-list-icon12">
 				<li>
-					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/requirements" target="_blank">
+						<div>
+							<button class="icon-button">
+								<span class="dashicons dashicons-download"></span>
+							</button>
+							<strong><?php esc_html_e('Upgrade to PRO', 'gsheetconnector-formidable-forms'); ?></strong>
+							<p><?php esc_html_e('Sync Orders, Order wise data and much more...', 'gsheetconnector-formidable-forms'); ?>
+							</p>
+						</div>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/requirements" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
@@ -250,7 +262,7 @@ if (isset($_GET['code'])) {
 					</a>
 				</li>
 				<li>
-					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/plugin-settings-pro-version" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-chart-bar"></span>
@@ -262,7 +274,7 @@ if (isset($_GET['code'])) {
 					</a>
 				</li>
 				<li>
-					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector/plugin-settings-free-version" target="_blank">
 						<div>
 							<button class="icon-button">
 								<span class="dashicons dashicons-download"></span>
@@ -285,7 +297,7 @@ if (isset($_GET['code'])) {
 		<div class="gscfrmd-form-box-content13">
 			<ul class="gscfrmd-form-list-icon13">
 				<li>
-					<a href="https://www.gsheetconnector.com/docs/" target="_blank">
+					<a href="https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector" target="_blank">
 						<span class="dashicons dashicons-book"></span>
 						<div>
 							<strong><?php esc_html_e('Online Documentation', 'gsheetconnector-formidable-forms'); ?></strong>

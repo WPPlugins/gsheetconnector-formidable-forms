@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 class Gscfrmdform_Connector_Free_Utility
 {
 
-  private function __construct()
+  public function __construct()
   {
     // Do Nothing
   }

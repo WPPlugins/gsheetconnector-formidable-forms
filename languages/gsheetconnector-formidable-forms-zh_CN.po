@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-10-14 18:31+0530\n"
-"PO-Revision-Date: 2025-10-14 18:31+0530\n"
+"POT-Creation-Date: 2025-11-21 19:27+0530\n"
+"PO-Revision-Date: 2025-11-21 19:27+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -21,33 +21,33 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:230
+#: gsheetconnector-formidable-forms.php:231
 msgid "Get Formidable Pro"
 msgstr "获取 Formidable Pro"
 
-#: gsheetconnector-formidable-forms.php:257
+#: gsheetconnector-formidable-forms.php:258
 #: includes/class-formidable-forms-integration.php:96
 msgid "Google Sheets"
 msgstr "Google表格"
 
-#: gsheetconnector-formidable-forms.php:319
+#: gsheetconnector-formidable-forms.php:320
 msgid "Settings saved successfully."
 msgstr "设置已成功保存。"
 
-#: gsheetconnector-formidable-forms.php:776
+#: gsheetconnector-formidable-forms.php:777
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
 msgstr "GSheetConnector Add-on 需要安装并激活 Formidable Form 插件。"
 
-#: gsheetconnector-formidable-forms.php:878
+#: gsheetconnector-formidable-forms.php:879
 #: includes/pages/formidable-gs-setting-info.php:70
 msgid "Settings"
 msgstr "設置"
 
-#: gsheetconnector-formidable-forms.php:1044
-msgid "Formidable Forms - GSheetConnector"
-msgstr "强大的形式 - GSheetConnector"
+#: gsheetconnector-formidable-forms.php:1045
+msgid "GSheetConnector for Formidable Forms"
+msgstr "GSheetConnector 重力形式提要设置"
 
 #: includes/Action/class-frmformsgsheetconnector.php:31
 #: includes/Action/class-frmformsgsheetconnector.php:191
@@ -145,10 +145,12 @@ msgid ""
 msgstr "使用手动客户端/密钥（使用您的 Google API 配置）（升级到专业版）"
 
 #: includes/class-formidable-forms-integration.php:51
+#, fuzzy
 msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
-msgstr ""
+msgstr "使用服务账户（推荐 - 专业版）（升级至专业版）"
 
 #: includes/class-formidable-forms-integration.php:57
+#: includes/class-formidable-forms-integration.php:246
 #: includes/pages/extensions/extensions.php:313
 msgid "Upgrade to PRO"
 msgstr "升级到专业版"
@@ -160,12 +162,16 @@ msgid ""
 msgstr "Google Sheet 集成 - 使用现有客户端/密钥（自动 Google API 配置）"
 
 #: includes/class-formidable-forms-integration.php:84
+#, fuzzy
 msgid ""
 "Automatic integration allows you to connect Formidable Forms with Google "
 "Sheets using built-in Google API configuration. By authorizing your Google "
 "account, the plugin will handle API setup and authentication automatically, "
 "enabling seamless form data sync. Learn more in the documentation"
 msgstr ""
+"自动集成功能可让您通过内置的Google API配置将Formidable Forms与Google表格连"
+"接。授权您的Google账户后，插件将自动处理API设置和身份验证，实现表单数据的无缝"
+"同步。更多详情请参阅文档。"
 
 #: includes/class-formidable-forms-integration.php:84
 msgid "click here"
@@ -283,7 +289,7 @@ msgid "View"
 msgstr "查看"
 
 #: includes/class-formidable-forms-integration.php:201
-#: includes/pages/formidable-forms-integrate-system-info.php:36
+#: includes/pages/formidable-forms-integrate-system-info.php:42
 msgid "Clear"
 msgstr "清除"
 
@@ -299,61 +305,66 @@ msgstr "不存在日志文件，因为不会生成任何错误。"
 msgid "Next steps…"
 msgstr "下一步…"
 
-#: includes/class-formidable-forms-integration.php:246
+#: includes/class-formidable-forms-integration.php:247
+#, fuzzy
+msgid "Sync Orders, Order wise data and much more..."
+msgstr "同步订单、按订单分类的数据以及更多功能..."
+
+#: includes/class-formidable-forms-integration.php:258
 msgid "Compatibility"
 msgstr "兼容性"
 
-#: includes/class-formidable-forms-integration.php:247
+#: includes/class-formidable-forms-integration.php:259
 msgid "Compatibility with Formidable-Forms Third-Party Plugins"
 msgstr "与 Formidable-Forms 第三方插件的兼容性"
 
-#: includes/class-formidable-forms-integration.php:258
+#: includes/class-formidable-forms-integration.php:270
 msgid "Multi Languages"
 msgstr "多语言"
 
-#: includes/class-formidable-forms-integration.php:259
+#: includes/class-formidable-forms-integration.php:271
 msgid "This plugin supports multi-languages as well"
 msgstr "这个插件也支持多种语言！"
 
-#: includes/class-formidable-forms-integration.php:270
+#: includes/class-formidable-forms-integration.php:282
 msgid "Support Wordpress multisites"
 msgstr "支持Wordpress多站点"
 
-#: includes/class-formidable-forms-integration.php:271
+#: includes/class-formidable-forms-integration.php:283
 msgid ""
 "With the use of a Multisite, you’ll also have a new level of user-available: "
 "the Super Admin."
 msgstr "通过使用多站点，您还将拥有一个新的用户可用级别：超级管理员。"
 
-#: includes/class-formidable-forms-integration.php:283
+#: includes/class-formidable-forms-integration.php:295
 msgid "Product Support"
 msgstr "产品支持"
 
-#: includes/class-formidable-forms-integration.php:291
+#: includes/class-formidable-forms-integration.php:303
 msgid "Online Documentation"
 msgstr "在线文档"
 
-#: includes/class-formidable-forms-integration.php:292
+#: includes/class-formidable-forms-integration.php:304
 msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
 msgstr "了解 Formidable-Forms GsheetConnector 的所有功能"
 
-#: includes/class-formidable-forms-integration.php:301
+#: includes/class-formidable-forms-integration.php:313
 msgid "Ticket Support"
 msgstr "购买支持"
 
-#: includes/class-formidable-forms-integration.php:302
+#: includes/class-formidable-forms-integration.php:314
 msgid "Direct help from our qualified support team"
 msgstr "官方专业团队为您直接提供帮助"
 
-#: includes/class-formidable-forms-integration.php:311
+#: includes/class-formidable-forms-integration.php:323
 msgid "Affiliate Program"
 msgstr "联盟计划"
 
-#: includes/class-formidable-forms-integration.php:312
+#: includes/class-formidable-forms-integration.php:324
 msgid "Earn flat 30"
 msgstr "赚取固定 30"
 
-#: includes/class-formidable-forms-integration.php:313
+#: includes/class-formidable-forms-integration.php:325
 msgid "on every sale"
 msgstr "在每笔销售中"
 
@@ -476,16 +487,16 @@ msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "同步 - 将 Avada 表单条目同步到 Google 表格"
 
 #: includes/pages/extensions/extensions.php:287
-#: includes/pages/extensions/extensions.php:411
-#: includes/pages/extensions/extensions.php:425
+#: includes/pages/extensions/extensions.php:413
+#: includes/pages/extensions/extensions.php:427
 msgid "Activate"
 msgstr "启用"
 
-#: includes/pages/extensions/extensions.php:345
+#: includes/pages/extensions/extensions.php:346
 msgid "Already using PRO version"
 msgstr "已在使用 PRO 版本"
 
-#: includes/pages/extensions/extensions.php:406
+#: includes/pages/extensions/extensions.php:408
 msgid "Activated"
 msgstr "激活"
 
@@ -497,27 +508,31 @@ msgstr "与 Google 表格关联的强大表单"
 msgid "No Formidable Forms are connected with Google Sheets."
 msgstr "没有强大的表单与 Google 表格相关联。"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:10
+#: includes/pages/formidable-forms-integrate-system-info.php:9
+msgid "You do not have permission to access this page."
+msgstr "您没有权限访问此页面。"
+
+#: includes/pages/formidable-forms-integrate-system-info.php:16
 msgid "System Info"
 msgstr "系统信息"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:12
+#: includes/pages/formidable-forms-integrate-system-info.php:18
 msgid "Copy System Info to Clipboard"
 msgstr "将系统信息复制到剪贴板"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:25
+#: includes/pages/formidable-forms-integrate-system-info.php:31
 msgid "Error Log"
 msgstr "错误日志"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:27
+#: includes/pages/formidable-forms-integrate-system-info.php:33
 msgid "If you have"
 msgstr "如果你有"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:29
+#: includes/pages/formidable-forms-integrate-system-info.php:35
 msgid "WP_DEBUG_LOG"
 msgstr "WP_DEBUG_LOG"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:31
+#: includes/pages/formidable-forms-integrate-system-info.php:37
 msgid ""
 "enabled, errors are stored in a log file. Here you can find the last 100 "
 "lines in reversed order so that you or the GSheetConnector support team can "
@@ -526,11 +541,11 @@ msgstr ""
 "启用后，错误将存储在日志文件中。在这里，您可以以相反的顺序找到最后 100 行，以"
 "便您或 GSheetConnector 支持团队可以轻松查看它。无法在此处编辑文件。"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:34
+#: includes/pages/formidable-forms-integrate-system-info.php:40
 msgid "Copy Error Log to Clipboard"
 msgstr "将系统信息复制到剪贴板"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:42
+#: includes/pages/formidable-forms-integrate-system-info.php:48
 msgid "Copied"
 msgstr "复制"
 
@@ -589,6 +604,13 @@ msgstr "无页面添加"
 msgid "GSheetConnector For Formidable Forms"
 msgstr "GSheetConnector 重力形式提要设置"
 
+#. Plugin URI of the plugin/theme
+#, fuzzy
+msgid ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+msgstr ""
+"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+
 #. Description of the plugin/theme
 msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
 msgstr "将您的 Ninja 表单数据发送到 Google 表格电子表格。"
@@ -600,6 +622,9 @@ msgstr "GSheet连接器"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
+
+#~ msgid "Formidable Forms - GSheetConnector"
+#~ msgstr "强大的形式 - GSheetConnector"
 
 #~ msgid ""
 #~ "On deactivation, all your data saved with authentication will be removed "

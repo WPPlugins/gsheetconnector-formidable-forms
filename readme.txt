@@ -1,13 +1,12 @@
-=== GSheetConnector For Formidable Forms ===
+=== GSheetConnector – Formidable Forms Google Sheets Connector, Export Entries to Spreadsheet ===
 Contributors: westerndeal, abdullah17, gsheetconnector  
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
-Docs: https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector
-Tested up to: 6.8
-Requires at least: 5.6  
+Requires at least: 5.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -134,11 +133,14 @@ Enjoy!
 
 == Changelog ==
 
+= 1.1.5 (21-11-2025) =
+- Fixed: Responsive CSS.
+
 = 1.1.4 (14-10-2025) =
-Added: Compatibility with Formidable Pro plugin.
-Added: 'Entry ID' support to prevent duplicate entries in Google Sheets.
-Fixed:  Solved the issue in multi-step form when saving as draft.
-Fixed: Compatibility issues with the GSheetConnector Formidable Pro plugin.
+- Added: Compatibility with Formidable Pro plugin.
+- Added: 'Entry ID' support to prevent duplicate entries in Google Sheets.
+- Fixed:  Solved the issue in multi-step form when saving as draft.
+- Fixed: Compatibility issues with the GSheetConnector Formidable Pro plugin.
 
 = 1.1.3 (13-08-2025) =
 Added: Design & UI Updates.

@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name:  GSheetConnector For Formidable Forms
+ * Plugin URI: https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro
  * Description:  Send your Formidable Forms data to your Google Sheets spreadsheet.
  * Author:       GSheetConnector
  * Author URI:   https://www.gsheetconnector.com/
- * Version:      1.1.4
+ * Version:      1.1.5
  * Requires at least: 5.6
  * Tested up to: 6.8
  * Requires PHP: 7.4
@@ -68,8 +69,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 
 /* End Customizing the Opt Message Freemius  */
 
-define('GSCFRMDFORM_VERSION_VERSION', '1.1.4');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.4');
+define('GSCFRMDFORM_VERSION_VERSION', '1.1.5');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '1.1.5');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');
@@ -1040,8 +1041,8 @@ class GSCFRMDFORM_Main
 	 */
 	public function add_gscfrmdform_summary_widget()
 	{
-		$icon_url = esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/formidable-gsc.png');
-		$title_text = __('Formidable Forms - GSheetConnector', 'gsheetconnector-formidable-forms');
+		$icon_url = esc_url(GSCFRMDFORM_VERSION_URL . 'assets/img/formidable-gsc.svg');
+		$title_text = __('GSheetConnector for Formidable Forms', 'gsheetconnector-formidable-forms');
 		$widget_title = "<img style='width:30px;margin-right: 10px;' src='{$icon_url}'><span>{$title_text}</span>";
 
 		wp_add_dashboard_widget(
