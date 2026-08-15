@@ -1,12 +1,12 @@
 === GSheetConnector – Formidable Forms Google Sheets Connector, Export Entries to Spreadsheet ===
-Contributors: westerndeal, abdullah17, gsheetconnector  
+Contributors: westerndeal, abdullah17  
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -132,6 +132,10 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+= 1.1.6 (15-08-2026) =
+- Updated: Updated the readme file.
+- Updated: Minor UI changes and improvements.
 
 = 1.1.5 (21-11-2025) =
 - Fixed: Responsive CSS.
