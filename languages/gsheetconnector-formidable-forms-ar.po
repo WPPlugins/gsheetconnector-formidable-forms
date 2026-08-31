@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2025-11-21 19:22+0530\n"
-"PO-Revision-Date: 2025-11-21 19:22+0530\n"
+"POT-Creation-Date: 2026-08-31 12:45+0530\n"
+"PO-Revision-Date: 2026-08-31 12:45+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -11,14 +11,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
-"X-Generator: Poedit 2.4.3\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: gsheetconnector-formidable-forms.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
@@ -48,7 +47,7 @@ msgstr ""
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: gsheetconnector-formidable-forms.php:1045
+#: gsheetconnector-formidable-forms.php:1045 includes/pages/extensions.php:12
 msgid "GSheetConnector for Formidable Forms"
 msgstr "GSheetConnector للنماذج الهائلة"
 
@@ -448,6 +447,11 @@ msgstr "MetForm - إعدادات ورقة جوجل"
 
 #: includes/pages/edit-feed.php:138 includes/pages/edit-feed.php:256
 #: includes/pages/edit-feed.php:320 includes/pages/edit-feed.php:407
+#: includes/pages/extensions.php:20 includes/pages/extensions.php:44
+#: includes/pages/extensions.php:69 includes/pages/extensions.php:94
+#: includes/pages/extensions.php:120 includes/pages/extensions.php:144
+#: includes/pages/extensions.php:168 includes/pages/extensions.php:193
+#: includes/pages/extensions.php:228
 #: includes/pages/formidable-general-settings.php:17
 msgid "PRO"
 msgstr "النسخة المميزة"
@@ -521,6 +525,200 @@ msgstr ""
 #: includes/pages/edit-feed.php:406
 msgid "Sync Formidable Forms entries to Google Sheet"
 msgstr "مزامنة إدخالات النماذج الهائلة مع جدول بيانات Google"
+
+#: includes/pages/extensions.php:5
+#, fuzzy
+#| msgid "Upgrade to PRO"
+msgid "Upgrade"
+msgstr "التطور للنسخة المدفوعة المتطورة"
+
+#: includes/pages/extensions.php:8 includes/pages/extensions.php:57
+#: includes/pages/extensions.php:82 includes/pages/extensions.php:108
+#: includes/pages/extensions.php:132 includes/pages/extensions.php:156
+#: includes/pages/extensions.php:181 includes/pages/extensions.php:216
+#: includes/pages/extensions.php:241 includes/pages/extensions.php:265
+#: includes/pages/extensions.php:288
+msgid "logo"
+msgstr ""
+
+#: includes/pages/extensions.php:12 includes/pages/extensions.php:36
+#: includes/pages/extensions.php:61 includes/pages/extensions.php:86
+#: includes/pages/extensions.php:112 includes/pages/extensions.php:136
+#: includes/pages/extensions.php:160 includes/pages/extensions.php:185
+#: includes/pages/extensions.php:220 includes/pages/extensions.php:245
+#: includes/pages/extensions.php:269 includes/pages/extensions.php:292
+#, fuzzy
+#| msgid "Learn more."
+msgid "Learn more"
+msgstr "اعرف المزيد."
+
+#: includes/pages/extensions.php:15
+msgid ""
+"Formidable Forms, A bridge between your WordPress based Formidable Forms "
+"forms and Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:23
+#, fuzzy
+#| msgid "Upgrade to PRO"
+msgid "Upgrade Now"
+msgstr "التطور للنسخة المدفوعة المتطورة"
+
+#: includes/pages/extensions.php:36
+#, fuzzy
+#| msgid "GSheetConnector for Formidable Forms"
+msgid "GSheetConnector for Forminator Forms"
+msgstr "GSheetConnector للنماذج الهائلة"
+
+#: includes/pages/extensions.php:39
+msgid ""
+"GSheetConnector for Forminator Forms is an addon plugin, A bridge between "
+"your WordPress based Forminator Forms forms and Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:47 includes/pages/extensions.php:72
+#: includes/pages/extensions.php:98 includes/pages/extensions.php:123
+#: includes/pages/extensions.php:147 includes/pages/extensions.php:171
+#: includes/pages/extensions.php:196 includes/pages/extensions.php:231
+#: includes/pages/extensions.php:303
+msgid "Download"
+msgstr ""
+
+#: includes/pages/extensions.php:48 includes/pages/extensions.php:73
+#: includes/pages/extensions.php:99 includes/pages/extensions.php:124
+#: includes/pages/extensions.php:148 includes/pages/extensions.php:172
+#: includes/pages/extensions.php:197 includes/pages/extensions.php:232
+#: includes/pages/extensions.php:256 includes/pages/extensions.php:280
+msgid "Buy Now"
+msgstr ""
+
+#: includes/pages/extensions.php:61
+#, fuzzy
+#| msgid "Formidable GSheetConnector"
+msgid "WPForms Google Sheet Connector"
+msgstr "موصل GSheetConnector الهائل"
+
+#: includes/pages/extensions.php:64
+msgid ""
+"WPForms, A bridge between your WordPress based WPForms and Google Sheets. It "
+"helps to record the entries in real-time."
+msgstr ""
+
+#: includes/pages/extensions.php:86
+#, fuzzy
+#| msgid "Formidable Forms - GSheetConnector"
+msgid "Ninja Forms Google Sheet Connector"
+msgstr "نماذج هائلة - GSheetConnector"
+
+#: includes/pages/extensions.php:89
+msgid ""
+"Ninja Forms, A bridge between your WordPress based Ninja Forms and Google "
+"Sheets. It helps to record the entries in real-time."
+msgstr ""
+
+#: includes/pages/extensions.php:112
+#, fuzzy
+#| msgid "Formidable Forms - GSheetConnector"
+msgid "Gravity Forms Google Sheet Connector"
+msgstr "نماذج هائلة - GSheetConnector"
+
+#: includes/pages/extensions.php:115
+msgid ""
+"Gravity Forms Google Sheets Connector Plugin is a Bridge between your "
+"Gravity Forms and Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:136
+#, fuzzy
+#| msgid "Formidable GSheetConnector"
+msgid "WooCommerce Google Sheet Connector"
+msgstr "موصل GSheetConnector الهائل"
+
+#: includes/pages/extensions.php:139
+msgid ""
+"WooCommerce Google Spreadsheet Addon Plugin to connect with Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:160
+#, fuzzy
+#| msgid "Formidable Forms - GSheetConnector"
+msgid "Elementor Forms Google Sheet Connector"
+msgstr "نماذج هائلة - GSheetConnector"
+
+#: includes/pages/extensions.php:163
+msgid ""
+"A bridge between your WordPress based Elementor Forms or Metform Elementor "
+"Builder to Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:185
+#, fuzzy
+#| msgid "Formidable GSheetConnector"
+msgid "CF7 Google Sheets Connector"
+msgstr "موصل GSheetConnector الهائل"
+
+#: includes/pages/extensions.php:188
+msgid ""
+"CF7 Google Sheet Connector is an addon plugin, A bridge between your "
+"WordPress based Contact Form 7 forms and Google Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:220
+msgid "Easy Digital Downloads Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions.php:223
+msgid ""
+"Easy Digital Downloads Google Sheet Connector sends orders entries to Google "
+"Sheet in a real-time"
+msgstr ""
+
+#: includes/pages/extensions.php:245
+#, fuzzy
+#| msgid "Formidable Forms - GSheetConnector"
+msgid "Avada Forms Google Sheet Connector Pro"
+msgstr "نماذج هائلة - GSheetConnector"
+
+#: includes/pages/extensions.php:248
+msgid ""
+"Avada Theme Fusion Builder addon, simplifies real-time data transmission "
+"from Avada theme-based forms to Google Sheets with premium features."
+msgstr ""
+
+#: includes/pages/extensions.php:253 includes/pages/extensions.php:277
+#, fuzzy
+#| msgid "Already using PRO version"
+msgid "Available PRO Version"
+msgstr "تستخدم بالفعل إصدار PRO"
+
+#: includes/pages/extensions.php:269
+#, fuzzy
+#| msgid "Formidable GSheetConnector"
+msgid "Divi Forms Google Sheet Connector Pro"
+msgstr "موصل GSheetConnector الهائل"
+
+#: includes/pages/extensions.php:272
+msgid ""
+"Divi Forms GSheetConnector, an addon for DIVI Theme/Builder, simplifies real-"
+"time syncing of data from DIVI theme forms to both the database and Google "
+"Sheets."
+msgstr ""
+
+#: includes/pages/extensions.php:292
+#, fuzzy
+#| msgid "Formidable Forms - GSheetConnector"
+msgid "Caldera Forms Google Sheets Connector"
+msgstr "نماذج هائلة - GSheetConnector"
+
+#: includes/pages/extensions.php:295
+msgid ""
+"Caldera Forms Closure, No more updates on this plugin Due to Caldera Forms "
+"being sunset/retired on December 31, 2021"
+msgstr ""
+
+#: includes/pages/extensions.php:300
+msgid "Free"
+msgstr ""
 
 #: includes/pages/extensions/extensions.php:287
 #: includes/pages/extensions/extensions.php:413
@@ -638,6 +836,32 @@ msgstr "حذف"
 msgid "No Page Add"
 msgstr "لا توجد إضافة صفحة"
 
+#: includes/pages/pro-popup.php:9
+#, fuzzy
+#| msgid "GSheetConnector for Formidable Forms"
+msgid "GSheetConnector for Formidable PRO Features"
+msgstr "GSheetConnector للنماذج الهائلة"
+
+#: includes/pages/pro-popup.php:10
+msgid ""
+"This features is available in the PRO version of the plugin. To "
+"<strong>Enable the options Upgrade to the PRO</strong> version to unlock all "
+"these awesome features."
+msgstr ""
+
+#: includes/pages/pro-popup.php:12
+#, fuzzy
+#| msgid "Upgrade to PRO"
+msgid "Upgrade To PRO"
+msgstr "التطور للنسخة المدفوعة المتطورة"
+
+#: includes/pages/pro-popup.php:16
+msgid ""
+"Bonus: GSheetConnector for Formidable Lite users will get <strong>Special "
+"Discounts</strong> for unlimited site licence, automatically applied at "
+"checkout."
+msgstr ""
+
 #. Plugin Name of the plugin/theme
 msgid "GSheetConnector For Formidable Forms"
 msgstr "GSheetConnector للنماذج الهائلة"
@@ -660,9 +884,6 @@ msgstr "جموصل شيت"
 #. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com"
-
-#~ msgid "Formidable Forms - GSheetConnector"
-#~ msgstr "نماذج هائلة - GSheetConnector"
 
 #~ msgid ""
 #~ "On deactivation, all your data saved with authentication will be removed "
