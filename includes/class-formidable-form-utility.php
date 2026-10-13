@@ -21,9 +21,6 @@ class Gscfrmdform_Connector_Free_Utility
   {
     // Do Nothing
   }
-
-
-
   /**
    * Get the singleton instance of the Gscfrmdform_Connector_Free_Utility class
    *
@@ -44,12 +41,8 @@ class Gscfrmdform_Connector_Free_Utility
    * @param mixed $message
    */
   public function logger($message) {
-      if (WP_DEBUG === true) {
-         if (is_array($message) || is_object($message)) {
-            error_log(print_r($message, true));
-         } else {
-            error_log($message);
-         }
+      if (defined('WP_DEBUG') && WP_DEBUG) {
+         self::frmgsc_debug_log_file($message);
       }
    }
 
@@ -64,7 +57,6 @@ class Gscfrmdform_Connector_Free_Utility
    */
   public function admin_notice($data = array())
   {
-    // extract message and type from the $data array
     $message = isset($data['message']) ? $data['message'] : "";
     $message_type = isset($data['type']) ? $data['type'] : "";
     switch ($message_type) {
@@ -97,6 +89,7 @@ class Gscfrmdform_Connector_Free_Utility
    *
    * @since 1.0
    */
+
   public function get_current_user_role()
   {
     global $wp_roles;
@@ -106,11 +99,10 @@ class Gscfrmdform_Connector_Free_Utility
       }
     endforeach;
   }
-
-
   /**
    * Utility function to get the current user's role
    */
+
   public function get_system_roles()
   {
     $participating_roles = array();
@@ -120,18 +112,17 @@ class Gscfrmdform_Connector_Free_Utility
     }
     return $participating_roles;
   }
-
-
+  
   /**
    * Fetch and save Auto Integration API credentials
    *
    * @since 1.0.9
    */
+
   public function save_api_credentials()
   {
     // Create a nonce
     $nonce = wp_create_nonce('formidablegsc_api_creds');
-
     // Prepare parameters for the API call
     $params = array(
       'action' => 'get_data',
@@ -139,13 +130,10 @@ class Gscfrmdform_Connector_Free_Utility
       'plugin' => 'FORMIDABLEGSC',
       'method' => 'get',
     );
-
     // Add nonce and any other security parameters to the API request
     $api_url = add_query_arg($params, GSCFRMDFORM_VERSION_API_URL);
-
     // Make the API call using wp_remote_get
     $response = wp_remote_get($api_url);
-
     // Check for errors
     if (is_wp_error($response)) {
       // Handle error
@@ -153,9 +141,7 @@ class Gscfrmdform_Connector_Free_Utility
     } else {
       // API call was successful, process the data
       $response = wp_remote_retrieve_body($response);
-
       $decoded_response = json_decode($response);
-
       if (isset($decoded_response->api_creds) && (!empty($decoded_response->api_creds))) {
         $api_creds = wp_parse_args($decoded_response->api_creds);
         if (is_multisite()) {
@@ -172,6 +158,7 @@ class Gscfrmdform_Connector_Free_Utility
   /**
    * Connected Forms function
    */
+
   public function get_forms_connected_to_formidable_forms()
   {
     global $wpdb;
@@ -191,15 +178,15 @@ class Gscfrmdform_Connector_Free_Utility
 
     return $cached_forms;
   }
+
   /**
    * Utility function to get the current user's role
    *
    * @since 1.0
    */
+
   public static function frmgsc_debug_log_file($error)
   {
-
-
     if (!function_exists('WP_Filesystem')) {
       require_once ABSPATH . 'wp-admin/includes/file.php';
     }
@@ -207,29 +194,23 @@ class Gscfrmdform_Connector_Free_Utility
     if (!WP_Filesystem()) {
       return;
     }
-
     $upload_dir = wp_upload_dir();
     $log_dir = trailingslashit($upload_dir['basedir']) . 'gsc-formidable-logs/';
     $log_file = get_option('frmgsc_debug_log_file');
     $timestamp = gmdate('Y-m-d H:i:s') . "\t PHP " . phpversion() . "\t";
-
     try {
       if (!$wp_filesystem->is_dir($log_dir)) {
         $wp_filesystem->mkdir($log_dir, FS_CHMOD_DIR);
       }
-
       // Protect directory with .htaccess
       $wp_filesystem->put_contents($log_dir . '.htaccess', "Deny from all\n", FS_CHMOD_FILE);
-
       $old_file = $log_dir . 'log.txt';
       if ($wp_filesystem->exists($old_file)) {
         $wp_filesystem->delete($old_file);
       }
-
       $log_message = is_array($error) || is_object($error)
         ? $timestamp . wp_json_encode($error) . "\r\n"
         : $timestamp . $error . "\r\n";
-
       if (!empty($log_file) && $wp_filesystem->exists($log_file)) {
         $existing = $wp_filesystem->get_contents($log_file);
         $wp_filesystem->put_contents($log_file, $existing . $log_message, FS_CHMOD_FILE);
@@ -241,13 +222,8 @@ class Gscfrmdform_Connector_Free_Utility
           update_option('frmgsc_debug_log_file', $new_log_file);
         }
       }
-
     } catch (Exception $e) {
-
       Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Exception in gs_debug_log:  "' . $e->getMessage());
-
     }
-
-
   }
 }

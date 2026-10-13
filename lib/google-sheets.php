@@ -1,820 +1,1327 @@
 <?php
+
 /**
  * Class GSCFRMDFORM_Lib
  *
- * This class handles interactions with the Google Sheets API.
+ * Google Sheets / Drive integration for GSheetConnector for Formidable Forms.
+ *
+ * Direct REST implementation (wp_remote_*) - no bundled Google API PHP client /
+ * Composer autoloader. The free connector authenticates only with the built-in
+ * "Existing Client / Secret (Auto Setup)" OAuth flow; manual client credentials
+ * and Service Account auth are PRO-only. Option names:
  *
  * @package GSheetConnector Formidable Forms
- * @since 1.0
+ * @since   1.0
  */
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
-require_once plugin_dir_path(__FILE__) . 'vendor/autoload.php';
-
-/**
- * GSCFRMDFORM_Lib Class
- *
- * @since 1.0
- */
-
 class GSCFRMDFORM_Lib
 {
-
-	/**
-	 * The authentication token for accessing the spreadsheet.
-	 *
-	 * @var string
-	 */
-	private $token;
-
-	/**
-	 * The spreadsheet object associated with this manager.
-	 *
-	 * @var Spreadsheet
-	 */
+	/** @var string Spreadsheet id set for the current operation. */
 	private $spreadsheet;
 
-	/**
-	 * The worksheet object associated with this manager.
-	 *
-	 * @var Worksheet
-	 */
+	/** @var string|int Tab (sheet) id set for the current operation. */
 	private $worksheet;
 
+	public function __construct() {}
 
 	/**
-	 * The single instance of the GIVEWPGSC_googlesheet class.
+	 * Shared "auto" app credentials.
 	 *
-	 * @var GIVEWPGSC_googlesheet|null
-	 * @since 1.0
+	 * @return array|null
 	 */
-	private static $instance;
-
-	/**
-	 * Constructor method for the GIVEWPGSC_googlesheet class.
-	 *
-	 * Initialize necessary properties and setup actions.
-	 *
-	 * @since 1.0
-	 */
-	public function __construct()
+	private static function creds()
 	{
-	}
+		$creds = is_multisite()
+			? get_site_option('formidablegsc_api_creds')
+			: get_option('formidablegsc_api_creds');
 
-	/**
-	 * Set the instance of the Google_Client for the GIVEWPGSC_googlesheet class.
-	 *
-	 * @param Google_Client|null $instance The Google_Client instance to set, or null to clear the instance.
-	 *
-	 * @since 1.0
-	 */
-	public static function setInstance(Google_Client $instance = null)
-	{
-		self::$instance = $instance;
-	}
-
-	/**
-	 * Get the instance of the Google_Client for the GIVEWPGSC_googlesheet class.
-	 *
-	 * @return Google_Client The Google_Client instance.
-	 *
-	 * @throws LogicException If the instance is null.
-	 *
-	 * @since 1.0
-	 */
-	public static function getInstance()
-	{
-		if (is_null(self::$instance)) {
-			throw new LogicException('Invalid Client');
+		if (empty($creds) && class_exists('Gscfrmdform_Connector_Free_Utility')) {
+			Gscfrmdform_Connector_Free_Utility::instance()->save_api_credentials();
+			$creds = is_multisite()
+				? get_site_option('formidablegsc_api_creds')
+				: get_option('formidablegsc_api_creds');
 		}
 
-		return self::$instance;
+		return is_array($creds) ? $creds : null;
 	}
 
 	/**
-	 * Perform authentication for the Google Sheets API.
+	 * Candidate (client_id, client_secret) pairs to try against Google's token
+	 * endpoint, most-likely-correct first.
 	 *
-	 * @return string|false The authentication URL on success, or false on failure.
+	 * The shared "auto" app has rotated credentials at least once
+	 * (`is_new_client_secret_frmgsc`). A refresh_token is only valid against
+	 * the exact client_id/secret that issued it, so a site that authorized
+	 * under the older "_desk" pair before the rotation - and has not signed in
+	 * again since (that flag is only set on a fresh sign-in) - must keep
+	 * refreshing with "_desk", not "_web", or every refresh fails with
+	 * invalid_grant even though nothing is actually wrong with the connection.
+	 *
+	 * @param array $creds
+	 * @return array List of array($client_id, $client_secret) pairs.
 	 */
-	public function auth()
+	private static function credential_pairs($creds)
 	{
+		$web = (!empty($creds['client_id_web']) && !empty($creds['client_secret_web']))
+			? array($creds['client_id_web'], $creds['client_secret_web'])
+			: null;
+		$desk = (!empty($creds['client_id_desk']) && !empty($creds['client_secret_desk']))
+			? array($creds['client_id_desk'], $creds['client_secret_desk'])
+			: null;
 
-		$maunal_setting = get_option('gscfrmdform_manual_setting') != "" ? get_option('gscfrmdform_manual_setting') : '0';
+		$prefer_web = (int) get_option('is_new_client_secret_frmgsc') === 1;
+		$ordered    = $prefer_web ? array($web, $desk) : array($desk, $web);
 
-		if ($maunal_setting == '1')
-			$tokenData = json_decode(get_option('gscfrmdform_token_manual'), true);
-		else
+		return array_values(array_filter($ordered));
+	}
+
+	/**
+	 * Exchange an "auto" authorization code for tokens.
+	 *
+	 * @param string $code
+	 * @return bool
+	 */
+	public static function preauth($code)
+	{
+		try {
+			$creds = self::creds();
+			if (!$creds) {
+				return false;
+			}
+
+			$pairs = self::credential_pairs($creds);
+			if (empty($pairs)) {
+				return false;
+			}
+
+			$body = array();
+			foreach ($pairs as $pair) {
+				list($client_id, $client_secret) = $pair;
+
+				$response = wp_remote_post('https://oauth2.googleapis.com/token', array(
+					'body' => array(
+						'code'          => $code,
+						'client_id'     => $client_id,
+						'client_secret' => $client_secret,
+						'redirect_uri'  => 'https://oauth.gsheetconnector.com',
+						'grant_type'    => 'authorization_code',
+					),
+				));
+				if (is_wp_error($response)) {
+					continue;
+				}
+
+				$body = json_decode(wp_remote_retrieve_body($response), true);
+				if (!is_array($body)) {
+					$body = array();
+				}
+
+				if (!empty($body['access_token'])) {
+					self::updateToken($body);
+					return true;
+				}
+			}
+
+			self::updateToken($body);
+			return false;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('[Auth Exception]. ' . $e->getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Authenticated Google user's email for a given access token.
+	 *
+	 * @param string $token
+	 * @return string
+	 */
+	private function get_google_user_email($token)
+	{
+		try {
+			if (!$token) {
+				return '';
+			}
+
+			$response = wp_remote_get('https://www.googleapis.com/oauth2/v2/userinfo', array(
+				'headers' => array('Authorization' => 'Bearer ' . $token),
+			));
+			if (is_wp_error($response)) {
+				return '';
+			}
+
+			$body = json_decode(wp_remote_retrieve_body($response), true);
+			return !empty($body['email']) ? $body['email'] : '';
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error in fetching user info: ' . $e->getMessage());
+			return '';
+		}
+	}
+
+	/**
+	 * Fetch + store the Connected Email Account email (auto method).
+	 *
+	 * @return string|bool
+	 */
+	public function gsheet_print_google_account_email()
+	{
+		try {
+			$token = $this->token();
+			if (!$token) {
+				update_option('gscfrmd_email_account', '');
+				return false;
+			}
+
+			$email = $this->get_google_user_email($token);
+			if (empty($email)) {
+				update_option('gscfrmd_email_account', '');
+				return false;
+			}
+
+			update_option('gscfrmd_email_account', $email);
+			return $email;
+		} catch (Exception $e) {
+			update_option('gscfrmd_email_account', '');
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error fetching email: ' . $e->getMessage());
+			return false;
+		}
+	}
+
+	/** Refresh an auto token this many seconds before it is due to expire. */
+	const TOKEN_REFRESH_MARGIN = 300;
+
+	/**
+	 * Auto access token, refreshing when expired.
+	 *
+	 * @return string|false
+	 */
+	private function token()
+	{
+		try {
 			$tokenData = json_decode(get_option('frmgsc_gs_token'), true);
 
-
-		if (!isset($tokenData['refresh_token']) || empty($tokenData['refresh_token'])) {
-			throw new LogicException("Auth, Invalid OAuth2 access token");
-			exit();
-		}
-
-		try {
-			$client = new Google_Client();
-
-			if ($maunal_setting == '1') {
-				$gscfrmdform_client_id = get_option('gscfrmdform_client_id');
-				$gscfrmdform_secret_id = get_option('gscfrmdform_secret_id');
-				$client->setClientId($gscfrmdform_client_id);
-				$client->setClientSecret($gscfrmdform_secret_id);
-
-			} else {
-				// Fetch API creds
-				if (is_multisite()) {
-					// Fetch API creds
-					$api_creds = get_site_option('formidablegsc_api_creds');
-				} else {
-					// Fetch API creds
-					$api_creds = get_option('formidablegsc_api_creds');
-				}
-				$newClientSecret = get_option('is_new_client_secret_frmgsc');
-				$clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
-				$clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
-
-				$client->setClientId($clientId);
-				$client->setClientSecret($clientSecret);
+			if (empty($tokenData)) {
+				return false;
+			}
+			if (!isset($tokenData['expire'])) {
+				update_option('gscfrmd_email_account', '');
+				return false;
+			}
+			if (time() > (intval($tokenData['expire']) - self::TOKEN_REFRESH_MARGIN)) {
+				return $this->force_refresh_auto_token();
 			}
 
-			$client->setScopes(Google_Service_Sheets::SPREADSHEETS);
-			$client->setScopes(Google_Service_Drive::DRIVE_METADATA_READONLY);
-			$client->refreshToken($tokenData['refresh_token']);
-			$client->setAccessType('offline');
-
-			if ($maunal_setting == '1')
-				GSCFRMDFORM_Lib::updateToken_manual($tokenData);
-			else
-				GSCFRMDFORM_Lib::updateToken($tokenData);
-
-			self::setInstance($client);
+			return $tokenData['access_token'];
 		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
-			exit();
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error in getting auto token ' . $e->getMessage());
+			return false;
 		}
 	}
 
 	/**
-	 * Update the Google Sheets API token manually.
+	 * Force an auto-mode token refresh and persist the result.
 	 *
-	 * @param array $tokenData The token data to be updated.
-	 *  Example structure:
-	 *  array(
-	 *      'access_token'  => 'your_access_token',
-	 *      'refresh_token' => 'your_refresh_token',
-	 *      'expires_in'    => 'token_expiration_time',
-	 *  )
+	 * Used both by token() when the stored token is (near) expiry and by the
+	 * Sheets calls when Google rejects a token with 401/403 even though it looked
+	 * valid locally. When the refresh itself fails the connection is flagged
+	 * invalid so the admin UI stops showing it as "Connected".
 	 *
-	 * @return bool True on success, false on failure.
+	 * @return string|false New access token, or false on failure.
 	 */
-	public static function updateToken_manual($tokenData)
+	private function force_refresh_auto_token()
 	{
-		$expires_in = isset($tokenData['expires_in']) ? intval($tokenData['expires_in']) : 0;
-		$tokenData['expire'] = time() + $expires_in;
-		try {
+		$tokenData = json_decode(get_option('frmgsc_gs_token'), true);
 
-			if (isset($tokenData['scope'])) {
-				$permission = explode(' ', $tokenData['scope']);
-				if ((in_array('https://www.googleapis.com/auth/drive.metadata.readonly', $permission)) && (in_array('https://www.googleapis.com/auth/spreadsheets', $permission))) {
-					update_option('gscfrmdform_verify', 'valid');
-				} else {
-					update_option('gscfrmdform_verify', 'invalid-auth');
+		if (empty($tokenData) || empty($tokenData['refresh_token'])) {
+			$auth_code = get_option('frmgsc_gs_access_code', '');
+			if (!empty($auth_code) && self::preauth($auth_code)) {
+				$fresh_token = json_decode(get_option('frmgsc_gs_token'), true);
+				if (!empty($fresh_token['access_token'])) {
+					return $fresh_token['access_token'];
 				}
 			}
-			$tokenJson = json_encode($tokenData);
-			update_option('gscfrmdform_token_manual', $tokenJson);
+
+			self::flag_auto_auth_invalid('missing_refresh_token');
+			return false;
+		}
+
+		$newToken = $this->refresh($tokenData);
+		if (!empty($newToken['access_token'])) {
+			self::updateToken($newToken);
+			return $newToken['access_token'];
+		}
+
+		$auth_code = get_option('frmgsc_gs_access_code', '');
+		if (!empty($auth_code) && self::preauth($auth_code)) {
+			$fresh_token = json_decode(get_option('frmgsc_gs_token'), true);
+			if (!empty($fresh_token['access_token'])) {
+				return $fresh_token['access_token'];
+			}
+		}
+
+		self::flag_auto_auth_invalid(isset($newToken['error']) ? $newToken['error'] : 'refresh_failed');
+		return false;
+	}
+
+	/**
+	 * Mark the auto (Existing Client/Secret) connection as needing re-authentication.
+	 *
+	 * @param string $reason Short machine reason for the log.
+	 * @return void
+	 */
+	private static function flag_auto_auth_invalid($reason = '')
+	{
+		update_option('gscfrmdform_verify', 'invalid');
+		update_option('gscfrmd_email_account', '');
+		update_option('formidable_form_gs_auth_expired_free', 'true');
+
+		Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(
+			'Google auth refresh failed (' . $reason . '). Reconnect the Google account on the Integration tab.'
+		);
+
+		if (class_exists('gscfrmdform_error_logs')) {
+			gscfrmdform_error_logs::log_to_db(
+				'Google_Access_Token_Refresh_Failed',
+				401,
+				'Google authentication expired - reconnect required',
+				array(
+					'error_type'            => 'invalid_token',
+					'authentication_method' => 'Existing',
+					'oauth_error'           => (string) $reason,
+					'message'               => 'The stored Google refresh token is no longer valid, so form entries are not reaching Google Sheets. Open the Integration tab, click Deactivate, then Sign in with Google again to resume syncing.',
+				)
+			);
+		}
+	}
+
+	/**
+	 * All spreadsheets the Connected Email Account can see.
+	 *
+	 * @return array|null Null on failure so callers do not wipe a cached list.
+	 */
+	public function get_spreadsheets()
+	{
+		try {
+			$token = $this->get_active_token();
+			if (!$token) {
+				return null;
+			}
+
+			$response = wp_remote_get(
+				'https://www.googleapis.com/drive/v3/files?q=mimeType="application/vnd.google-apps.spreadsheet"&fields=files(id,name)&pageSize=1000',
+				array(
+					'headers' => array('Authorization' => 'Bearer ' . $token),
+					'timeout' => 20,
+				)
+			);
+			if (is_wp_error($response)) {
+				return null;
+			}
+			if ((int) wp_remote_retrieve_response_code($response) !== 200) {
+				return null;
+			}
+
+			$body   = json_decode(wp_remote_retrieve_body($response), true);
+			$sheets = array();
+			if (!empty($body['files'])) {
+				foreach ($body['files'] as $file) {
+					$sheets[] = array(
+						'id'    => $file['id'],
+						'title' => $file['name'],
+					);
+				}
+			}
+			return $sheets;
 		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message:  ' . $e->getMessage());
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('[Fail To get Spreadsheet]. ' . $e->getMessage());
+			return null;
+		}
+	}
 
-			exit();
+
+	/**
+	 * All tabs of a spreadsheet.
+	 *
+	 * @param string $spreadsheet_id
+	 * @return array|null Null on failure.
+	 */
+	public function get_worktabs($spreadsheet_id)
+	{
+		try {
+			$token = $this->get_active_token();
+			if (!$token) {
+				return null;
+			}
+
+			$response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}",
+				array(
+					'headers' => array('Authorization' => 'Bearer ' . $token),
+					'timeout' => 20,
+				)
+			);
+			if (is_wp_error($response)) {
+				return null;
+			}
+			if ((int) wp_remote_retrieve_response_code($response) !== 200) {
+				return null;
+			}
+
+			$body = json_decode(wp_remote_retrieve_body($response), true);
+			$tabs = array();
+			if (!empty($body['sheets'])) {
+				foreach ($body['sheets'] as $sheet) {
+					$props  = $sheet['properties'];
+					$tabs[] = array(
+						'id'    => $props['sheetId'],
+						'title' => $props['title'],
+					);
+				}
+			}
+			return $tabs;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('[Fail To get Worktab]. ' . $e->getMessage());
+			return null;
 		}
 	}
 
 	/**
-	 * Perform pre-authorization manually for the Google Sheets API.
+	 * Write the header row (row 1). Only acts when $is_header is true.
 	 *
-	 * @param string $access_code The access code obtained during the authorization process.
-	 * @param string $client_id   The Client ID associated with your Google API project.
-	 * @param string $secret_id   The Client Secret associated with your Google API project.
-	 * @param string $redirect_url The redirect URL used during the authorization process.
-	 *
-	 * @return array|false An array containing the token data (access_token, refresh_token, expires_in)
-	 *                    on success, or false on failure.
+	 * @param string $spreadsheetId
+	 * @param string $tab_name
+	 * @param array  $row_data
+	 * @param bool   $is_header
+	 * @return bool
 	 */
-	public static function preauth_manual($access_code, $client_id, $secret_id, $redirect_url)
+	public function add_header($spreadsheetId, $tab_name, $row_data, $is_header = false)
 	{
-		$client = new Google_Client();
-		$client->setClientId($client_id);
-		$client->setClientSecret($secret_id);
-		$client->setRedirectUri($redirect_url);
-		$client->setScopes(Google_Service_Sheets::SPREADSHEETS);
-		$client->setScopes(Google_Service_Drive::DRIVE_METADATA_READONLY);
-		$client->setAccessType('offline');
-		$client->fetchAccessTokenWithAuthCode($access_code);
-		$tokenData = $client->getAccessToken();
-		self::updateToken_manual($tokenData);
-	}
+		try {
+			if (!$is_header) {
+				return false;
+			}
 
-	/**
-	 * Perform pre-authorization manually for the Google Sheets API.
-	 *
-	 * @param string $access_code The access code obtained during the authorization process.
-	 * @param string $client_id   The Client ID associated with your Google API project.
-	 * @param string $secret_id   The Client Secret associated with your Google API project.
-	 * @param string $redirect_url The redirect URL used during the authorization process.
-	 *
-	 * @return array|false An array containing the token data (access_token, refresh_token, expires_in)
-	 *                    on success, or false on failure.
-	 */
-	public static function preauth($access_code)
-	{
-		if (is_multisite()) {
-			// Fetch API creds
-			$api_creds = get_site_option('formidablegsc_api_creds');
-		} else {
-			// Fetch API creds
-			$api_creds = get_option('formidablegsc_api_creds');
+			$token = $this->get_active_token();
+			if (!$token) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('add_header: Token not found');
+				return false;
+			}
+
+			if (empty($row_data) || !is_array($row_data)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('add_header: Header data is empty');
+				return false;
+			}
+
+			ksort($row_data);
+			$row_data = str_replace('&#039;', "'", $row_data);
+
+			$response = wp_remote_request(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheetId}/values/" .
+					rawurlencode($tab_name . '!1:1') . '?valueInputOption=RAW',
+				array(
+					'method'  => 'PUT',
+					'headers' => array(
+						'Authorization' => 'Bearer ' . $token,
+						'Content-Type'  => 'application/json',
+					),
+					'body' => wp_json_encode(array('values' => array(array_values($row_data)))),
+				)
+			);
+
+			if (is_wp_error($response)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Header update failed: ' . $response->get_error_message());
+				return false;
+			}
+
+			if (!in_array(wp_remote_retrieve_response_code($response), array(200, 201), true)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Google API Error: ' . wp_remote_retrieve_body($response));
+				return false;
+			}
+
+			return true;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Header Update Error: ' . $e->getMessage());
+			return false;
 		}
-		$newClientSecret = get_option('is_new_client_secret_frmgsc');
-		$clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
-		$clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
-		$client = new Google_Client();
-
-		$client->setClientId($clientId);
-		$client->setClientSecret($clientSecret);
-
-		// $client->setClientId(frmgsc_googlesheet::clientId);
-		// $client->setClientSecret(frmgsc_googlesheet::clientSecret);
-		// $client->setRedirectUri(frmgsc_googlesheet::redirect);
-		$client->setRedirectUri('https://oauth.gsheetconnector.com');
-		$client->setScopes(Google_Service_Sheets::SPREADSHEETS);
-		$client->setScopes(Google_Service_Drive::DRIVE_METADATA_READONLY);
-		$client->setAccessType('offline');
-		$client->fetchAccessTokenWithAuthCode($access_code);
-		$tokenData = $client->getAccessToken();
-
-		self::updateToken($tokenData);
 	}
-
 	/**
-	 *  Updates the token data used for authentication.
-	 *  @param array $tokenData The token data to be updated.
-	 *  @return void
+	 * Persist an auto-mode token and flag scope validity.
+	 *
+	 * @param array $tokenData
+	 * @return void
 	 */
 	public static function updateToken($tokenData)
 	{
-		$expires_in = isset($tokenData['expires_in']) ? intval($tokenData['expires_in']) : 0;
-		$tokenData['expire'] = time() + $expires_in;
-		try {
+		if (empty($tokenData['access_token'])) {
+			update_option('gscfrmd_email_account', '');
+			update_option('frmgsc_gs_token', wp_json_encode($tokenData));
 
+			if (class_exists('gscfrmdform_error_logs')) {
+				gscfrmdform_error_logs::log_to_db(
+					'Google_Access_Token_Invalid_Existing',
+					403,
+					'Google access token is invalid or expired (Existing Method)',
+					array(
+						'error_type'            => 'invalid_token',
+						'authentication_method' => 'Existing',
+						'oauth_error'           => !empty($tokenData['error']) ? (string) $tokenData['error'] : 'unknown',
+						'message'               => 'Authentication failed. The stored Google access token is invalid, expired, or the refresh token is no longer valid. Please re-authenticate your Google account.',
+					)
+				);
+			}
+			return;
+		}
+
+		if (isset($tokenData['expires_in'])) {
+			$tokenData['expire'] = time() + intval($tokenData['expires_in']);
+		}
+
+		try {
 			if (isset($tokenData['scope'])) {
-				$permission = explode(" ", $tokenData['scope']);
-				if ((in_array("https://www.googleapis.com/auth/drive.metadata.readonly", $permission)) && (in_array("https://www.googleapis.com/auth/spreadsheets", $permission))) {
+				$permission = explode(' ', $tokenData['scope']);
+				$has_drive  = in_array('https://www.googleapis.com/auth/drive.metadata.readonly', $permission, true)
+					|| in_array('https://www.googleapis.com/auth/drive.file', $permission, true);
+				$has_sheets = in_array('https://www.googleapis.com/auth/spreadsheets', $permission, true);
+
+				if ($has_drive && $has_sheets) {
 					update_option('gscfrmdform_verify', 'valid');
 				} else {
-
 					update_option('gscfrmdform_verify', 'invalid-auth');
+
+					if (class_exists('gscfrmdform_error_logs')) {
+						gscfrmdform_error_logs::log_to_db(
+							'Google_Auth_Permission_Error',
+							403,
+							'Google Drive and Google Sheets permissions not granted',
+							array(
+								'error_type'            => 'Missing Permissions',
+								'authentication_method' => 'Existing',
+								'message'               => 'User did not grant Google Drive and/or Google Sheets permissions during OAuth authentication',
+
+							)
+						);
+					}
+				}
+			}
+			update_option('frmgsc_gs_token', wp_json_encode($tokenData));
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
+		}
+	}
+
+	/**
+	 * Refresh an expired auto token.
+	 *
+	 * @param array $token
+	 * @return array|false
+	 */
+	private function refresh($token)
+	{
+		try {
+			if (empty($token['refresh_token'])) {
+				return false;
+			}
+			$creds = self::creds();
+			if (!$creds) {
+				return false;
+			}
+
+			$pairs = self::credential_pairs($creds);
+			if (empty($pairs)) {
+				return false;
+			}
+
+			$body = array();
+			foreach ($pairs as $pair) {
+				list($client_id, $client_secret) = $pair;
+
+				$response = wp_remote_post('https://oauth2.googleapis.com/token', array(
+					'body' => array(
+						'client_id'     => $client_id,
+						'client_secret' => $client_secret,
+						'refresh_token' => $token['refresh_token'],
+						'grant_type'    => 'refresh_token',
+					),
+				));
+				if (is_wp_error($response)) {
+					continue;
+				}
+
+				$body = json_decode(wp_remote_retrieve_body($response), true);
+				if (!empty($body['access_token'])) {
+					$body['refresh_token'] = $token['refresh_token'];
+					return $body;
 				}
 			}
 
-			$tokenJson = json_encode($tokenData);
-			update_option('frmgsc_gs_token', $tokenJson);
-
-			// ==============permission checking ==========
+			return $body;
 		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
-
-			exit();
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Refresh Auto Token fail! - ' . $e->getMessage());
+			return false;
 		}
 	}
 
 	/**
-	 * Generate token for the user and refresh the token if it's expired.
+	 * Revoke the stored auto OAuth token.
 	 *
-	 * @param int $flag Optional flag for return behavior on error.
-	 * @param string $gscff_clientId Google Client ID.
-	 * @param string $gscff_clientSecert Google Client Secret.
-	 *
-	 * @return Google_Client|string|false Google Client object or error message or false.
+	 * @param string $access_code Optional token JSON; falls back to the stored option.
+	 * @return void
 	 */
-	public static function getClient_auth($flag = 0, $gscff_clientId = '', $gscff_clientSecert = '')
+	public static function revokeToken_auto($access_code = '')
 	{
-		$gscff_client = new Google_Client();
-		$gscff_client->setApplicationName('Manage Formidable Forms with Google Spreadsheet');
-
-		// Set required scopes.
-		$gscff_client->setScopes(Google_Service_Sheets::SPREADSHEETS_READONLY);
-		$gscff_client->addScope(Google_Service_Drive::DRIVE_METADATA_READONLY);
-		$gscff_client->addScope(Google_Service_Drive::DRIVE_FILE); // For file uploads
-		$gscff_client->addScope(Google_Service_Sheets::SPREADSHEETS);
-		$gscff_client->addScope('https://www.googleapis.com/auth/userinfo.email');
-
-		// Set client credentials.
-		$gscff_client->setClientId($gscff_clientId);
-		$gscff_client->setClientSecret($gscff_clientSecert);
-		$gscff_client->setRedirectUri(esc_html(admin_url('admin.php?page=formidable-form-google-sheet-config')));
-		$gscff_client->setAccessType('offline');
-		$gscff_client->setApprovalPrompt('force');
-
 		try {
-			// Check for existing auth token or access token
-			if (empty($gscff_auth_token)) {
-				return $gscff_client->createAuthUrl();
-			}
+			$tokenJson = $access_code !== '' ? $access_code : get_option('frmgsc_gs_token');
+			$tokenData = json_decode($tokenJson, true);
 
-			if (!empty($gscff_gscff_accessToken)) {
-				$gscff_accessToken = json_decode($gscff_gscff_accessToken, true);
-			} elseif (empty($gscff_auth_token)) {
-				return $gscff_client->createAuthUrl();
-			}
-
-			$gscff_client->setAccessToken($gscff_accessToken);
-
-			// Refresh the token if expired
-			if ($gscff_client->isAccessTokenExpired()) {
-				$gscff_refreshTokenSaved = $gscff_client->getRefreshToken();
-
-				// Fetch new token
-				$gscff_client->fetchAccessTokenWithRefreshToken($gscff_refreshTokenSaved);
-				$gscff_accessTokenUpdated = $gscff_client->getAccessToken();
-
-				// Re-attach refresh token
-				$gscff_accessTokenUpdated['refresh_token'] = $gscff_refreshTokenSaved;
-
-				// Save and set the updated access token
-				gscff::gscff_update_option('ffsheets_google_accessToken', json_encode($gscff_accessTokenUpdated));
-				$gscff_accessToken = json_decode(json_encode($gscff_accessTokenUpdated), true);
-				$gscff_client->setAccessToken($gscff_accessToken);
+			if (!empty($tokenData['access_token'])) {
+				wp_remote_post('https://oauth2.googleapis.com/revoke', array(
+					'body' => array('token' => $tokenData['access_token']),
+				));
 			}
 		} catch (Exception $e) {
-			// Log the error message to file
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Auth, Error fetching OAuth2 access token, message: ' . $e->getMessage());
-
-			if ($flag) {
-				return $e->getMessage(); // return error message if flag set
-			} else {
-				return false; // else return false
-			}
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error while revoking auto token: ' . $e->getMessage());
 		}
-
-		return $gscff_client;
 	}
 
+	/**
+	 * @return string|false A usable access token, or false.
+	 */
+	public function auth()
+	{
+		try {
+			$token = $this->get_active_token();
+			return $token ? $token : false;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error in Auth: ' . $e->getMessage());
+			return false;
+		}
+	}
 
 	/**
-	 * Set the ID of the Google Sheet for the instance.
+	 * Access token for the connected Google account.
 	 *
-	 * @since 1.0
+	 * The free connector only supports the built-in "Existing Client / Secret
+	 * (Auto Setup)" OAuth method; manual client credentials and Service Account
+	 * auth are PRO-only.
 	 *
-	 * @param string $id The ID of the Google Sheet.
+	 * @return string|false
 	 */
+	public function get_active_token()
+	{
+		try {
+			return $this->token();
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error in Getting token: ' . $e->getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Discard the cached access token and fetch a fresh one. Call this when
+	 * Google rejects an apparently-valid token with 401/403.
+	 *
+	 * @return string|false
+	 */
+	public function force_refresh_active_token()
+	{
+		try {
+			return $this->force_refresh_auto_token();
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $e->getMessage());
+			return false;
+		}
+	}
+
 	public function setSpreadsheetId($id)
 	{
 		$this->spreadsheet = $id;
 	}
 
-	/**
-	 * Get the ID of the Google Sheet associated with the instance.
-	 *
-	 * @since 1.0
-	 *
-	 * @return string The ID of the Google Sheet.
-	 */
 	public function getSpreadsheetId()
 	{
-
 		return $this->spreadsheet;
 	}
 
-	/**
-	 * Set the ID of the worksheet (tab) for the instance.
-	 *
-	 * @since 1.0
-	 *
-	 * @param string $id The ID of the worksheet.
-	 */
 	public function setWorkTabId($id)
 	{
 		$this->worksheet = $id;
 	}
 
-	/**
-	 * Get the ID of the worksheet (tab) associated with the instance.
-	 *
-	 * @since 1.0
-	 *
-	 * @return string The ID of the worksheet.
-	 */
 	public function getWorkTabId()
 	{
 		return $this->worksheet;
 	}
 
 	/**
-	 * Add a row of data to the Google Sheet.
+	 * First row (header) values for a tab addressed by its numeric id.
 	 *
-	 * @since 1.0
+	 * @param string     $spreadsheet_id
+	 * @param string|int $tab_id
+	 * @return array
+	 */
+	public function get_header_row($spreadsheet_id, $tab_id)
+	{
+		try {
+			$token = $this->get_active_token();
+			if (empty($token)) {
+				return array();
+			}
+
+			// Resolve the tab id to its title.
+			$response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}",
+				array('headers' => array('Authorization' => 'Bearer ' . $token))
+			);
+			if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+				return array();
+			}
+
+			$meta      = json_decode(wp_remote_retrieve_body($response), true);
+			$tab_title = '';
+			if (!empty($meta['sheets'])) {
+				foreach ($meta['sheets'] as $sheet) {
+					if (isset($sheet['properties']['sheetId']) && (string) $sheet['properties']['sheetId'] === (string) $tab_id) {
+						$tab_title = $sheet['properties']['title'];
+						break;
+					}
+				}
+			}
+			if ($tab_title === '') {
+				return array();
+			}
+
+			$response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($tab_title . '!1:1'),
+				array('headers' => array('Authorization' => 'Bearer ' . $token), 'timeout' => 30)
+			);
+			if (is_wp_error($response)) {
+				return array();
+			}
+
+			$body = json_decode(wp_remote_retrieve_body($response), true);
+			return !empty($body['values'][0]) ? $body['values'][0] : array();
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $e->getMessage());
+			return array();
+		}
+	}
+
+	/**
+	 * Write a form entry to a tab, mapping data keys to the sheet's header labels.
 	 *
-	 * @param array $data The data to be added as a row.
+	 * When the sheet has an "Entry ID" column and the incoming data carries an
+	 * Entry ID that already exists, the matching row is updated in place;
+	 * otherwise the row is appended. A sheet without an "Entry ID" column simply
+	 * appends every submission.
+	 *
+	 * @param string $spreadsheet_id
+	 * @param string $sheet_title
+	 * @param array  $data   Associative field-name => value pairs.
+	 * @param bool   $append Unused; kept for signature compatibility.
+	 * @return bool
+	 */
+	public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
+	{
+		try {
+			$token = $this->get_active_token();
+			if (empty($token)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Google access token missing. Sync aborted.');
+				return false;
+			}
+
+			if (empty($data) || !is_array($data)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Input data empty. Nothing to sync.');
+				return false;
+			}
+
+			// FIXED: lowercase FIRST, then strip. Before, the strip ran first and removed
+			// every capital letter ("Number" => "umber", "HTML" => "").
+			$normalize = function ($str) {
+				return preg_replace('/[^a-z0-9]/', '', strtolower(trim((string) $str)));
+			};
+
+			// Pull the whole tab so we can both read the header row and look for an
+			// existing Entry ID row in a single request.
+			$read_tab = function ($bearer) use ($spreadsheet_id, $sheet_title) {
+				return wp_remote_get(
+					"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($sheet_title . '!A1:ZZZ'),
+					array('headers' => array('Authorization' => 'Bearer ' . $bearer), 'timeout' => 30)
+				);
+			};
+			$sheet_response = $read_tab($token);
+
+			// A token that looked valid locally can still be rejected by Google
+			// (stale/optimistic expiry, revoked-then-reissued). Refresh once and retry.
+			if (
+				!is_wp_error($sheet_response)
+				&& in_array((int) wp_remote_retrieve_response_code($sheet_response), array(401, 403), true)
+			) {
+				$refreshed = $this->force_refresh_active_token();
+				if (!empty($refreshed)) {
+					$token          = $refreshed;
+					$sheet_response = $read_tab($token);
+				}
+			}
+
+			if (is_wp_error($sheet_response)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $sheet_response->get_error_message());
+				return false;
+			}
+			if ((int) wp_remote_retrieve_response_code($sheet_response) !== 200) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Failed to read sheet values. ' . wp_remote_retrieve_body($sheet_response));
+				return false;
+			}
+
+			$sheet_body = json_decode(wp_remote_retrieve_body($sheet_response), true);
+			$all_values = isset($sheet_body['values']) ? $sheet_body['values'] : array();
+			if (empty($all_values[0])) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Header row is empty for "' . $sheet_title . '".');
+				return false;
+			}
+
+			$headers    = $all_values[0];
+			$normalized = array();
+			foreach ($data as $key => $value) {
+				$normalized[$normalize($key)] = is_array($value) ? implode(', ', $value) : $value;
+			}
+
+			$insert         = array();
+			$raw_text_cells = array();
+			foreach ($headers as $header) {
+				$key = $normalize($header);
+
+				// Blank header column: write nothing
+				if ('' === $key) {
+					$insert[] = '';
+					continue;
+				}
+
+				$value = isset($normalized[$key]) ? $normalized[$key] : '';
+				$insert[] = $value;
+				// Lists like "11, 22" look like a date to Sheets, so these cells are rewritten as plain text
+				if (is_scalar($value) && preg_match('/^[\d\/.\-]+(, [\d\/.\-]+)+$/', trim((string) $value))) {
+					$plain_text_cells[] = array(
+						'column_index' => count($insert) - 1,
+						'value'        => (string) $value,
+					);
+				}
+				if (preg_match('/date|time/i', (string) $header) && is_scalar($value) && '' !== (string) $value) {
+					$raw_text_cells[] = array(
+						'column_index' => count($insert) - 1,
+						'value'        => (string) $value,
+					);
+				}
+			}
+
+			// Upsert on the "Entry ID" column when the sheet has one.
+			$entry_id_col = array_search('Entry ID', $headers, true);
+			$found_row    = 0;
+			if (false === $entry_id_col) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Entry ID column not found. Appending without Entry ID processing.');
+			} elseif (isset($data['Entry ID']) && '' !== (string) $data['Entry ID']) {
+				foreach ($all_values as $row_index => $row) {
+					if (0 === $row_index) {
+						continue; // header
+					}
+					if (isset($row[$entry_id_col]) && (string) $row[$entry_id_col] === (string) $data['Entry ID']) {
+						$found_row = $row_index + 1; // Sheets rows are 1-indexed
+						break;
+					}
+				}
+			}
+
+			// Row to write: existing Entry ID row, or the next empty row after the data.
+			$target_row = $found_row ? $found_row : count($all_values) + 1;
+			$quoted_title = "'" . str_replace("'", "''", $sheet_title) . "'";
+
+			$write_row = function ($bearer) use ($target_row, $spreadsheet_id, $quoted_title, $insert) {
+				return wp_remote_request(
+					"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+						rawurlencode($quoted_title . '!A' . $target_row) . '?valueInputOption=USER_ENTERED',
+					array(
+						'method'  => 'PUT',
+						'headers' => array(
+							'Authorization' => 'Bearer ' . $bearer,
+							'Content-Type'  => 'application/json',
+						),
+						'body'    => wp_json_encode(array('values' => array($insert))),
+						'timeout' => 30,
+					)
+				);
+			};
+
+			$response = $write_row($token);
+
+			if (
+				!is_wp_error($response)
+				&& in_array((int) wp_remote_retrieve_response_code($response), array(401, 403), true)
+			) {
+				$refreshed = $this->force_refresh_active_token();
+				if (!empty($refreshed)) {
+					$token = $refreshed;
+					$response = $write_row($refreshed);
+				}
+			}
+
+			if (is_wp_error($response)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $response->get_error_message());
+				return false;
+			}
+
+			$ok = in_array((int) wp_remote_retrieve_response_code($response), array(200, 201), true);
+			if (!$ok) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': write failed HTTP ' . wp_remote_retrieve_response_code($response) . ' - ' . wp_remote_retrieve_body($response));
+				return false;
+			}
+
+			if ($raw_text_cells) {
+				$target_row = $found_row ? $found_row : count($all_values) + 1;
+				$quoted_sheet_title = "'" . str_replace("'", "''", $sheet_title) . "'";
+				$raw_updates = array();
+				foreach ($raw_text_cells as $raw_text_cell) {
+					$column_number = $raw_text_cell['column_index'] + 1;
+					$column_letter = '';
+					while ($column_number > 0) {
+						$remainder = ($column_number - 1) % 26;
+						$column_letter = chr(65 + $remainder) . $column_letter;
+						$column_number = (int) (($column_number - 1) / 26);
+					}
+					$raw_updates[] = array(
+						'range'  => $quoted_sheet_title . '!' . $column_letter . $target_row,
+						'values' => array(array($raw_text_cell['value'])),
+					);
+				}
+
+				$write_raw_text_cells = function ($bearer) use ($spreadsheet_id, $raw_updates) {
+					return wp_remote_post(
+						"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values:batchUpdate",
+						array(
+							'headers' => array(
+								'Authorization' => 'Bearer ' . $bearer,
+								'Content-Type'  => 'application/json',
+							),
+							'body'    => wp_json_encode(array('valueInputOption' => 'USER_ENTERED', 'data' => $raw_updates)),
+							'timeout' => 30,
+						)
+					);
+				};
+
+				$raw_response = $write_raw_text_cells($token);
+				if (
+					!is_wp_error($raw_response)
+					&& in_array((int) wp_remote_retrieve_response_code($raw_response), array(401, 403), true)
+				) {
+					$refreshed = $this->force_refresh_active_token();
+					if (!empty($refreshed)) {
+						$raw_response = $write_raw_text_cells($refreshed);
+					}
+				}
+
+				if (is_wp_error($raw_response) || (int) wp_remote_retrieve_response_code($raw_response) !== 200) {
+					$error = is_wp_error($raw_response) ? $raw_response->get_error_message() : wp_remote_retrieve_body($raw_response);
+					Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': raw date/time write failed. ' . $error);
+					return false;
+				}
+			}
+			return true;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('[GSheet] Error writing feed data: ' . $e->getMessage());
+			return false;
+		}
+	}
+
+
+	/** Legacy shape: object with an ->email property, or null. */
+	public function gsheet_get_google_account()
+	{
+		$email = $this->get_google_user_email($this->get_active_token());
+		return $email ? (object) array('email' => $email) : null;
+	}
+
+	public function gsheet_get_google_account_email()
+	{
+		$account = $this->gsheet_get_google_account();
+		return $account ? $account->email : '';
+	}
+
+	/** Tabs as [ id => title ]. */
+	public function get_sheet_tabs($spreadsheet_id, $tabs = false)
+	{
+		if (!$tabs) {
+			$tabs = $this->get_worktabs($spreadsheet_id);
+		}
+		return is_array($tabs) ? wp_list_pluck($tabs, 'title', 'id') : array();
+	}
+
+	/** Option-backed lookup (no API call). */
+	public function get_sheet_name($spreadsheet_id, $tab_id)
+	{
+		$all_sheet_data = get_option('gs_woo_sheetId');
+		$tab_name       = '';
+		if (is_array($all_sheet_data)) {
+			foreach ($all_sheet_data as $spreadsheet) {
+				if (isset($spreadsheet['id']) && $spreadsheet['id'] == $spreadsheet_id && !empty($spreadsheet['tabId'])) {
+					foreach ($spreadsheet['tabId'] as $name => $id) {
+						if ($id == $tab_id) {
+							$tab_name = $name;
+						}
+					}
+				}
+			}
+		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy hook name, kept for backward compatibility
+		return apply_filters('gcfrm_filter_tab_name', $tab_name, $spreadsheet_id, $tab_id);
+	}
+
+	/** Option-backed lookup (no API call). */
+	public function get_spreadsheet_name($spreadsheet_id)
+	{
+		$all_sheet_data = get_option('gs_woo_sheetId');
+		$name           = '';
+		if (is_array($all_sheet_data)) {
+			foreach ($all_sheet_data as $spreadsheet_name => $spreadsheet) {
+				if (isset($spreadsheet['id']) && $spreadsheet['id'] == $spreadsheet_id) {
+					$name = $spreadsheet_name;
+				}
+			}
+		}
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook retained for backward compatibility.
+		return apply_filters('gcfrm_filter_spreasheet_name', $name, $spreadsheet_id);
+	}
+	private static function getColumnLetter($column_number)
+	{
+		$temp   = $column_number;
+		$letter = '';
+		while ($temp > 0) {
+			$modulo = ($temp - 1) % 26;
+			$letter = chr(65 + $modulo) . $letter;
+			$temp   = floor(($temp - $modulo) / 26);
+		}
+		return $letter;
+	}
+	/**
+	 * Append a row from an associative data map keyed by header label.
+	 *
+	 * @param array $data
+	 * @return bool
 	 */
 	public function add_row($data)
 	{
 		try {
-			$client = self::getInstance();
-			$service = new Google_Service_Sheets($client);
-			$spreadsheetId = $this->getSpreadsheetId();
-			$work_sheets = $service->spreadsheets->get($spreadsheetId);
-
-			if (!empty($work_sheets) && !empty($data)) {
-				foreach ($work_sheets as $sheet) {
-					$properties = $sheet->getProperties();
-
-					$sheet_id = $properties->getSheetId();
-					$worksheet_id = $this->getWorkTabId();
-
-					if ($sheet_id == $worksheet_id) {
-						$worksheet_id = $properties->getTitle();
-						$worksheetCell = $service->spreadsheets_values->get($spreadsheetId, $worksheet_id . '!1:1');
-						$insert_data = array();
-						if (isset($worksheetCell->values[0])) {
-							$insert_data_index = 0;
-							foreach ($worksheetCell->values[0] as $k => $name) {
-								if ($insert_data_index == 0) {
-									if (isset($data[$name]) && $data[$name] != '') {
-										$insert_data[] = $data[$name];
-									} else {
-										$insert_data[] = '';
-									}
-								} elseif (isset($data[$name]) && $data[$name] != '') {
-									$insert_data[] = $data[$name];
-								} else {
-									$insert_data[] = '';
-								}
-								++$insert_data_index;
-							}
-						}
-						$range_new = $worksheet_id;
-
-						// Create the value range Object
-						$valueRange = new Google_Service_Sheets_ValueRange();
-
-						// set values of inserted data
-						$valueRange->setValues(array('values' => $insert_data));
-
-						// Add two values
-						// Then you need to add configuration
-						$conf = array('valueInputOption' => 'USER_ENTERED');
-
-						// append the spreadsheet(add new row in the sheet)
-						$result = $service->spreadsheets_values->append($spreadsheetId, $range_new, $valueRange, $conf);
-					}
-				}
-			}
-		} catch (Exception $e) {
-			// Log the error message to file
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
-			return null;
-			exit();
-		}
-	}
-
-	public function add_row_feed($spreadsheet_id, $sheet_title, $data, $append = true)
-	{
-		try {
-			$client = self::getInstance();
-			$service = new Google_Service_Sheets($client);
-			$work_sheets = $service->spreadsheets->get($spreadsheet_id)->getSheets();
-
-			if (!empty($work_sheets) && !empty($data)) {
-				foreach ($work_sheets as $sheet) {
-					$properties = $sheet->getProperties();
-					$sheet_id = $properties->getSheetId();
-					$worksheet_id = $this->getWorkTabId();
-
-					if ($sheet_id == $worksheet_id) {
-
-                    // Fetch all data from sheet
-						$allData = $service->spreadsheets_values->get($spreadsheet_id, $sheet_title)->getValues();
-						if (empty($allData) || !isset($allData[0])) {
-							Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('No headers found in the sheet.');
-							return;
-						}
-
-						$headers = $allData[0];
-						$insert_data = [];
-
-                    // Map the $data to the headers
-						foreach ($headers as $header) {
-							$insert_data[] = isset($data[$header]) ? $data[$header] : '';
-						}
-
-                    // Find Entry ID column (expected to be the first column, Column A)
-						$entryIdColumnIndex = array_search('Entry ID', $headers);
-
-                    // Check for existing Entry ID.
-                    // If the sheet has no Entry ID column, skip only the Entry ID-specific
-                    // processing and continue writing the normal mapped fields.
-						$foundRow = null;
-						if ($entryIdColumnIndex === false) {
-							Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Entry ID column not found. Continuing sync without Entry ID processing.');
-						} elseif (isset($data['Entry ID']) && $data['Entry ID'] !== '') {
-							foreach ($allData as $rowIndex => $row) {
-                            if ($rowIndex === 0) continue; // skip header
-                            if (isset($row[$entryIdColumnIndex]) && $row[$entryIdColumnIndex] == $data['Entry ID']) {
-                                $foundRow = $rowIndex + 1; // Google Sheets rows are 1-indexed
-                                break;
-                            }
-                        }
-                    }
-
-                    // Prepare value range
-                    $valueRange = new Google_Service_Sheets_ValueRange();
-                    $valueRange->setValues([$insert_data]);
-                    $conf = ['valueInputOption' => 'USER_ENTERED'];
-
-                    if ($foundRow) {
-                        // Update existing row
-                    	$range = $sheet_title . '!' . $foundRow . ':' . $foundRow;
-                    	$response = $service->spreadsheets_values->update($spreadsheet_id, $range, $valueRange, $conf);
-                        // Debug log
-                        // error_log('Updated row: ' . $foundRow);
-                    } else {
-                        // Append as new row
-                    	$range = $sheet_title . '!A1';
-                    	$response = $service->spreadsheets_values->append($spreadsheet_id, $range, $valueRange, $conf);
-                        // Debug log
-                        // error_log('Appended new row.');
-                    }
-                }
-            }
-        }
-    } catch (Exception $e) {
-    	Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Error appending/updating data in Google Sheets: "' . $e->getMessage() . '"');
-    	return null;
-    }
-}
-public function update_row_by_entry_id($spreadsheet_id, $tab_name, $row_data) {
-	$client = self::getInstance();
-	$service = new Google_Service_Sheets($client);
-
-    // Fetch all existing rows
-    $range = $tab_name . '!A:Z'; // Adjust columns as needed
-    $response = $service->spreadsheets_values->get($spreadsheet_id, $range);
-    $values = $response->getValues() ?? [];
-
-    // Entry ID is assumed to be the first column
-    $entry_id = $row_data[0];
-    $row_index = null;
-
-    foreach ($values as $index => $row) {
-    	if (isset($row[0]) && $row[0] == $entry_id) {
-            $row_index = $index + 1; // Google Sheets rows start at 1
-            break;
-        }
-    }
-
-    // if ($row_index === null) {
-    //     // Entry ID not found → optionally throw exception or log
-    //     throw new Exception("Entry ID {$entry_id} not found in the sheet.");
-    // }
-
-    // Update (replace) the row
-    $update_range = $tab_name . '!A' . $row_index;
-    $body = new Google_Service_Sheets_ValueRange([
-    	'values' => [$row_data]
-    ]);
-    $params = ['valueInputOption' => 'RAW'];
-
-    $service->spreadsheets_values->update($spreadsheet_id, $update_range, $body, $params);
-
-    // Optional: log success
-    Gscfrmdform_Connector_Utility::frmgsc_debug_log_file("Entry ID {$entry_id} updated in Google Sheet {$tab_name}.");
-}
-
-	/**
-	 * Get a list of available Google Sheets.
-	 *
-	 * @since 1.0
-	 *
-	 * @return array An array of available Google Sheets.
-	 */
-	public function get_spreadsheets()
-	{
-		$all_sheets = array();
-		try {
-			$client = self::getInstance();
-
-			$service = new Google_Service_Drive($client);
-
-			$optParams = array(
-				'q' => "mimeType='application/vnd.google-apps.spreadsheet'",
-			);
-			$results = $service->files->listFiles($optParams);
-			foreach ($results->files as $spreadsheet) {
-				if (isset($spreadsheet['kind']) && $spreadsheet['kind'] == 'drive#file') {
-					$all_sheets[] = array(
-						'id' => $spreadsheet['id'],
-						'title' => $spreadsheet['name'],
-					);
-				}
-			}
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
-			return null;
-			exit();
-		}
-		return $all_sheets;
-	}
-
-	/**
-	 * Get a list of available tabs in a Google Sheet.
-	 *
-	 * @since 1.0
-	 *
-	 * @param string $spreadsheet_id The ID of the Google Sheet.
-	 * @return array An array of available tabs in the specified Google Sheet.
-	 */
-	public function get_worktabs($spreadsheet_id)
-	{
-
-		$work_tabs_list = array();
-		try {
-			$client = self::getInstance();
-			$service = new Google_Service_Sheets($client);
-			$work_sheets = $service->spreadsheets->get($spreadsheet_id);
-
-			foreach ($work_sheets as $sheet) {
-				$properties = $sheet->getProperties();
-				$work_tabs_list[] = array(
-					'id' => $properties->getSheetId(),
-					'title' => $properties->getTitle(),
-				);
-			}
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
-			return null;
-			exit();
-		}
-
-		return $work_tabs_list;
-	}
-
-	/**
-	 * GFGSC_googlesheet::gsheet_get_google_account
-	 * Get Google Account
-	 *
-	 * @since 3.1
-	 * @retun $user
-	 **/
-	public function gsheet_get_google_account()
-	{
-
-		try {
-			$client = $this->getInstance();
-
-			if (!$client) {
+			$token          = $this->get_active_token();
+			$spreadsheet_id = $this->getSpreadsheetId();
+			$tab_id         = $this->getWorkTabId();
+			if (!$token || !$spreadsheet_id || empty($data)) {
 				return false;
 			}
 
-			$service = new Google_Service_Oauth2($client);
-			$user = $service->userinfo->get();
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
-			exit();
-		}
-
-		return $user;
-	}
-
-	/**
-	 * GFGSC_googlesheet::gsheet_print_google_account_email
-	 * Get Google Account Email (automatic method)
-	 *
-	 * @since 3.1
-	 * @return string|false Google account email or false on failure.
-	 */
-	public function gsheet_print_google_account_email()
-	{
-		try {
-			// Authenticate and fetch Google account email
-			$google_sheet = new GSCFRMDFORM_Lib();
-			$google_sheet->auth();
-
-			$email = $google_sheet->gsheet_get_google_account_email();
-
-			// Save to WordPress options for reuse
-			update_option('gscfrmd_email_account', $email);
-
-			return $email;
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
-			return false;
-		}
-	}
-
-	/**
-	 * GFGSC_googlesheet::gsheet_print_google_account_email_manual
-	 * Get Google Account Email (manual method)
-	 *
-	 * @since 3.1
-	 * @return string|false Google account email or false on failure.
-	 */
-	public function gsheet_print_google_account_email_manual()
-	{
-		try {
-			// Authenticate and fetch Google account email
-			$google_sheet = new GSCFRMDFORM_Lib();
-			$google_sheet->auth();
-
-			$email = $google_sheet->gsheet_get_google_account_email();
-
-			// Save manually authenticated email to options
-			update_option('frmgsc_email_account_manual', $email);
-
-			return $email;
-		} catch (Exception $e) {
-			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('Something Wrong : - ' . $e->getMessage());
-			return false;
-		}
-	}
-
-	/**
-	 * GSCFRMDFORM_Lib::gsheet_get_google_account_email
-	 * Get only the email address from authenticated Google account
-	 *
-	 * @return string Google account email, or empty string on failure.
-	 */
-	public function gsheet_get_google_account_email()
-	{
-		$google_account = $this->gsheet_get_google_account();
-
-		if ($google_account) {
-			return $google_account->email;
-		} else {
-			return "";
-		}
-	}
-
-	/**
-	 * Revoke the Google Sheets API token for auto/manual integration.
-	 *
-	 * @param string $access_code JSON-encoded token string.
-	 */
-	public static function revokeToken_auto_manual($access_code)
-	{
-		$clientId = get_option('gscfrmdform_client_id');
-		$clientSecret = get_option('gscfrmdform_secret_id');
-
-		if (!empty($clientId) && !empty($clientSecret)) {
-			$client = new Google_Client();
-			$client->setClientId($clientId);
-			$client->setClientSecret($clientSecret);
-
-			$tokendecode = json_decode($access_code);
-			if (!empty($tokendecode)) {
-				$token = isset($tokendecode->access_token) ? $tokendecode->access_token : '';
-				if (!empty($token)) {
-					$client->revokeToken($token);
+			// Resolve the tab id to its title.
+			$meta_response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}",
+				array('headers' => array('Authorization' => 'Bearer ' . $token))
+			);
+			$tab_title = is_string($tab_id) ? $tab_id : 'Sheet1';
+			if (!is_wp_error($meta_response) && (int) wp_remote_retrieve_response_code($meta_response) === 200) {
+				$meta = json_decode(wp_remote_retrieve_body($meta_response), true);
+				if (!empty($meta['sheets'])) {
+					foreach ($meta['sheets'] as $sheet) {
+						if (isset($sheet['properties']['sheetId']) && (string) $sheet['properties']['sheetId'] === (string) $tab_id) {
+							$tab_title = $sheet['properties']['title'];
+							break;
+						}
+					}
 				}
 			}
+
+			$header_response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($tab_title . '!1:1'),
+				array('headers' => array('Authorization' => 'Bearer ' . $token), 'timeout' => 30)
+			);
+			if (is_wp_error($header_response)) {
+				return false;
+			}
+			$header_body = json_decode(wp_remote_retrieve_body($header_response), true);
+			if (empty($header_body['values'][0])) {
+				return false;
+			}
+
+			$insert = array();
+			foreach ($header_body['values'][0] as $name) {
+				$insert[] = (isset($data[$name]) && $data[$name] !== '') ? $data[$name] : '';
+			}
+
+			$append_response = wp_remote_post(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($tab_title) .
+					':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS',
+				array(
+					'headers' => array(
+						'Authorization' => 'Bearer ' . $token,
+						'Content-Type'  => 'application/json',
+					),
+					'body'    => wp_json_encode(array('values' => array($insert))),
+					'timeout' => 30,
+				)
+			);
+
+			return !is_wp_error($append_response) && in_array(wp_remote_retrieve_response_code($append_response), array(200, 201), true);
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('add_row(): ' . $e->getMessage());
+			return false;
 		}
 	}
 
 	/**
-	 * Revoke token for auto integration with multisite/client-type detection.
+	 * Header write, or upsert of a data row keyed on the Entry ID in column A.
 	 *
-	 * @param string $access_code JSON-encoded token string.
+	 * @param string $spreadsheet_id
+	 * @param string $tab_name
+	 * @param array  $data
+	 * @param bool   $is_header
+	 * @return bool
 	 */
-	public static function revokeToken_auto($access_code)
+	public function add_row_to_sheet($spreadsheet_id, $tab_name, $data, $is_header = false)
 	{
-		// Fetch API credentials based on site type
-		if (is_multisite()) {
-			$api_creds = get_site_option('formidablegsc_api_creds');
-		} else {
-			$api_creds = get_option('formidablegsc_api_creds');
+		if (!$data) {
+			return false;
 		}
-
-		$newClientSecret = get_option('is_new_client_secret_frmgsc');
-
-		// Determine client ID/Secret based on selected app type
-		$clientId = ($newClientSecret == 1) ? $api_creds['client_id_web'] : $api_creds['client_id_desk'];
-		$clientSecret = ($newClientSecret == 1) ? $api_creds['client_secret_web'] : $api_creds['client_secret_desk'];
-
-		$client = new Google_Client();
-		$client->setClientId($clientId);
-		$client->setClientSecret($clientSecret);
-
-		$tokendecode = json_decode($access_code);
-		if (!empty($tokendecode)) {
-			$token = isset($tokendecode->access_token) ? $tokendecode->access_token : '';
-			if (!empty($token)) {
-				$client->revokeToken($token);
+		try {
+			$token = $this->get_active_token();
+			if (!$token) {
+				return false;
 			}
+
+			foreach ($data as &$item) {
+				$item = html_entity_decode((string) $item, ENT_QUOTES, 'UTF-8');
+			}
+			unset($item);
+
+			if ($is_header) {
+				$response = wp_remote_request(
+					"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+						rawurlencode($tab_name . '!1:1') . '?valueInputOption=RAW',
+					array(
+						'method'  => 'PUT',
+						'headers' => array(
+							'Authorization' => 'Bearer ' . $token,
+							'Content-Type'  => 'application/json',
+						),
+						'body' => wp_json_encode(array('values' => array(array_values($data)))),
+					)
+				);
+				return !is_wp_error($response) && in_array(wp_remote_retrieve_response_code($response), array(200, 201), true);
+			}
+
+			$entry_id = isset($data[0]) ? $data[0] : null;
+			if ($entry_id === null || $entry_id === '') {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file('add_row_to_sheet(): Entry ID missing in data.');
+				return false;
+			}
+
+			// Find the existing row with this Entry ID in column A.
+			$range_response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($tab_name . '!A1:Z'),
+				array('headers' => array('Authorization' => 'Bearer ' . $token), 'timeout' => 30)
+			);
+			$get_values = array();
+			if (!is_wp_error($range_response) && (int) wp_remote_retrieve_response_code($range_response) === 200) {
+				$body       = json_decode(wp_remote_retrieve_body($range_response), true);
+				$get_values = isset($body['values']) ? $body['values'] : array();
+			}
+
+			$update_row = null;
+			foreach ($get_values as $index => $row_values) {
+				if (isset($row_values[0]) && (string) $row_values[0] === (string) $entry_id) {
+					$update_row = $index + 1;
+					break;
+				}
+			}
+
+			if ($update_row) {
+				$response = wp_remote_request(
+					"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+						rawurlencode($tab_name . '!A' . $update_row) . '?valueInputOption=USER_ENTERED',
+					array(
+						'method'  => 'PUT',
+						'headers' => array(
+							'Authorization' => 'Bearer ' . $token,
+							'Content-Type'  => 'application/json',
+						),
+						'body' => wp_json_encode(array('values' => array(array_values($data)))),
+					)
+				);
+			} else {
+				$response = wp_remote_post(
+					"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+						rawurlencode($tab_name . '!A1:Z') . ':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS',
+					array(
+						'headers' => array(
+							'Authorization' => 'Bearer ' . $token,
+							'Content-Type'  => 'application/json',
+						),
+						'body' => wp_json_encode(array('values' => array(array_values($data)))),
+					)
+				);
+			}
+
+			return !is_wp_error($response) && in_array(wp_remote_retrieve_response_code($response), array(200, 201), true);
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ' Error: ' . $e->getMessage());
+			return false;
 		}
 	}
 
+	/**
+	 * Read a tab's cell values as a 2D array (row 1 = headers). Returns an empty
+	 * array on any failure or an empty sheet.
+	 *
+	 * @param string $spreadsheet_id
+	 * @param string $tab_name
+	 * @param string $range A1 notation range within the tab (default 'A1:Z').
+	 * @return array
+	 */
+	public function get_sheet_values($spreadsheet_id, $tab_name, $range = 'A1:Z')
+	{
+		try {
+			$token = $this->get_active_token();
+			if (!$token) {
+				return array();
+			}
+
+			$response = wp_remote_get(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+					rawurlencode($tab_name . '!' . $range),
+				array(
+					'headers' => array('Authorization' => 'Bearer ' . $token),
+					'timeout' => 30,
+				)
+			);
+
+			if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+				return array();
+			}
+
+			$body = json_decode(wp_remote_retrieve_body($response), true);
+			return (isset($body['values']) && is_array($body['values'])) ? $body['values'] : array();
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $e->getMessage());
+			return array();
+		}
+	}
+
+	/**
+	 * Append several rows to a tab in a single request.
+	 *
+	 * @param string $spreadsheet_id
+	 * @param string $tab_name
+	 * @param array  $rows Array of rows; each row an array of cell values.
+	 * @return bool True on success (or when there is nothing to append).
+	 */
+	public function append_rows($spreadsheet_id, $tab_name, array $rows)
+	{
+		if (empty($rows)) {
+			return true;
+		}
+
+		try {
+			$token = $this->get_active_token();
+			if (!$token) {
+				return false;
+			}
+
+			$values = array();
+			foreach ($rows as $row) {
+				$decoded = array();
+				foreach ((array) $row as $cell) {
+					$decoded[] = html_entity_decode((string) $cell, ENT_QUOTES, 'UTF-8');
+				}
+				$values[] = $decoded;
+			}
+
+			$response = wp_remote_post(
+				"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+					rawurlencode($tab_name) . ':append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS',
+				array(
+					'headers' => array(
+						'Authorization' => 'Bearer ' . $token,
+						'Content-Type'  => 'application/json',
+					),
+					'body'    => wp_json_encode(array('values' => $values)),
+					'timeout' => 30,
+				)
+			);
+
+			if (is_wp_error($response)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $response->get_error_message());
+				return false;
+			}
+			if (!in_array(wp_remote_retrieve_response_code($response), array(200, 201), true)) {
+				Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': Google API HTTP ' . wp_remote_retrieve_response_code($response) . ' - ' . wp_remote_retrieve_body($response));
+				return false;
+			}
+			return true;
+		} catch (Exception $e) {
+			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file(__METHOD__ . ': ' . $e->getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Replace the row whose column A matches $row_data[0].
+	 *
+	 * @param string $spreadsheet_id
+	 * @param string $tab_name
+	 * @param array  $row_data
+	 * @throws Exception When the entry id is not found.
+	 * @return void
+	 */
+	public function update_row_by_entry_id($spreadsheet_id, $tab_name, $row_data)
+	{
+		$token = $this->get_active_token();
+		if (!$token) {
+			throw new Exception('Google Sheets authentication failed.');
+		}
+
+		$entry_id = isset($row_data[0]) ? $row_data[0] : null;
+
+		$range_response = wp_remote_get(
+			"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" . rawurlencode($tab_name . '!A:Z'),
+			array('headers' => array('Authorization' => 'Bearer ' . $token), 'timeout' => 30)
+		);
+		$values = array();
+		if (!is_wp_error($range_response) && (int) wp_remote_retrieve_response_code($range_response) === 200) {
+			$body   = json_decode(wp_remote_retrieve_body($range_response), true);
+			$values = isset($body['values']) ? $body['values'] : array();
+		}
+
+		$row_index = null;
+		foreach ($values as $index => $row) {
+			if (isset($row[0]) && (string) $row[0] === (string) $entry_id) {
+				$row_index = $index + 1;
+				break;
+			}
+		}
+
+		if ($row_index === null) {
+			throw new Exception(esc_html(sprintf('Entry ID %s not found in the sheet.', (string) $entry_id)));
+		}
+
+		wp_remote_request(
+			"https://sheets.googleapis.com/v4/spreadsheets/{$spreadsheet_id}/values/" .
+				rawurlencode($tab_name . '!A' . $row_index) . '?valueInputOption=RAW',
+			array(
+				'method'  => 'PUT',
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $token,
+					'Content-Type'  => 'application/json',
+				),
+				'body' => wp_json_encode(array('values' => array(array_values($row_data)))),
+			)
+		);
+
+		Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file("Entry ID {$entry_id} updated in Google Sheet {$tab_name}.");
+	}
 }

@@ -4,9 +4,13 @@
  * File: class-GSCFrmdFromFields.php
  * Description: This file contains the GSCFrmdFromFields class for sending form data to Google Sheets.
  */
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
-if ( ! defined( 'ABSPATH' ) || ! class_exists( 'FrmFormAction' ) ) {
-	exit;
+if ( ! class_exists( 'FrmFormAction' ) ) {
+	return;
 }
 
 /**
@@ -35,39 +39,43 @@ class GSCFrmdFromFields extends FrmFormAction {
 	}
 
 	/**
-	 * Generate an HTML form.
+	 * Default values for this action's own settings (post_content). The base
+	 * FrmFormAction class merges these in, so $instance->post_content always
+	 * has these keys - matching how every other Formidable action works.
 	 *
-	 * This function generates an HTML form with the specified action and additional
-	 * arguments provided in the $args parameter.
+	 * @return array
+	 */
+	public function get_defaults() {
+		return array(
+			'sheet_name' => '',
+			'sheet_id'   => '',
+			'tab_name'   => '',
+			'tab_id'     => '',
+		);
+	}
+
+	/**
+	 * Render this action's settings form.
 	 *
-	 * @param string $form_action The URL to which the form will be submitted.
-	 * @param array  $args        Additional arguments for customizing the form (optional).
+	 * $instance is THIS action's own saved settings (post_content, already
+	 * merged with get_defaults() by the base class) - not the form's own
+	 * options. Field names must come from $this->get_field_name() so
+	 * Formidable's generic action-save code recognizes and persists them;
+	 * a plain name="options[...]" is never read back by that save code, so
+	 * anything entered under it is silently discarded on Update.
+	 *
+	 * @param WP_Post $instance Current settings.
+	 * @param array    $args    Contains `form`, `action_key`, `values`.
 	 *
 	 * @return string The generated HTML form.
 	 */
-	public function form( $form_action, $args = array() ) {
-		global $wpdb;
-
-		// Get the form ID dynamically.
-		$form_id = $args['form']->id;
-
-		// Retrieve the options for the form from the wp_frm_forms table.
-		$options_serialized = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT `options` FROM {$wpdb->prefix}frm_forms WHERE `id` = %d",
-				$form_id
-			)
-		);
-
-		// Sanitize and validate the data before using unserialize.
-		$options = maybe_unserialize( $options_serialized );
-
+	public function form( $instance, $args = array() ) {
 		// Output the form settings fields.
-		$this->display_form_settings( $options );
+		$this->display_form_settings( $instance );
 	}
 
 	// Display form settings.
-	private function display_form_settings($options) {
+	private function display_form_settings($instance) {
 	    $authenticatedManual = get_option('gscfrmdform_token_manual');
 
 	    $authenticated = get_option('frmgsc_gs_token');
@@ -98,7 +106,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 	    }
 
 	    if ($show_setting == 1) {
-	        $this->display_settings_table($options);
+	        $this->display_settings_table($instance->post_content);
 	    }
 	}
 
@@ -123,7 +131,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 					<?php echo esc_html( wp_kses( __( 'Sheet Name', 'gsheetconnector-formidable-forms' ), array() ) ); ?>
 				</th>
 				<td>
-					<input type="text" name="options[sheet_name]" value="<?php echo esc_attr( isset( $options['sheet_name'] ) ? $options['sheet_name'] : '' ); ?>">
+					<input type="text" name="<?php echo esc_attr( $this->get_field_name( 'sheet_name' ) ); ?>" id="<?php echo esc_attr( $this->get_field_id( 'sheet_name' ) ); ?>" value="<?php echo esc_attr( isset( $options['sheet_name'] ) ? $options['sheet_name'] : '' ); ?>">
 				</td>
 			</tr>
 			<tr>
@@ -131,7 +139,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 					<?php echo esc_html( wp_kses( __( 'Sheet ID', 'gsheetconnector-formidable-forms' ), array() ) ); ?>
 				</th>
 				<td>
-					<input type="text" name="options[sheet_id]" value="<?php echo esc_attr( isset( $options['sheet_id'] ) ? $options['sheet_id'] : '' ); ?>">
+					<input type="text" name="<?php echo esc_attr( $this->get_field_name( 'sheet_id' ) ); ?>" id="<?php echo esc_attr( $this->get_field_id( 'sheet_id' ) ); ?>" value="<?php echo esc_attr( isset( $options['sheet_id'] ) ? $options['sheet_id'] : '' ); ?>">
 				</td>
 			</tr>
 			<tr>
@@ -139,7 +147,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 					<?php echo esc_html( wp_kses( __( 'Tab Name', 'gsheetconnector-formidable-forms' ), array() ) ); ?>
 				</th>
 				<td>
-					<input type="text" name="options[tab_name]" value="<?php echo esc_attr( isset( $options['tab_name'] ) ? $options['tab_name'] : '' ); ?>">
+					<input type="text" name="<?php echo esc_attr( $this->get_field_name( 'tab_name' ) ); ?>" id="<?php echo esc_attr( $this->get_field_id( 'tab_name' ) ); ?>" value="<?php echo esc_attr( isset( $options['tab_name'] ) ? $options['tab_name'] : '' ); ?>">
 				</td>
 			</tr>
 			<tr>
@@ -147,7 +155,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 					<?php echo esc_html( wp_kses( __( 'Tab ID', 'gsheetconnector-formidable-forms' ), array() ) ); ?>
 				</th>
 				<td>
-					<input type="text" name="options[tab_id]" value="<?php echo esc_attr( isset( $options['tab_id'] ) ? $options['tab_id'] : '' ); ?>">
+					<input type="text" name="<?php echo esc_attr( $this->get_field_name( 'tab_id' ) ); ?>" id="<?php echo esc_attr( $this->get_field_id( 'tab_id' ) ); ?>" value="<?php echo esc_attr( isset( $options['tab_id'] ) ? $options['tab_id'] : '' ); ?>">
 				</td>
 			</tr>
 			<!-- Add the Google Sheets link button here -->
@@ -185,15 +193,7 @@ class GSCFrmdFromFields extends FrmFormAction {
 		<?php
 	}
 }
-
-$obj = new GSCFrmdFromFields();
-// $obj->description = __('Send Your Forms Data To Google Sheet', 'gsheetconnector-formidableforms');
-$description = esc_html__( 'Send Your Forms Data To Google Sheet', 'gsheetconnector-formidable-forms' );
-$group                 = 'GSheetConnector';
-$icon                  = 'frm_googlesheets_icon frm_icon_font'; // Set the icon to the custom icon path
-$post_type             = 'frm_form_action';
-$has_custom_style      = true;
-$has_conditional_logic = true; // $has_conditional_logic = true;
-$has_limit_option      = true;
-$has_custom_html       = true;
-$has_fieldmap          = true;
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+// The action class is registered with Formidable through the
+// 'frm_registered_form_actions' filter in the main plugin file
+// (GSCFRMDFORM_Main::gscfrmdform_register_actions()), so nothing else is needed here.

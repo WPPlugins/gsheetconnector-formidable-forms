@@ -1,149 +1,225 @@
 jQuery(document).ready(function ($) {
-     jQuery('#copySystemf').click(() => {
-        copySystemInfo();
+  function copySystemInfo(btn) {
+    if (!btn) return;
+
+    var systemInfoContainer = document.querySelector(".gscff-info-container");
+    if (!systemInfoContainer) return;
+
+    var elements = systemInfoContainer.querySelectorAll(
+      ".info-button, .info-content td",
+    );
+
+    var textToCopy = "";
+
+    elements.forEach(function (el) {
+      if (el.classList.contains("info-button")) {
+        var clone = el.cloneNode(true);
+        var icon = clone.querySelector(".dashicons");
+        if (icon) icon.remove();
+        var heading = clone.innerText.replace(/\s+/g, " ").trim();
+        if (heading) {
+          textToCopy += "\n\n### " + heading + " ###\n";
+        }
+        return;
+      }
+      if (!el.innerText) return;
+
+      var label = el.previousElementSibling;
+      if (label && label.innerText) {
+        textToCopy +=
+          label.innerText.trim() + ": " + el.innerText.trim() + "\n";
+      }
     });
-    jQuery('#copyerrorlogf').click(() => {
-        copyErrorLog();
-    });
 
-    function copySystemInfo() {
-        const systemInfoContainer = document.querySelector('.info-container');
-        const systemInfoElements = systemInfoContainer.querySelectorAll('.info-content h3, .info-content td');
-        let systemInfoText = ''; // Initialize with an empty string
+    textToCopy = textToCopy.trim();
 
-        let currentHeading = ''; // To keep track of the current heading
+    if (!textToCopy) {
+      console.error("Nothing to copy");
+      return;
+    }
+    var msgDiv = btn.parentNode.querySelector(".gsc-copy-msg");
 
-        systemInfoElements.forEach((element) => {
-            if (element.innerText) {
-                const tagName = element.tagName.toLowerCase();
-                if (tagName === 'h3') {
-                    if (currentHeading !== '') {
-                        systemInfoText += '\n'; // Add a newline before the next heading
-                    }
-                    currentHeading = element.innerText;
-                    systemInfoText += `${currentHeading}\n`; // Add heading on a new line
-                } else if (tagName === 'td') {
-                    systemInfoText += ` ${element.innerText}\n`; // Add value on a new line
-                }
-            }
+    if (!msgDiv) {
+      msgDiv = document.createElement("div");
+      msgDiv.className = "gsc-copy-msg";
+      msgDiv.style.display = "none";
+
+      btn.parentNode.appendChild(msgDiv);
+    }
+    function showCopied() {
+      msgDiv.innerHTML = "Copied successfully";
+      msgDiv.style.display = "block";
+
+      setTimeout(function () {
+        msgDiv.style.display = "none";
+      }, 1000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard
+        .writeText(textToCopy)
+        .then(showCopied)
+        .catch(function (err) {
+          console.error("Clipboard error:", err);
         });
+    } else {
+      var textarea = document.createElement("textarea");
+      textarea.value = textToCopy;
 
-        // Copy the formatted text to the clipboard
-        navigator.clipboard.writeText(systemInfoText.trim())
-            .then(() => {
-                const messageElement = document.createElement('div');
-                messageElement.textContent = 'System info copied!';
-                messageElement.classList.add('copy-success-message');
-                document.body.appendChild(messageElement);
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
 
-                setTimeout(() => {
-                    messageElement.remove();
-                }, 3000);
-            })
-            .catch((error) => {
-                console.error('Unable to copy system info:', error);
-            });
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showCopied();
+      } catch (e) {
+        console.error("Copy failed", e);
+      }
+
+      document.body.removeChild(textarea);
+    }
+  }
+  $(document).on("click", "#copy-system-info-pro", function () {
+    copySystemInfo(this);
+  });
+  const allContainers = [
+    "#info-container",
+    "#wordpress-info-container",
+    "#active-info-container",
+    "#netplug-info-container",
+    "#acplug-info-container",
+    "#server-info-container",
+    "#database-info-container",
+    "#wrcons-info-container",
+    "#ftps-info-container",
+  ];
+  allContainers.forEach((id) => $(id).hide());
+  $("#info-container").show();
+  function toggleSection(target) {
+    allContainers.forEach((id) => {
+      if (id !== target) {
+        $(id).slideUp();
+      }
+    });
+    $(target).slideToggle();
+  }
+
+  $("#gsfrmd-show-info-button").on("click", function () {
+    toggleSection("#info-container");
+  });
+
+  $("#gsfrmd-show-wordpress-info-button").on("click", function () {
+    toggleSection("#wordpress-info-container");
+  });
+
+  $("#gsfrmd-show-active-info-button").on("click", function () {
+    toggleSection("#active-info-container");
+  });
+
+  $("#show-netplug-info-button").on("click", function () {
+    toggleSection("#netplug-info-container");
+  });
+
+  $("#gsfrmd-show-acplug-info-button").on("click", function () {
+    toggleSection("#acplug-info-container");
+  });
+
+  $("#gsfrmd-show-server-info-button").on("click", function () {
+    toggleSection("#server-info-container");
+  });
+
+  $("#gsfrmd-show-database-info-button").on("click", function () {
+    toggleSection("#database-info-container");
+  });
+
+  $("#gsfrmd-show-wrcons-info-button").on("click", function () {
+    toggleSection("#wrcons-info-container");
+  });
+
+  $("#gsfrmd-show-ftps-info-button").on("click", function () {
+    toggleSection("#ftps-info-container");
+  });
+});
+
+jQuery(document).ready(function ($) {
+  $("#gscfrmdform-copy-logs-info").on("click", function (e) {
+    e.preventDefault();
+
+    var rows = $("table tbody tr");
+    var copyText = "";
+
+    if (!rows.length) {
+      alert("No error logs found.");
+      return;
     }
 
+    rows.each(function () {
+      var cols = $(this).find("td");
 
-
-    jQuery(document).ready(function ($) {
-        $("#show-info-button").click(function () {
-            $("#info-container").slideToggle();
-        });
-        $("#show-wordpress-info-button").click(function () {
-            $("#wordpress-info-container").slideToggle();
-        });
-        $("#show-Drop-info-button").click(function () {
-            $("#Drop-info-container").slideToggle();
-        });
-        $("#show-active-info-button").click(function () {
-            $("#active-info-container").slideToggle();
-        });
-        $("#show-netplug-info-button").click(function () {
-            $("#netplug-info-container").slideToggle();
-        });
-        $("#show-acplug-info-button").click(function () {
-            $("#acplug-info-container").slideToggle();
-        });
-        $("#show-server-info-button").click(function () {
-            $("#server-info-container").slideToggle();
-        });
-        $("#show-database-info-button").click(function () {
-            $("#database-info-container").slideToggle();
-        });
-        $("#show-wrcons-info-button").click(function () {
-            $("#wrcons-info-container").slideToggle();
-        });
-        $("#show-ftps-info-button").click(function () {
-            $("#ftps-info-container").slideToggle();
-        });
+      if (cols.length >= 4) {
+        copyText += $(cols[0]).text().trim() + "\n";
+        copyText += $(cols[1]).text().trim() + "\n";
+        copyText += $(cols[2]).text().trim() + "\n";
+        copyText += $(cols[3]).text().trim() + "\n";
+        copyText += "----------------------------------------\n\n";
+      }
     });
-    // JavaScript function to copy the error log to the clipboard
-    function copyErrorLog() {
-        // Select the textarea containing the error log
-        var textarea = document.querySelector('.errorlog');
-        // Select the message div
-        var copyMessage = document.querySelector('.copy-message');
 
-        // Check if the textarea and message div exist
-        if (textarea && copyMessage) {
-            // Select the text within the textarea
-            textarea.select();
+    // Temporary textarea copy
+    var tempTextarea = $("<textarea>");
+    $("body").append(tempTextarea);
+    tempTextarea.val(copyText).select();
+    document.execCommand("copy");
+    tempTextarea.remove();
 
-            try {
-                // Attempt to copy the selected text to the clipboard
-                document.execCommand('copy');
-                // Display the "Copied" message
-                copyMessage.style.display = 'block';
+    // Show success message
+    var $msg = $(".gsc-copy-msg");
 
-                // Hide the message after a few seconds (e.g., 3 seconds)
-                setTimeout(function () {
-                    copyMessage.style.display = 'none';
-                }, 3000);
-            } catch (err) {
-                console.error('Unable to copy error log: ' + err);
-                alert('Error log copy failed. Please copy it manually.');
-            }
+    $msg.text("Copied successfully").removeClass("d-none");
 
-            // Deselect the text
-            textarea.blur();
-        } else {
-            alert('Error log textarea or copy message not found.');
-        }
+    setTimeout(function () {
+      $msg.addClass("d-none");
+    }, 3000);
+  });
+});
+jQuery(document).ready(function ($) {
+  $("#gscfrmdform-csv-info").on("click", function (e) {
+    e.preventDefault();
+
+    var rows = $("table.widefat tr");
+    var csvContent = "";
+
+    if (rows.length === 0) {
+      alert("No error logs found.");
+      return;
     }
 
-    // Add an event listener to call the copyErrorLog function when the button is clicked
-    document.addEventListener('DOMContentLoaded', function () {
-        var copyButton = document.querySelector('.copy');
+    rows.each(function () {
+      var cols = $(this).find("th, td");
+      var rowData = [];
 
-        if (copyButton) {
-            copyButton.addEventListener('click', function (event) {
-                event.preventDefault();
-                copyErrorLog();
-            });
-        }
+      cols.each(function () {
+        var text = $(this).text().trim();
+        text = text.replace(/"/g, '""');
+
+        rowData.push('"' + text + '"');
+      });
+
+      csvContent += rowData.join(",") + "\n";
     });
+    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
 
-    // JavaScript function to clear the error log textarea
-    function clearErrorLog() {
-        var textarea = document.querySelector('.errorlog');
+    var link = document.createElement("a");
+    var url = URL.createObjectURL(blob);
 
-        if (textarea) {
-            // Clear the textarea content
-            textarea.value = '';
-        }
-    }
+    link.setAttribute("href", url);
+    link.setAttribute("download", "debug-log.csv");
+    link.style.visibility = "hidden";
 
-    // Add an event listener to call the clearErrorLog function when the "Clear" button is clicked
-    document.addEventListener('DOMContentLoaded', function () {
-        var clearButton = document.querySelector('.clear');
-
-        if (clearButton) {
-            clearButton.addEventListener('click', function (event) {
-                event.preventDefault();
-                clearErrorLog();
-            });
-        }
-    });
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
 });

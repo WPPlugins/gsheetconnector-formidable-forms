@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2026-08-31 12:45+0530\n"
+"POT-Creation-Date: 2026-10-13 17:03+0530\n"
 "PO-Revision-Date: 2025-08-07 20:25+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -20,750 +20,3083 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:231
-msgid "Get Formidable Pro"
+#: gsheetconnector-formidable-forms.php:256 includes/pages/dashboard.php:339
+msgid "Upgrade to Pro"
 msgstr ""
 
-#: gsheetconnector-formidable-forms.php:258
-#: includes/class-formidable-forms-integration.php:96
+#: gsheetconnector-formidable-forms.php:283
+#: includes/class-formidable-forms-integration.php:103
 msgid "Google Sheets"
 msgstr ""
 
-#: gsheetconnector-formidable-forms.php:320
+#: gsheetconnector-formidable-forms.php:374
 msgid "Settings saved successfully."
 msgstr ""
 
-#: gsheetconnector-formidable-forms.php:777
+#: gsheetconnector-formidable-forms.php:380
+msgid ""
+"Settings were not saved: Sheet Name, Sheet ID, Tab Name and Tab ID are all "
+"required."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:381
+msgid ""
+"Settings were not saved: the feed storage was not ready. Please reload this "
+"page and try again."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:385
+msgid "Settings were not saved. Please try again."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:470
+msgid "Invalid nonce"
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:473
+#: gsheetconnector-formidable-forms.php:729
+#: gsheetconnector-formidable-forms.php:751
+#: gsheetconnector-formidable-forms.php:780
+#: gsheetconnector-formidable-forms.php:802
+#: includes/class-gsfrmd-error-logs.php:341
+#: includes/class-gsfrmd-error-logs.php:377
+#: includes/class-gsfrmd-error-logs.php:399
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:479
+msgid "Feed activated."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:479
+msgid "Feed deactivated."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:483
+msgid "Failed to update status. Please try again."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:605
+msgid ""
+"Your Google sign-in session has expired. Please click \"Sign in with "
+"Google\" again."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:785
+#: gsheetconnector-formidable-forms.php:807
+msgid "Missing key."
+msgstr ""
+
+#: gsheetconnector-formidable-forms.php:892
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
 msgstr ""
 
-#: gsheetconnector-formidable-forms.php:879
-#: includes/pages/formidable-gs-setting-info.php:70
+#: gsheetconnector-formidable-forms.php:987
+#: includes/pages/formidable-gs-setting-info.php:42
+#: includes/pages/formidable-gs-setting-info.php:235
 msgid "Settings"
 msgstr ""
 
-#: gsheetconnector-formidable-forms.php:1045 includes/pages/extensions.php:12
+#: gsheetconnector-formidable-forms.php:1250 includes/pages/admin-footer.php:26
+#: includes/pages/formidable-forms-integrate-system-info.php:74
+#: includes/pages/formidable-gs-setting-info.php:198
 msgid "GSheetConnector for Formidable Forms"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:31
-#: includes/Action/class-frmformsgsheetconnector.php:191
+#: includes/Action/class-frmformsgsheetconnector.php:35
 msgid "Send Your Forms Data To Google Sheet"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:85
+#: includes/Action/class-frmformsgsheetconnector.php:93
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration) "
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:87
+#: includes/Action/class-frmformsgsheetconnector.php:95
 msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:110
-#: includes/pages/gsc-feed-google-sheet.php:50
+#: includes/Action/class-frmformsgsheetconnector.php:118
 msgid "Authentication Required:"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
+#: includes/Action/class-frmformsgsheetconnector.php:119
 msgid "You must have to"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
+#: includes/Action/class-frmformsgsheetconnector.php:119
 msgid "Authenticate using your Google Account"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
+#: includes/Action/class-frmformsgsheetconnector.php:119
 msgid ""
 "along with Google Drive and Google Sheets Permissions in order to enable the "
 "settings for configuration."
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:123
-#: includes/pages/edit-feed.php:51
+#: includes/Action/class-frmformsgsheetconnector.php:131
 msgid "Sheet Name"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:131
-#: includes/pages/edit-feed.php:61
+#: includes/Action/class-frmformsgsheetconnector.php:139
 msgid "Sheet ID"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:139
-#: includes/pages/edit-feed.php:77
+#: includes/Action/class-frmformsgsheetconnector.php:147
 msgid "Tab Name"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:147
-#: includes/pages/edit-feed.php:89
+#: includes/Action/class-frmformsgsheetconnector.php:155
 msgid "Tab ID"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:163
+#: includes/Action/class-frmformsgsheetconnector.php:171
 msgid "Google Sheets Link"
 msgstr ""
 
-#: includes/Action/class-frmformsgsheetconnector.php:176
+#: includes/Action/class-frmformsgsheetconnector.php:184
 msgid "View Google Sheet"
 msgstr ""
 
-#: includes/class-formidable-form-utility.php:87
+#: includes/class-formidable-form-utility.php:79
 msgid "There's something wrong with your code..."
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:37
-msgid "Formidable Forms - Google Sheet Integration"
+#: includes/class-formidable-forms-integration.php:43
+msgid "Google Sheets Integration for Formidable Forms"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:38
-msgid ""
-"Choose your Google API Setting from the dropdown. You can select Use "
-"Existing Client/Secret Key (Auto Google API Configuration) or Use Manual "
-"Client/Secret Key (Use Your Google API Configuration - Pro Version) or Use "
-"Service Account (Recommended- Pro Version) . After saving, the related "
-"integration settings will appear, and you can complete the setup."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:42
+#: includes/class-formidable-forms-integration.php:47
 msgid "Choose Google API Setting"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:45
-#: includes/pages/gsc-feed-google-sheet.php:35
-msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
+#: includes/class-formidable-forms-integration.php:49
+#: includes/pages/dashboard.php:31 includes/pages/edit-feed.php:139
+#: includes/pages/formidable-forms-integrate-system-info.php:70
+msgid "Existing Client / Secret Key (Auto Setup)"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:48
-msgid ""
-"Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To "
-"PRO)"
+#: includes/class-formidable-forms-integration.php:50
+msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
 msgstr ""
 
 #: includes/class-formidable-forms-integration.php:51
-msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
+msgid "Service Account (Recommended)"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:57
-#: includes/class-formidable-forms-integration.php:246
-#: includes/pages/extensions/extensions.php:313
-msgid "Upgrade to PRO"
+#: includes/class-formidable-forms-integration.php:54
+msgid "Select how Formidable Forms should authenticate with Google Sheets."
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:81
+#: includes/class-formidable-forms-integration.php:64
+#: includes/pages/dashboard.php:58 includes/pages/edit-feed.php:138
+msgid "Google Account Connection"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:65
+msgid "Auto Setup"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:68
 msgid ""
-"Google Sheet Integration - Use Existing Client/Secret Key (Auto Google API "
-"Configuration)"
+"Sign in with your Google account to connect Formidable Forms with Google "
+"Sheets. Once connected, your data syncs based on your settings. Learn more "
+"in the documentation"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:84
-msgid ""
-"Automatic integration allows you to connect Formidable Forms with Google "
-"Sheets using built-in Google API configuration. By authorizing your Google "
-"account, the plugin will handle API setup and authentication automatically, "
-"enabling seamless form data sync. Learn more in the documentation"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:84
+#: includes/class-formidable-forms-integration.php:69
 msgid "click here"
 msgstr ""
 
+#: includes/class-formidable-forms-integration.php:76
+#: includes/pages/formidable-gs-setting-info.php:115
+msgid "Authenticate with Your Google Account"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:83
+msgid "Click on the <strong>Sign in with Google</strong> button."
+msgstr ""
+
 #: includes/class-formidable-forms-integration.php:89
-msgid "Authenticate with your Google account, follow these steps:"
+msgid "Log in using your Google account."
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:92
-msgid "Click on the \"Sign In With Google\" button."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:94
-msgid "Grant permissions for the following:"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:95
-msgid "Google Drive"
+#: includes/class-formidable-forms-integration.php:93
+msgid "Select the Google account where your Sheets are stored."
 msgstr ""
 
 #: includes/class-formidable-forms-integration.php:97
-msgid "* Ensure that you enable the checkbox for each of these services."
+msgid "Grant access to:"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:99
+#: includes/class-formidable-forms-integration.php:100
+msgid "Google Drive"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:111
+msgid "Click <strong>Allow</strong> to finish authorization."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:117
+msgid "Save the authentication code if prompted."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:122
 msgid ""
-"This will allow the integration to access your Google Drive and Google "
-"Sheets."
+"This allows the plugin to securely sync your form data with Google Sheets."
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:105
-msgid "Google Access Code "
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:108
-msgid "Currently Active"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:110
-msgid "Deactivate"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:121
-msgid "Click on Sign in with Google button"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:137
-msgid "Save & Authenticate"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:147
+#: includes/class-formidable-forms-integration.php:135
 msgid ""
-"Something went wrong! It looks like you have not given the permission for "
-"Google Drive and Google Sheets from your Google account. Please Deactivate "
-"Auth and Re-Authenticate with the required permissions."
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> and "
+"<strong>Google Sheets</strong> permissions were not granted during "
+"authentication with Google.</p>\n"
+"                                            <p class=\"fw-400 text-"
+"dark\"><strong>Refer to Step 4 in the Connection Guide shown alongside.</"
+"strong><br> Then, deactivate the connection and re-authorize it, ensuring "
+"both Google Drive and Google Sheets permissions are enabled.</p>"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:153
-msgid "Also,"
+#: includes/class-formidable-forms-integration.php:158
+msgid "Connect Your Google Account"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:155
-#: includes/pages/edit-feed.php:199
-msgid "Click Here"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:156
+#: includes/class-formidable-forms-integration.php:159
 msgid ""
-"and check if \"GSheetConnector for WP Contact Forms\" is listed under Third-"
-"party apps with account access; if it is, remove it."
+"Securely link your Google account to start syncing form entries "
+"automatically."
 msgstr ""
 
-#. translators: %s is the connected Google email address.
-#: includes/class-formidable-forms-integration.php:170
-msgid "Connected Email Account"
+#: includes/class-formidable-forms-integration.php:165
+#: includes/class-formidable-forms-integration.php:362
+msgid "Sign in with Google"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:174
-#, php-format
-msgid "%s"
+#: includes/class-formidable-forms-integration.php:171
+msgid "Client Token"
 msgstr ""
 
 #: includes/class-formidable-forms-integration.php:183
-msgid ""
-"Something is wrong! Your Auth code may be incorrect or expired. Please "
-"Deactivate and Re-Authenticate with the code."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:194
-msgid ""
-"We do not store any of the data from your Google account on our servers, "
-"everything is processed & stored on your server. We take your privacy "
-"extremely seriously and ensure it is never misused."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:194
-msgid "Learn more."
+msgid "Save Client Token"
 msgstr ""
 
 #: includes/class-formidable-forms-integration.php:199
-msgid "Debug Log"
+#: includes/pages/dashboard.php:66 includes/pages/edit-feed.php:146
+#: includes/pages/formidable-forms-integrate-system-info.php:137
+msgid "Connected Email Account"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:200
-#: includes/pages/gsc-feed-google-sheet.php:164
-msgid "View"
+#: includes/class-formidable-forms-integration.php:205
+#: includes/pages/dashboard.php:73 includes/pages/edit-feed.php:152
+msgid "Connected"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:201
-#: includes/pages/formidable-forms-integrate-system-info.php:42
-msgid "Clear"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:222
-msgid "No errors found."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:226
-msgid "No log file exists as no errors are generated."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:236
-msgid "Next steps…"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:247
-msgid "Sync Orders, Order wise data and much more..."
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:258
-msgid "Compatibility"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:259
-msgid "Compatibility with Formidable-Forms Third-Party Plugins"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:270
-msgid "Multi Languages"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:271
-msgid "This plugin supports multi-languages as well"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:282
-msgid "Support Wordpress multisites"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:283
+#: includes/class-formidable-forms-integration.php:212
 msgid ""
-"With the use of a Multisite, you’ll also have a new level of user-available: "
-"the Super Admin."
+"Authentication failed. Your Google access token may be expired or invalid. "
+"Please deactivate and re-authenticate with the required permissions."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:219
+#: includes/class-formidable-forms-integration.php:622
+#: includes/pages/extensions/extensions.php:488
+#: includes/pages/extensions/extensions.php:540
+#: includes/pages/extensions/extensions.php:917
+msgid "Deactivate"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:231
+msgid ""
+"We do not store any of the data from your Google account on our servers - "
+"everything is processed and stored on your server. We take your privacy "
+"extremely seriously and ensure it is never misused."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:232
+msgid "Learn more."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:244
+msgid "Connection Status & Next Steps"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:250
+msgid ""
+"Your Google account has been successfully connected. You are now ready to "
+"sync your form submissions with Google Sheets securely and automatically."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:265
+msgid "Create New Feed"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:275
+msgid "Select Google Spreadsheet"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:285
+msgid "Add Labels in Sheet Headers Manually"
 msgstr ""
 
 #: includes/class-formidable-forms-integration.php:295
-msgid "Product Support"
+msgid "Enable Fields to Sync"
 msgstr ""
 
-#: includes/class-formidable-forms-integration.php:303
-msgid "Online Documentation"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:304
-msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:313
-msgid "Ticket Support"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:314
-msgid "Direct help from our qualified support team"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:323
-msgid "Affiliate Program"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:324
-msgid "Earn flat 30"
-msgstr ""
-
-#: includes/class-formidable-forms-integration.php:325
-msgid "on every sale"
-msgstr ""
-
-#: includes/pages/admin-footer.php:11
-#, php-format
-msgid "Enjoy using %1$s? Check out our reviews or leave your own on %2$s."
-msgstr ""
-
-#: includes/pages/admin-footer.php:15
-msgid "WordPress.org"
-msgstr ""
-
-#: includes/pages/edit-feed.php:47
-msgid "Edit Feed and Integrate with Google Sheets"
-msgstr ""
-
-#: includes/pages/edit-feed.php:54
-msgid ""
-"Go to your google account and click on Google apps icon and than click "
-"Sheet, Select the name of the appropriate sheet you want to link your "
-"contact form or create new sheet."
-msgstr ""
-
-#: includes/pages/edit-feed.php:71
-msgid "you can get sheet id from your sheet URL"
-msgstr ""
-
-#: includes/pages/edit-feed.php:82
-msgid ""
-"Open your Google Sheet with which you want to link your contact form . You "
-"will notice a tab names at bottom of the screen. Copy the tab name where you "
-"want to have an entry of contact form."
-msgstr ""
-
-#: includes/pages/edit-feed.php:94
-msgid "you can get tab id from your sheet URL"
-msgstr ""
-
-#: includes/pages/edit-feed.php:112
-msgid "Sheet URL"
-msgstr ""
-
-#: includes/pages/edit-feed.php:123
-msgid "Save Changes"
-msgstr ""
-
-#: includes/pages/edit-feed.php:137
-msgid "Auto Google Sheet Settings "
-msgstr ""
-
-#: includes/pages/edit-feed.php:138 includes/pages/edit-feed.php:256
-#: includes/pages/edit-feed.php:320 includes/pages/edit-feed.php:407
-#: includes/pages/extensions.php:20 includes/pages/extensions.php:44
-#: includes/pages/extensions.php:69 includes/pages/extensions.php:94
-#: includes/pages/extensions.php:120 includes/pages/extensions.php:144
-#: includes/pages/extensions.php:168 includes/pages/extensions.php:193
-#: includes/pages/extensions.php:228
-#: includes/pages/formidable-general-settings.php:17
+#: includes/class-formidable-forms-integration.php:296
+#: includes/class-formidable-forms-integration.php:307
+#: includes/class-formidable-forms-integration.php:318
+#: includes/class-formidable-forms-integration.php:491
+#: includes/class-formidable-forms-integration.php:549
+#: includes/pages/edit-feed.php:364 includes/pages/edit-feed.php:418
+#: includes/pages/edit-feed.php:627 includes/pages/edit-feed.php:689
+#: includes/pages/edit-feed.php:861 includes/pages/edit-feed.php:917
+#: includes/pages/extensions/extensions.php:162
+#: includes/pages/extensions/extensions.php:181
+#: includes/pages/extensions/extensions.php:201
+#: includes/pages/extensions/extensions.php:221
+#: includes/pages/extensions/extensions.php:282
+#: includes/pages/extensions/extensions.php:341
+#: includes/pages/extensions/extensions.php:361
+#: includes/pages/extensions/extensions.php:381
+#: includes/pages/formidable-beta-version.php:109
+#: includes/pages/formidable-general-settings.php:119
+#: includes/pages/formidable-role-settings.php:100
+#: includes/pages/gsc-feed-google-sheet.php:248
 msgid "PRO"
 msgstr ""
 
-#: includes/pages/edit-feed.php:144
-msgid "Google Spreadsheet Name"
+#: includes/class-formidable-forms-integration.php:306
+msgid "Customize the Headers Appearance"
 msgstr ""
 
-#: includes/pages/edit-feed.php:146 includes/pages/edit-feed.php:165
-msgid "Select"
+#: includes/class-formidable-forms-integration.php:317
+msgid "Use Sync Settings (Past Entries)"
 msgstr ""
 
-#: includes/pages/edit-feed.php:150
-msgid "Create New"
+#: includes/class-formidable-forms-integration.php:325
+msgid "Upgrade to unlock"
 msgstr ""
 
-#: includes/pages/edit-feed.php:154
+#: includes/class-formidable-forms-integration.php:339
+msgid "Connection Guide"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:340
+msgid "Step-by-Step"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:342
 msgid ""
-"Not fetching sheet details to the dropdown than add sheet and tab name "
-"manually."
+"Follow these steps to connect your Google account and start syncing your "
+"form data with Google Sheets."
 msgstr ""
 
-#: includes/pages/edit-feed.php:163
-msgid "Google Sheet Tab Name"
+#: includes/class-formidable-forms-integration.php:350
+msgid "Step-1 Connect Your Google Account"
 msgstr ""
 
-#: includes/pages/edit-feed.php:172
+#: includes/class-formidable-forms-integration.php:352
 msgid ""
-"Not fetching sheet Tab details to the dropdown than add sheet and tab name "
-"manually."
+"Sign in with your Google account to start the automatic Google Sheets "
+"integration."
 msgstr ""
 
-#: includes/pages/edit-feed.php:186
-msgid "Create Spreadsheet"
+#: includes/class-formidable-forms-integration.php:372
+msgid "Step-2 Choose Google Account"
 msgstr ""
 
-#: includes/pages/edit-feed.php:201
-msgid " to fetch spreadsheet details."
+#: includes/class-formidable-forms-integration.php:374
+msgid "Choose the Google account where your Sheets are stored."
 msgstr ""
 
-#: includes/pages/edit-feed.php:319
-msgid "Header Management "
+#: includes/class-formidable-forms-integration.php:384
+#: includes/class-formidable-forms-integration.php:403
+#: includes/class-formidable-forms-integration.php:424
+#: includes/class-formidable-forms-integration.php:445
+#: includes/class-formidable-forms-integration.php:467
+msgid "check our detailed guideline"
 msgstr ""
 
-#: includes/pages/edit-feed.php:338
-msgid "Freeze First Header Row."
+#: includes/class-formidable-forms-integration.php:391
+msgid "Step-3 Review Access Information"
 msgstr ""
 
-#: includes/pages/edit-feed.php:355 includes/pages/edit-feed.php:391
+#: includes/class-formidable-forms-integration.php:393
+msgid "Google will show what information the plugin can access."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:412
+msgid "Step-4 Grant Required Permissions"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:414
+msgid "Allow required permissions for Google Sheets and Drive access."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:433
+msgid "Step-5 Save Authentication Code"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:435
+msgid "Save the authentication code to complete the Google account connection."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:455
+msgid "Step-6 Integration Completed"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:457
+msgid "Your Google account is now successfully connected."
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:492
+msgid "Manual Google Sheets Integration"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:493
 msgid ""
-"This feature locks the top row in your selected sheet, providing a "
-"consistent reference point as you scroll through your data."
+"Connect Formidable Forms to Google Sheets using your own Google Cloud "
+"project. Ideal for advanced users who need full API control, custom OAuth "
+"setup, and independent credential management."
 msgstr ""
 
-#: includes/pages/edit-feed.php:373
+#: includes/class-formidable-forms-integration.php:501
+msgid "Custom API Credentials"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:502
 msgid ""
-"Apply colors to the entire sheet, distinguishing odd and even rows for "
-"enhanced readability."
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
 msgstr ""
 
-#: includes/pages/edit-feed.php:406
-msgid "Sync Formidable Forms entries to Google Sheet"
+#: includes/class-formidable-forms-integration.php:510
+msgid "Secure Authentication"
 msgstr ""
 
-#: includes/pages/extensions.php:5
-msgid "Upgrade"
-msgstr ""
-
-#: includes/pages/extensions.php:8 includes/pages/extensions.php:57
-#: includes/pages/extensions.php:82 includes/pages/extensions.php:108
-#: includes/pages/extensions.php:132 includes/pages/extensions.php:156
-#: includes/pages/extensions.php:181 includes/pages/extensions.php:216
-#: includes/pages/extensions.php:241 includes/pages/extensions.php:265
-#: includes/pages/extensions.php:288
-msgid "logo"
-msgstr ""
-
-#: includes/pages/extensions.php:12 includes/pages/extensions.php:36
-#: includes/pages/extensions.php:61 includes/pages/extensions.php:86
-#: includes/pages/extensions.php:112 includes/pages/extensions.php:136
-#: includes/pages/extensions.php:160 includes/pages/extensions.php:185
-#: includes/pages/extensions.php:220 includes/pages/extensions.php:245
-#: includes/pages/extensions.php:269 includes/pages/extensions.php:292
-msgid "Learn more"
-msgstr ""
-
-#: includes/pages/extensions.php:15
+#: includes/class-formidable-forms-integration.php:511
 msgid ""
-"Formidable Forms, A bridge between your WordPress based Formidable Forms "
-"forms and Google Sheets."
+"Authenticate directly with Google using a secure authentication flow without "
+"third-party dependency."
 msgstr ""
 
-#: includes/pages/extensions.php:23
-msgid "Upgrade Now"
+#: includes/class-formidable-forms-integration.php:520
+msgid "Advanced Configuration"
 msgstr ""
 
-#: includes/pages/extensions.php:36
-msgid "GSheetConnector for Forminator Forms"
-msgstr ""
-
-#: includes/pages/extensions.php:39
+#: includes/class-formidable-forms-integration.php:521
 msgid ""
-"GSheetConnector for Forminator Forms is an addon plugin, A bridge between "
-"your WordPress based Forminator Forms forms and Google Sheets."
+"Set custom Redirect URIs, manage scopes, and configure API settings based on "
+"your project needs."
 msgstr ""
 
-#: includes/pages/extensions.php:47 includes/pages/extensions.php:72
-#: includes/pages/extensions.php:98 includes/pages/extensions.php:123
-#: includes/pages/extensions.php:147 includes/pages/extensions.php:171
-#: includes/pages/extensions.php:196 includes/pages/extensions.php:231
-#: includes/pages/extensions.php:303
-msgid "Download"
+#: includes/class-formidable-forms-integration.php:529
+msgid "Priority Technical Support"
 msgstr ""
 
-#: includes/pages/extensions.php:48 includes/pages/extensions.php:73
-#: includes/pages/extensions.php:99 includes/pages/extensions.php:124
-#: includes/pages/extensions.php:148 includes/pages/extensions.php:172
-#: includes/pages/extensions.php:197 includes/pages/extensions.php:232
-#: includes/pages/extensions.php:256 includes/pages/extensions.php:280
-msgid "Buy Now"
-msgstr ""
-
-#: includes/pages/extensions.php:61
-msgid "WPForms Google Sheet Connector"
-msgstr ""
-
-#: includes/pages/extensions.php:64
+#: includes/class-formidable-forms-integration.php:530
 msgid ""
-"WPForms, A bridge between your WordPress based WPForms and Google Sheets. It "
-"helps to record the entries in real-time."
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
 msgstr ""
 
-#: includes/pages/extensions.php:86
-msgid "Ninja Forms Google Sheet Connector"
+#: includes/class-formidable-forms-integration.php:535
+#: includes/class-formidable-forms-integration.php:602
+#: includes/pages/edit-feed.php:349
+#: includes/pages/formidable-beta-version.php:94
+#: includes/pages/formidable-role-settings.php:89
+#: includes/pages/gsc-feed-google-sheet.php:326
+msgid "Upgrade to Unlock"
 msgstr ""
 
-#: includes/pages/extensions.php:89
+#: includes/class-formidable-forms-integration.php:536
+#: includes/class-formidable-forms-integration.php:603
+msgid "View Pro Features"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:550
+msgid "Service Account Google Sheets Integration"
+msgstr ""
+
+#: includes/class-formidable-forms-integration.php:551
 msgid ""
-"Ninja Forms, A bridge between your WordPress based Ninja Forms and Google "
-"Sheets. It helps to record the entries in real-time."
+"Securely connect Formidable Forms to Google Sheets using a Google Cloud "
+"Service Account JSON key. Ideal for automated server-to-server syncing "
+"without requiring manual Google login."
 msgstr ""
 
-#: includes/pages/extensions.php:112
-msgid "Gravity Forms Google Sheet Connector"
+#: includes/class-formidable-forms-integration.php:561
+msgid "Secure JSON Authentication"
 msgstr ""
 
-#: includes/pages/extensions.php:115
+#: includes/class-formidable-forms-integration.php:562
 msgid ""
-"Gravity Forms Google Sheets Connector Plugin is a Bridge between your "
-"Gravity Forms and Google Sheets."
+"Authenticate using a secure Google Cloud JSON key file for direct and "
+"encrypted communication with Google Sheets."
 msgstr ""
 
-#: includes/pages/extensions.php:136
-msgid "WooCommerce Google Sheet Connector"
+#: includes/class-formidable-forms-integration.php:572
+msgid "No Authentication Login Required"
 msgstr ""
 
-#: includes/pages/extensions.php:139
+#: includes/class-formidable-forms-integration.php:573
 msgid ""
-"WooCommerce Google Spreadsheet Addon Plugin to connect with Google Sheets."
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
 msgstr ""
 
-#: includes/pages/extensions.php:160
-msgid "Elementor Forms Google Sheet Connector"
+#: includes/class-formidable-forms-integration.php:584
+msgid "Direct Spreadsheet Access"
 msgstr ""
 
-#: includes/pages/extensions.php:163
+#: includes/class-formidable-forms-integration.php:585
 msgid ""
-"A bridge between your WordPress based Elementor Forms or Metform Elementor "
-"Builder to Google Sheets."
+"Share your Google Sheet with the service account email to enable automatic "
+"data transfer."
 msgstr ""
 
-#: includes/pages/extensions.php:185
-msgid "CF7 Google Sheets Connector"
+#: includes/class-formidable-forms-integration.php:596
+msgid "Production-Ready & Reliable"
 msgstr ""
 
-#: includes/pages/extensions.php:188
+#: includes/class-formidable-forms-integration.php:597
 msgid ""
-"CF7 Google Sheet Connector is an addon plugin, A bridge between your "
-"WordPress based Contact Form 7 forms and Google Sheets."
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
 msgstr ""
 
-#: includes/pages/extensions.php:220
-msgid "Easy Digital Downloads Google Sheet Connector"
+#: includes/class-formidable-forms-integration.php:618
+msgid "Deactivate Integration"
 msgstr ""
 
-#: includes/pages/extensions.php:223
+#: includes/class-formidable-forms-integration.php:619
 msgid ""
-"Easy Digital Downloads Google Sheet Connector sends orders entries to Google "
-"Sheet in a real-time"
+"Are you sure you want to deactivate Google Sheets integration? This will "
+"stop syncing your form entries."
 msgstr ""
 
-#: includes/pages/extensions.php:245
-msgid "Avada Forms Google Sheet Connector Pro"
+#: includes/class-formidable-forms-integration.php:621
+#: includes/pages/extensions/extensions.php:911
+#: includes/pages/formidable-general-settings.php:102
+#: includes/pages/gsc-feed-google-sheet.php:306
+msgid "Cancel"
 msgstr ""
 
-#: includes/pages/extensions.php:248
-msgid ""
-"Avada Theme Fusion Builder addon, simplifies real-time data transmission "
-"from Avada theme-based forms to Google Sheets with premium features."
+#: includes/class-gsfrmd-error-logs.php:182
+#: includes/class-gsfrmd-error-logs.php:189
+msgid "Formidable Forms Google Sheets Error"
 msgstr ""
 
-#: includes/pages/extensions.php:253 includes/pages/extensions.php:277
-msgid "Available PRO Version"
+#: includes/class-gsfrmd-error-logs.php:237
+#: includes/class-gsfrmd-error-logs.php:380
+msgid "Error log table not found."
 msgstr ""
 
-#: includes/pages/extensions.php:269
-msgid "Divi Forms Google Sheet Connector Pro"
-msgstr ""
-
-#: includes/pages/extensions.php:272
-msgid ""
-"Divi Forms GSheetConnector, an addon for DIVI Theme/Builder, simplifies real-"
-"time syncing of data from DIVI theme forms to both the database and Google "
-"Sheets."
-msgstr ""
-
-#: includes/pages/extensions.php:292
-msgid "Caldera Forms Google Sheets Connector"
-msgstr ""
-
-#: includes/pages/extensions.php:295
-msgid ""
-"Caldera Forms Closure, No more updates on this plugin Due to Caldera Forms "
-"being sunset/retired on December 31, 2021"
-msgstr ""
-
-#: includes/pages/extensions.php:300
-msgid "Free"
-msgstr ""
-
-#: includes/pages/extensions/extensions.php:287
-#: includes/pages/extensions/extensions.php:413
-#: includes/pages/extensions/extensions.php:427
-msgid "Activate"
-msgstr ""
-
-#: includes/pages/extensions/extensions.php:346
-msgid "Already using PRO version"
-msgstr ""
-
-#: includes/pages/extensions/extensions.php:408
-msgid "Activated"
-msgstr ""
-
-#: includes/pages/formidable-form-dashboard-widget.php:19
-msgid "Formidable Forms connected with Google Sheets"
-msgstr ""
-
-#: includes/pages/formidable-form-dashboard-widget.php:48
-msgid "No Formidable Forms are connected with Google Sheets."
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:9
-msgid "You do not have permission to access this page."
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:16
-msgid "System Info"
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:18
-msgid "Copy System Info to Clipboard"
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:31
+#: includes/class-gsfrmd-error-logs.php:246
 msgid "Error Log"
 msgstr ""
 
-#: includes/pages/formidable-forms-integrate-system-info.php:33
-msgid "If you have"
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:35
-msgid "WP_DEBUG_LOG"
-msgstr ""
-
-#: includes/pages/formidable-forms-integrate-system-info.php:37
+#: includes/class-gsfrmd-error-logs.php:247
 msgid ""
-"enabled, errors are stored in a log file. Here you can find the last 100 "
-"lines in reversed order so that you or the GSheetConnector support team can "
-"view it easily. The file cannot be edited here."
+"Error logs are saved in the database. Please clear them regularly to avoid "
+"increasing the database size."
 msgstr ""
 
-#: includes/pages/formidable-forms-integrate-system-info.php:40
-msgid "Copy Error Log to Clipboard"
+#: includes/class-gsfrmd-error-logs.php:253
+#: includes/pages/formidable-forms-integrate-system-info.php:719
+msgid "Clear Logs"
 msgstr ""
 
-#: includes/pages/formidable-forms-integrate-system-info.php:48
-msgid "Copied"
+#: includes/class-gsfrmd-error-logs.php:257
+#: includes/pages/formidable-forms-integrate-system-info.php:722
+msgid "Download CSV"
 msgstr ""
 
+#: includes/class-gsfrmd-error-logs.php:259
+#: includes/pages/formidable-forms-integrate-system-info.php:725
+msgid "Copy Logs"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:260
+#: includes/pages/formidable-forms-integrate-system-info.php:673
+#: includes/pages/formidable-forms-integrate-system-info.php:727
+msgid "Copied successfully."
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:269
+#: includes/pages/formidable-forms-integrate-system-info.php:740
+msgid "Date"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:270
+msgid "Error ID"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:271
+msgid "Code"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:272
+#: includes/pages/formidable-forms-integrate-system-info.php:742
+msgid "Message"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:273
+msgid "Details"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:312
+msgid "No logs found."
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:338
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:356
+msgid "JavaScript Error"
+msgstr ""
+
+#: includes/class-gsfrmd-error-logs.php:387
+msgid "Logs are cleared."
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:424
+msgid "Not connected"
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:431 includes/pages/edit-feed.php:171
+#: includes/pages/gsc-feed-google-sheet.php:166
+msgid "Form Name"
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:432 includes/pages/edit-feed.php:167
+#: includes/pages/gsc-feed-google-sheet.php:120
+#: includes/pages/gsc-feed-google-sheet.php:165
+msgid "Feed Name"
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:433
+msgid "Sheet URL"
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:440
+msgid "No Formidable Forms are connected with Google Sheets."
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:517
+msgid "Feed name already exists in the list, Please enter unique name of feed."
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:538
+msgid "Could not create the feed."
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:906
+msgid "Feed not found."
+msgstr ""
+
+#: includes/class-gsfrmd-feed-db.php:920
+msgid "A feed with this name already exists. Please choose another name."
+msgstr ""
+
+#: includes/pages/admin-footer.php:25
+msgid "Please rate"
+msgstr ""
+
+#: includes/pages/admin-footer.php:28
+msgid "on"
+msgstr ""
+
+#: includes/pages/admin-footer.php:29
+msgid "WordPress.org"
+msgstr ""
+
+#: includes/pages/admin-footer.php:30
+msgid "to help us spread the word."
+msgstr ""
+
+#: includes/pages/admin-footer.php:56
+msgid "Version:"
+msgstr ""
+
+#: includes/pages/admin-footer.php:63
+msgid "GSheetConnector Support"
+msgstr ""
+
+#: includes/pages/admin-footer.php:70
+msgid "Docs"
+msgstr ""
+
+#: includes/pages/admin-footer.php:77
+msgid "Plugins"
+msgstr ""
+
+#: includes/pages/admin-footer.php:84
+#: includes/pages/formidable-gs-setting-info.php:212
+msgid "Support"
+msgstr ""
+
+#: includes/pages/dashboard.php:19
+#: includes/pages/formidable-gs-setting-info.php:85
+msgid "Auth Required"
+msgstr ""
+
+#: includes/pages/dashboard.php:49
+msgid "Welcome To GSheetConnector"
+msgstr ""
+
+#: includes/pages/dashboard.php:51
+msgid ""
+"GSheetConnector is a powerful automation plugin that syncs WordPress data "
+"with Google Sheets in real time. It supports WooCommerce, Easy Digital "
+"Downloads, and popular form plugins such as Contact Form 7, Gravity Forms, "
+"Elementor Forms, along with 10+ additional WordPress integrations for "
+"efficient data management."
+msgstr ""
+
+#: includes/pages/dashboard.php:87
+msgid "Let's Connect"
+msgstr ""
+
+#: includes/pages/dashboard.php:95
+msgid "Setup Guide & Troubleshooting"
+msgstr ""
+
+#: includes/pages/dashboard.php:98
+msgid ""
+"Sync Formidable Forms data with Google Sheets in real-time effortlessly and "
+"accurately."
+msgstr ""
+
+#: includes/pages/dashboard.php:104
+msgid "Getting Started"
+msgstr ""
+
+#: includes/pages/dashboard.php:106
+msgid "Installation Process"
+msgstr ""
+
+#: includes/pages/dashboard.php:107
+msgid "Integration with Google (Existing Method)"
+msgstr ""
+
+#: includes/pages/dashboard.php:108
+msgid "Plugin Settings"
+msgstr ""
+
+#: includes/pages/dashboard.php:113
+msgid "Docs & Troubleshooting"
+msgstr ""
+
+#: includes/pages/dashboard.php:115
+msgid "Licence Management"
+msgstr ""
+
+#: includes/pages/dashboard.php:116
+msgid "Renew Subscription"
+msgstr ""
+
+#: includes/pages/dashboard.php:117
+msgid "Cancel Subscription"
+msgstr ""
+
+#: includes/pages/dashboard.php:118
+msgid "Upgrade Plugin"
+msgstr ""
+
+#: includes/pages/dashboard.php:119
+msgid "How to Enable Debugging in WordPress"
+msgstr ""
+
+#: includes/pages/dashboard.php:120
+msgid "Invalid OAuth2 token"
+msgstr ""
+
+#: includes/pages/dashboard.php:121
+msgid "Change Date/Time Format and Time Zone in Google Sheets"
+msgstr ""
+
+#: includes/pages/dashboard.php:127
+msgid "Additional Resources"
+msgstr ""
+
+#: includes/pages/dashboard.php:129
+msgid "Integration with Google (Manual Method)"
+msgstr ""
+
+#: includes/pages/dashboard.php:130
+msgid "Integration with Google (Service Method)"
+msgstr ""
+
+#: includes/pages/dashboard.php:131
+msgid "Plugin Feed Pro Settings"
+msgstr ""
+
+#: includes/pages/dashboard.php:132
 #: includes/pages/formidable-gs-setting-info.php:44
-msgid "Formidable GSheetConnector"
+#: includes/pages/formidable-gs-setting-info.php:236
+msgid "System Status"
 msgstr ""
 
-#: includes/pages/formidable-gs-setting-info.php:45
-msgid "Version :"
+#: includes/pages/dashboard.php:133
+msgid "Role Settings"
 msgstr ""
 
-#: includes/pages/formidable-gs-setting-info.php:59
-msgid "DASHBOARD"
+#: includes/pages/dashboard.php:145
+msgid "Plugins by Category"
 msgstr ""
 
-#: includes/pages/formidable-gs-setting-info.php:68
+#: includes/pages/dashboard.php:148
+msgid "Find the perfect connector for your WordPress workflow."
+msgstr ""
+
+#: includes/pages/dashboard.php:163
+msgid "Contact Form Connectors"
+msgstr ""
+
+#: includes/pages/dashboard.php:166
+msgid "6 plugins available"
+msgstr ""
+
+#: includes/pages/dashboard.php:186
+msgid "eCommerce Connectors"
+msgstr ""
+
+#: includes/pages/dashboard.php:189
+msgid "2 plugins available"
+msgstr ""
+
+#: includes/pages/dashboard.php:209
+msgid "Page Builder Forms"
+msgstr ""
+
+#: includes/pages/dashboard.php:212
+msgid "3 plugins available"
+msgstr ""
+
+#: includes/pages/dashboard.php:232
+msgid "WP Core Connector"
+msgstr ""
+
+#: includes/pages/dashboard.php:235
+msgid "1 plugin available"
+msgstr ""
+
+#: includes/pages/dashboard.php:256
+msgid "Free Plugins"
+msgstr ""
+
+#: includes/pages/dashboard.php:259
+msgid "12 plugins available"
+msgstr ""
+
+#: includes/pages/dashboard.php:280 includes/pages/google-sheet-settings.php:53
+msgid "Need more support? We're here to help."
+msgstr ""
+
+#: includes/pages/dashboard.php:282 includes/pages/google-sheet-settings.php:55
+msgid "Submit a Support Ticket"
+msgstr ""
+
+#: includes/pages/dashboard.php:297 includes/pages/google-sheet-settings.php:70
+msgid "Our fast and friendly support team is always happy to help!"
+msgstr ""
+
+#: includes/pages/dashboard.php:305
+msgid "Amazing Key Features"
+msgstr ""
+
+#: includes/pages/dashboard.php:306
+msgid "Everything You Need to Sync Data"
+msgstr ""
+
+#: includes/pages/dashboard.php:307
+msgid ""
+"Common features shared across every GSheetConnector Pro add-on - built for "
+"reliability, flexibility, and scale."
+msgstr ""
+
+#: includes/pages/dashboard.php:312
+#: includes/pages/formidable-gs-setting-info.php:299
+msgid "Google Sheets API v4"
+msgstr ""
+
+#: includes/pages/dashboard.php:313
+#: includes/pages/formidable-gs-setting-info.php:300
+msgid "One-Click Authentication"
+msgstr ""
+
+#: includes/pages/dashboard.php:314
+#: includes/pages/formidable-gs-setting-info.php:301
+msgid "Authenticated Email Display"
+msgstr ""
+
+#: includes/pages/dashboard.php:315
+#: includes/pages/formidable-gs-setting-info.php:302
+msgid "Click & Fetch Automation"
+msgstr ""
+
+#: includes/pages/dashboard.php:316
+#: includes/pages/formidable-gs-setting-info.php:303
+msgid "Create New Spreadsheet"
+msgstr ""
+
+#: includes/pages/dashboard.php:317
+#: includes/pages/formidable-gs-setting-info.php:316
+msgid "Image / PDF Attachment Link"
+msgstr ""
+
+#: includes/pages/dashboard.php:318
+msgid "Manual Sheet / Tab Name"
+msgstr ""
+
+#: includes/pages/dashboard.php:321
+msgid "Automated Sheet & Tab"
+msgstr ""
+
+#: includes/pages/dashboard.php:322
+#: includes/pages/formidable-gs-setting-info.php:310
+msgid "Multiple Feeds to Sheets"
+msgstr ""
+
+#: includes/pages/dashboard.php:323
+#: includes/pages/formidable-gs-setting-info.php:313
+msgid "Drag-and-Drop Column Order"
+msgstr ""
+
+#: includes/pages/dashboard.php:324
+#: includes/pages/formidable-gs-setting-info.php:315
+msgid "Headers On / Off + Rename"
+msgstr ""
+
+#: includes/pages/dashboard.php:325
+#: includes/pages/formidable-gs-setting-info.php:305
+msgid "Freeze & Color Headers"
+msgstr ""
+
+#: includes/pages/dashboard.php:326 includes/pages/edit-feed.php:916
+#: includes/pages/formidable-gs-setting-info.php:320
+msgid "Cron Schedule"
+msgstr ""
+
+#: includes/pages/dashboard.php:329
+msgid "Sync Past Entries"
+msgstr ""
+
+#: includes/pages/dashboard.php:330
+msgid "Scheduled Cron Sync"
+msgstr ""
+
+#: includes/pages/dashboard.php:331
+#: includes/pages/formidable-gs-setting-info.php:321
+msgid "Role Management"
+msgstr ""
+
+#: includes/pages/dashboard.php:332
+#: includes/pages/formidable-gs-setting-info.php:323
+msgid "Multi-Language Support"
+msgstr ""
+
+#: includes/pages/dashboard.php:333
+#: includes/pages/formidable-gs-setting-info.php:324
+msgid "Multi-Site Support"
+msgstr ""
+
+#: includes/pages/dashboard.php:334
+#: includes/pages/formidable-gs-setting-info.php:325
+msgid "Latest WP & PHP Support"
+msgstr ""
+
+#: includes/pages/dashboard.php:340
+msgid "View Full Features"
+msgstr ""
+
+#: includes/pages/dashboard.php:346
+msgid "Form"
+msgstr ""
+
+#: includes/pages/dashboard.php:348
+msgid "Processing"
+msgstr ""
+
+#: includes/pages/dashboard.php:350
+msgid "Sheet"
+msgstr ""
+
+#: includes/pages/dashboard.php:353
+msgid "Instant"
+msgstr ""
+
+#: includes/pages/dashboard.php:354
+msgid "Real-time updates"
+msgstr ""
+
+#: includes/pages/dashboard.php:356
+msgid "100%"
+msgstr ""
+
+#: includes/pages/dashboard.php:357
+msgid "Accuracy"
+msgstr ""
+
+#: includes/pages/dashboard.php:359
+msgid "Flexible"
+msgstr ""
+
+#: includes/pages/dashboard.php:360
+msgid "Custom mapping"
+msgstr ""
+
+#: includes/pages/edit-feed.php:18 includes/pages/gsc-feed-google-sheet.php:63
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
+msgstr ""
+
+#: includes/pages/edit-feed.php:33 includes/pages/gsc-feed-google-sheet.php:77
+msgid "Google Sheets Setup Required"
+msgstr ""
+
+#: includes/pages/edit-feed.php:34 includes/pages/gsc-feed-google-sheet.php:78
+msgid "Your selected method is:"
+msgstr ""
+
+#: includes/pages/edit-feed.php:35 includes/pages/gsc-feed-google-sheet.php:79
+msgid ""
+"To start sending form entries to Google Sheets, connect your Google account "
+"first."
+msgstr ""
+
+#: includes/pages/edit-feed.php:37 includes/pages/gsc-feed-google-sheet.php:81
+msgid "Click the Sign in with Google button"
+msgstr ""
+
+#: includes/pages/edit-feed.php:38 includes/pages/gsc-feed-google-sheet.php:82
+msgid "Log in using your Google account"
+msgstr ""
+
+#: includes/pages/edit-feed.php:39 includes/pages/gsc-feed-google-sheet.php:83
+msgid "Select the Google account where your Sheets are stored"
+msgstr ""
+
+#: includes/pages/edit-feed.php:40 includes/pages/gsc-feed-google-sheet.php:84
+msgid "Grant access to Google Drive & Google Sheets"
+msgstr ""
+
+#: includes/pages/edit-feed.php:41 includes/pages/gsc-feed-google-sheet.php:85
+msgid "Save the authentication code if prompted"
+msgstr ""
+
+#: includes/pages/edit-feed.php:44 includes/pages/gsc-feed-google-sheet.php:88
+msgid "Go to Integration Setup"
+msgstr ""
+
+#: includes/pages/edit-feed.php:89 includes/pages/edit-feed.php:98
+#: includes/pages/formidable-forms-integrate-system-info.php:71
+msgid "Not Connected"
+msgstr ""
+
+#: includes/pages/edit-feed.php:131
+msgid "Back to Feeds List"
+msgstr ""
+
+#: includes/pages/edit-feed.php:158
+msgid "Feed Details"
+msgstr ""
+
+#: includes/pages/edit-feed.php:159
+msgid ""
+"Displays the form and feed information used for Google Sheets "
+"synchronization."
+msgstr ""
+
+#: includes/pages/edit-feed.php:163
+#: includes/pages/gsc-feed-google-sheet.php:164
+msgid "Form ID"
+msgstr ""
+
+#: includes/pages/edit-feed.php:175
+#: includes/pages/gsc-feed-google-sheet.php:167
+msgid "Timestamp"
+msgstr ""
+
+#: includes/pages/edit-feed.php:189
+msgid "Manual Google Sheets Configuration"
+msgstr ""
+
+#: includes/pages/edit-feed.php:190
+msgid "Connect your Google Sheet by entering the required sheet information."
+msgstr ""
+
+#: includes/pages/edit-feed.php:194 includes/pages/edit-feed.php:370
+msgid "Google Spreadsheet Name"
+msgstr ""
+
+#: includes/pages/edit-feed.php:196
+msgid ""
+"Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
+msgstr ""
+
+#: includes/pages/edit-feed.php:202 includes/pages/edit-feed.php:213
+#: includes/pages/edit-feed.php:224 includes/pages/edit-feed.php:235
+#: includes/pages/gsc-feed-google-sheet.php:122
+#: includes/pages/gsc-feed-google-sheet.php:144
+msgid "Please fill out this field"
+msgstr ""
+
+#: includes/pages/edit-feed.php:207
+msgid "Google Spreadsheet ID"
+msgstr ""
+
+#: includes/pages/edit-feed.php:208
+msgid ""
+"Paste the Spreadsheet ID from your Google Sheet URL: https://docs.google.com/"
+"spreadsheets/d/SPREADSHEET_ID/edit"
+msgstr ""
+
+#: includes/pages/edit-feed.php:218 includes/pages/edit-feed.php:385
+msgid "Google Spreadsheet Tab Name"
+msgstr ""
+
+#: includes/pages/edit-feed.php:219
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr ""
+
+#: includes/pages/edit-feed.php:229
+msgid "Google Spreadsheet Tab ID"
+msgstr ""
+
+#: includes/pages/edit-feed.php:230
+msgid "Get the Tab ID from your sheet URL after gid=."
+msgstr ""
+
+#: includes/pages/edit-feed.php:244
+msgid "View Spreadsheet"
+msgstr ""
+
+#: includes/pages/edit-feed.php:252
+msgid "Spreadsheet Download (PRO)"
+msgstr ""
+
+#: includes/pages/edit-feed.php:262
+#: includes/pages/formidable-beta-version.php:145
+#: includes/pages/formidable-general-settings.php:79
+#: includes/pages/formidable-general-settings.php:186
+#: includes/pages/formidable-role-settings.php:211
+msgid "Save Settings"
+msgstr ""
+
+#: includes/pages/edit-feed.php:282
+msgid "Unlock Advanced Features with Form Feeds"
+msgstr ""
+
+#: includes/pages/edit-feed.php:283
+msgid "FREE users get special upgrade pricing"
+msgstr ""
+
+#: includes/pages/edit-feed.php:290
+msgid "Automatic Google Sheet Configuration"
+msgstr ""
+
+#: includes/pages/edit-feed.php:293
+msgid "Auto fetch Google Sheets list"
+msgstr ""
+
+#: includes/pages/edit-feed.php:294
+msgid "Auto detect sheet tabs"
+msgstr ""
+
+#: includes/pages/edit-feed.php:295
+msgid "One-click configuration"
+msgstr ""
+
+#: includes/pages/edit-feed.php:296
+msgid "Real-time entry sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:302
+msgid "Select Fields to Sync & Conditional Logic"
+msgstr ""
+
+#: includes/pages/edit-feed.php:306
+msgid "Drag & drop field reordering"
+msgstr ""
+
+#: includes/pages/edit-feed.php:307
+msgid "Rename column headers"
+msgstr ""
+
+#: includes/pages/edit-feed.php:308
+msgid "Select specific fields to sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:309
+msgid "Apply rules based on form values"
+msgstr ""
+
+#: includes/pages/edit-feed.php:310
+msgid "Sync data only when conditions match"
+msgstr ""
+
+#: includes/pages/edit-feed.php:316
+msgid "Header Settings & Sheet Sorting"
+msgstr ""
+
+#: includes/pages/edit-feed.php:319
+msgid "Freeze header row"
+msgstr ""
+
+#: includes/pages/edit-feed.php:320
+msgid "Custom font styling"
+msgstr ""
+
+#: includes/pages/edit-feed.php:321
+msgid "Header & row color control"
+msgstr ""
+
+#: includes/pages/edit-feed.php:322
+msgid "Sort by any column"
+msgstr ""
+
+#: includes/pages/edit-feed.php:328
+msgid "Google Sheets Data Sync & Cron Schedule"
+msgstr ""
+
+#: includes/pages/edit-feed.php:331
+msgid "Bulk sync past entries"
+msgstr ""
+
+#: includes/pages/edit-feed.php:332
+msgid "Date range sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:333
+msgid "Automatic scheduled re-sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:334
+msgid "Recurring, weekly or one-time runs"
+msgstr ""
+
+#: includes/pages/edit-feed.php:335
+msgid "Set-and-forget background sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:336
+msgid "Real-time entry updates"
+msgstr ""
+
+#: includes/pages/edit-feed.php:363
+msgid "Automatic Google Sheets Configuration"
+msgstr ""
+
+#: includes/pages/edit-feed.php:366
+msgid ""
+"Automatic configure your Google Sheets and start syncing form submissions in "
+"real time."
+msgstr ""
+
+#: includes/pages/edit-feed.php:373 includes/pages/edit-feed.php:388
+msgid "Select"
+msgstr ""
+
+#: includes/pages/edit-feed.php:376
+msgid "Create New"
+msgstr ""
+
+#: includes/pages/edit-feed.php:399
+msgid "Fetch Sheets"
+msgstr ""
+
+#: includes/pages/edit-feed.php:403
+msgid "Spreadsheet Name and URL not showing?"
+msgstr ""
+
+#: includes/pages/edit-feed.php:405
+msgid "Click Here"
+msgstr ""
+
+#: includes/pages/edit-feed.php:407
+msgid "to fetch sheets."
+msgstr ""
+
+#: includes/pages/edit-feed.php:417
+msgid "Select Fields to Sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:420
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if "
+"needed."
+msgstr ""
+
+#: includes/pages/edit-feed.php:467
+msgid "Field List"
+msgstr ""
+
+#: includes/pages/edit-feed.php:470
+msgid "Submission Info"
+msgstr ""
+
+#: includes/pages/edit-feed.php:480
+msgid "Select All Fields"
+msgstr ""
+
+#: includes/pages/edit-feed.php:501
+msgid "Entry ID"
+msgstr ""
+
+#: includes/pages/edit-feed.php:626
+msgid "Conditional Logic"
+msgstr ""
+
+#: includes/pages/edit-feed.php:635
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to "
+"create rules to dynamically display or hide the submission to google sheet "
+"based on values."
+msgstr ""
+
+#: includes/pages/edit-feed.php:636
+msgid "Process this feed if"
+msgstr ""
+
+#: includes/pages/edit-feed.php:688
+msgid "Header Settings"
+msgstr ""
+
+#: includes/pages/edit-feed.php:691
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for "
+"better readability and organization."
+msgstr ""
+
+#: includes/pages/edit-feed.php:696
+msgid "Header Behavior"
+msgstr ""
+
+#: includes/pages/edit-feed.php:700
+msgid "Freeze Header"
+msgstr ""
+
+#: includes/pages/edit-feed.php:711
+msgid "Sheet Sorting"
+msgstr ""
+
+#: includes/pages/edit-feed.php:723
+msgid "Sort Column"
+msgstr ""
+
+#: includes/pages/edit-feed.php:725
+msgid "Select Column"
+msgstr ""
+
+#: includes/pages/edit-feed.php:742
+msgid "Header Style"
+msgstr ""
+
+#: includes/pages/edit-feed.php:748
+msgid "Header Appearance"
+msgstr ""
+
+#: includes/pages/edit-feed.php:776 includes/pages/edit-feed.php:847
+msgid "Font Color"
+msgstr ""
+
+#: includes/pages/edit-feed.php:786
+msgid "Row Style"
+msgstr ""
+
+#: includes/pages/edit-feed.php:803
+msgid "Header Background"
+msgstr ""
+
+#: includes/pages/edit-feed.php:807
+msgid "Odd Row Color"
+msgstr ""
+
+#: includes/pages/edit-feed.php:811
+msgid "Even Row Color"
+msgstr ""
+
+#: includes/pages/edit-feed.php:819
+msgid "Row Appearance"
+msgstr ""
+
+#: includes/pages/edit-feed.php:838
+msgid "Font Size"
+msgstr ""
+
+#: includes/pages/edit-feed.php:860
+msgid "Google Sheets Data Sync"
+msgstr ""
+
+#: includes/pages/edit-feed.php:869
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a "
+"date range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+
+#: includes/pages/edit-feed.php:877
+msgid " Sync All Submissions"
+msgstr ""
+
+#: includes/pages/edit-feed.php:881
+msgid " Sync by Date Range"
+msgstr ""
+
+#: includes/pages/edit-feed.php:888
+msgid "From Date"
+msgstr ""
+
+#: includes/pages/edit-feed.php:892
+msgid "To Date"
+msgstr ""
+
+#: includes/pages/edit-feed.php:899
+msgid "Sync Entries"
+msgstr ""
+
+#: includes/pages/edit-feed.php:925
+msgid ""
+"Automatically re-sync this feed to Google Sheets on a schedule - every few "
+"minutes, weekly, or once at a chosen date and time."
+msgstr ""
+
+#: includes/pages/edit-feed.php:929
+msgid "Automatic Scheduling"
+msgstr ""
+
+#: includes/pages/edit-feed.php:930
+msgid "Not Scheduled"
+msgstr ""
+
+#: includes/pages/edit-feed.php:935
+msgid "Schedule Recurrence"
+msgstr ""
+
+#: includes/pages/edit-feed.php:936
+msgid "Every week on…"
+msgstr ""
+
+#: includes/pages/edit-feed.php:937
+msgid "One time run at…"
+msgstr ""
+
+#: includes/pages/edit-feed.php:942
+msgid "Every Ten Minutes"
+msgstr ""
+
+#: includes/pages/edit-feed.php:943
+msgid "Every Thirty Minutes"
+msgstr ""
+
+#: includes/pages/edit-feed.php:944
+msgid "Once Daily"
+msgstr ""
+
+#: includes/pages/edit-feed.php:945
+msgid "Twice Daily"
+msgstr ""
+
+#: includes/pages/edit-feed.php:946
+msgid "Every Fifteen Days"
+msgstr ""
+
+#: includes/pages/edit-feed.php:947
+msgid "Monthly"
+msgstr ""
+
+#: includes/pages/edit-feed.php:955
+msgid "Sunday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:956
+msgid "Monday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:957
+msgid "Tuesday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:958
+msgid "Wednesday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:959
+msgid "Thursday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:960
+msgid "Friday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:961
+msgid "Saturday"
+msgstr ""
+
+#: includes/pages/edit-feed.php:973
+msgid "Pick Date"
+msgstr ""
+
+#: includes/pages/edit-feed.php:977
+msgid "Pick Time"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:15
+msgid "About GSheetConnector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:18
+msgid "Built by Experts. Trusted by Thousands."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:22
+msgid ""
+"Led by experienced developers and powered by a passionate team, "
+"GSheetConnector helps WordPress users automate their workflows with "
+"confidence."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:28
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you "
+"can spend less time managing data."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:39
+msgid "WordPress Plugin Founder"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:42
+msgid "Product Lead & Visionary"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:48
+msgid "Abdullah Kaludi"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:51
+msgid "Founder & Lead Developer"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:56
+msgid "Meet Our Core Team"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:77
+msgid "Our Mission"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:81
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for "
+"every WordPress user - from beginners to enterprise teams."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:86
+msgid "Fast & Reliable Data Sync"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:87
+msgid "100% Secure Authentication"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:88
+msgid "Real-Time Google Sheets Updates"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:89
+msgid "Easy Setup & Configuration"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:90
+msgid "Dedicated Support Team"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:99
+msgid "Forms Successfully Synced"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:105
+msgid "Trusted by Active Users"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:111
+msgid "Reliable Uptime"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:119
+msgid "Dedicated Support"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:127
+msgid "Add-ons & Extensions"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:128
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, "
+"manage, and activate extensions to unlock advanced features."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:136
+msgid "Formidable Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:139
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, "
+"track submissions, and simplify data reporting with real-time integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:142
+#: includes/pages/extensions/extensions.php:161
+#: includes/pages/extensions/extensions.php:180
+#: includes/pages/extensions/extensions.php:200
+#: includes/pages/extensions/extensions.php:220
+#: includes/pages/extensions/extensions.php:240
+#: includes/pages/extensions/extensions.php:261
+#: includes/pages/extensions/extensions.php:281
+#: includes/pages/extensions/extensions.php:300
+#: includes/pages/extensions/extensions.php:320
+#: includes/pages/extensions/extensions.php:360
+#: includes/pages/extensions/extensions.php:380
+msgid "Install"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:143
+#: includes/pages/extensions/extensions.php:241
+#: includes/pages/extensions/extensions.php:262
+#: includes/pages/extensions/extensions.php:510
+#: includes/pages/extensions/extensions.php:717
+#: includes/pages/extensions/extensions.php:850
+msgid "Free"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:155
+msgid "CF7 Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:158
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data "
+"efficiently without manual export."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:174
+msgid "WPForms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:177
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:194
+msgid "Gravity Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:197
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form "
+"submissions to your spreadsheet. Simplify data management, improve workflow "
+"automation, and keep all entries organized in one secure location."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:214
+msgid "Ninja Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:217
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently "
+"with instant spreadsheet updates and easy reporting."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:234
+msgid "Forminator Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:237
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form "
+"entries in your spreadsheet. Eliminate manual data entry and ensure "
+"accurate, real-time syncing for better data tracking and analysis."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:255
+msgid "Fluent Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:258
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. "
+"Every form entry is instantly added to your selected spreadsheet, helping "
+"you manage leads, customer inquiries, and business data without manual "
+"export. Streamline your workflow, improve reporting accuracy, and keep all "
+"submissions organized with seamless Google Sheets integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:275
+msgid "Elementor Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:278
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new "
+"form submissions to your spreadsheet, manage leads efficiently, and simplify "
+"reporting with real-time data synchronization."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:294
+msgid "Avada Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:297
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries "
+"to your spreadsheet. Streamline lead management, automate data collection, "
+"and improve business reporting with seamless integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:301
+#: includes/pages/extensions/extensions.php:321
+msgid "Available PRO Version"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:314
+msgid "Divi Forms Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:317
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions "
+"in real-time. Store customer data securely, track inquiries efficiently, and "
+"eliminate manual spreadsheet updates."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:334
+msgid "WP Core Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:337
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) "
+"to Google Sheets. Simplify website data tracking, automate record keeping, "
+"and centralize important information in one organized spreadsheet."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:354
+msgid "WooCommerce Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:357
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order "
+"details, customer information, and transaction data in real-time for easy "
+"reporting, accounting, and business analysis."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:374
+msgid "Easy Digital Downloads Google Sheet Connector"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:377
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google "
+"Sheets. Track digital product sales, monitor transactions, and manage "
+"customer data effortlessly with real-time spreadsheet integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:393
+msgid "Installed & Active Plugins"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:395
+msgid ""
+"View and manage all currently installed and active connectors on your site. "
+"You can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:462
+#: includes/pages/extensions/extensions.php:639
+#: includes/pages/extensions/extensions.php:713
+#: includes/pages/extensions/extensions.php:852
+msgid "Pro"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:482
+#: includes/pages/extensions/extensions.php:531
+#: includes/pages/extensions/extensions.php:655
+#: includes/pages/extensions/extensions.php:737
+#: includes/pages/extensions/extensions.php:872
+msgid "View Docs"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:561
+msgid "Recommended Plugins"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:564
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get "
+"more value from your Google Sheets integration."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:635
+#: includes/pages/extensions/extensions.php:709
+msgid "Pro Active"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:660
+#: includes/pages/extensions/extensions.php:742
+msgid "Already Active"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:665
+#: includes/pages/extensions/extensions.php:671
+#: includes/pages/extensions/extensions.php:684
+#: includes/pages/extensions/extensions.php:747
+#: includes/pages/extensions/extensions.php:753
+#: includes/pages/extensions/extensions.php:766
+msgid "Activate"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:689
+#: includes/pages/extensions/extensions.php:771
+msgid "Get Pro"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:787
+msgid "Explore More Plugins"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:789
+msgid ""
+"Discover the right connector for your workflow and automate data syncing."
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:795
+msgid "All"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:796
+msgid "Forms"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:797
+msgid "Page Builders"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:798
+msgid "eCommerce"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:878
+msgid "View Demo"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:901
+msgid "Deactivate Plugin"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:905
+msgid "Are you sure you want to deactivate this plugin?"
+msgstr ""
+
+#: includes/pages/extensions/extensions.php:938
+msgid "Close"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:33
+msgid "Unlock Beta Version Control"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:34
+msgid "Test upcoming features before official release"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:41
+msgid "Early Access"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:44
+msgid "Get updates before public release"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:45
+msgid "Test new features in advance"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:46
+msgid "Try improvements early"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:47
+msgid "Stay ahead with new changes"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:53
+msgid "Testing Purpose"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:56
+msgid "Features may still be under testing"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:57
+msgid "Some options may change later"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:58
+msgid "Minor issues may occur"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:59
+msgid "Used for feedback and improvements"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:65
+msgid "Safety Notice"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:68
+msgid "Recommended for staging sites"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:69
+msgid "Avoid enabling on live websites"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:70
+msgid "Take backup before testing"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:71
+msgid "Disable anytime if needed"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:77
+msgid "Update Control"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:80
+msgid "Receive beta notifications"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:81
+msgid "Updates are not installed automatically"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:82
+msgid "You control when to update"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:83
+msgid "Switch on/off anytime"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:108
+msgid "Beta Program Access"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:111
+msgid ""
+"Get early access to upcoming features and improvements before they are "
+"officially released. Beta versions may include experimental updates and "
+"should be used for testing purposes only."
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:116
+msgid "Enable Beta Updates"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:119
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be "
+"installed automatically."
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:132
+msgid "Beta Usage Notice"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:134
+msgid "Beta versions may include unfinished or experimental features"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:135
+msgid "Some features may change or be removed in future updates"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:136
+msgid "Minor bugs or performance issues may occur"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:137
+msgid "We recommend enabling beta only on test or staging sites"
+msgstr ""
+
+#: includes/pages/formidable-beta-version.php:138
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live "
+"production websites without proper backups."
+msgstr ""
+
+#: includes/pages/formidable-form-dashboard-widget.php:23
+msgid "Formidable Forms feeds connected with Google Sheets."
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:54
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:97
+msgid "System Information"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:98
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support."
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:105
+msgid "Copy System Info"
+msgstr ""
+
+#. Author of the plugin/theme
+#: includes/pages/formidable-forms-integrate-system-info.php:114
+msgid "GSheetConnector"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:121
+msgid "Plugin name"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:125
+msgid "Plugin Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:129
+msgid "Plugin Subscription Plan"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:133
+msgid "Integration Method"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:142
+msgid "Google Drive Permission"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:146
+msgid "Google Sheet Permission"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:156
+msgid "WordPress Info"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:163
+#: includes/pages/formidable-forms-integrate-system-info.php:245
+msgid "Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:167
+msgid "Site Language"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:171
+msgid "Debug Mode"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:172
+msgid "Enabled"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:172
+msgid "Disabled"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:175
+msgid "Home URL"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:179
+msgid "Site URL"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:183
+msgid "Permalink Structure"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:187
+msgid "Is this site using HTTPS?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:188
+#: includes/pages/formidable-forms-integrate-system-info.php:192
+#: includes/pages/formidable-forms-integrate-system-info.php:196
+#: includes/pages/formidable-forms-integrate-system-info.php:200
+#: includes/pages/formidable-forms-integrate-system-info.php:225
+#: includes/pages/formidable-forms-integrate-system-info.php:422
+#: includes/pages/formidable-forms-integrate-system-info.php:426
+#: includes/pages/formidable-forms-integrate-system-info.php:430
+#: includes/pages/formidable-forms-integrate-system-info.php:575
+#: includes/pages/formidable-forms-integrate-system-info.php:579
+#: includes/pages/formidable-forms-integrate-system-info.php:583
+#: includes/pages/formidable-forms-integrate-system-info.php:587
+#: includes/pages/formidable-forms-integrate-system-info.php:591
+#: includes/pages/formidable-forms-integrate-system-info.php:595
+#: includes/pages/formidable-forms-integrate-system-info.php:599
+#: includes/pages/formidable-forms-integrate-system-info.php:607
+msgid "Yes"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:188
+#: includes/pages/formidable-forms-integrate-system-info.php:192
+#: includes/pages/formidable-forms-integrate-system-info.php:196
+#: includes/pages/formidable-forms-integrate-system-info.php:200
+#: includes/pages/formidable-forms-integrate-system-info.php:225
+#: includes/pages/formidable-forms-integrate-system-info.php:422
+#: includes/pages/formidable-forms-integrate-system-info.php:426
+#: includes/pages/formidable-forms-integrate-system-info.php:430
+#: includes/pages/formidable-forms-integrate-system-info.php:575
+#: includes/pages/formidable-forms-integrate-system-info.php:579
+#: includes/pages/formidable-forms-integrate-system-info.php:583
+#: includes/pages/formidable-forms-integrate-system-info.php:587
+#: includes/pages/formidable-forms-integrate-system-info.php:591
+#: includes/pages/formidable-forms-integrate-system-info.php:595
+#: includes/pages/formidable-forms-integrate-system-info.php:599
+#: includes/pages/formidable-forms-integrate-system-info.php:607
+msgid "No"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:191
+msgid "Is this a multisite?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:195
+msgid "Can anyone register on this site?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:199
+msgid "Is this site discouraging search engines?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:203
+msgid "Default Comment Status"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:216
+msgid "Environment Type"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:220
+msgid "User Count"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:224
+msgid "Communication with WordPress.org"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:234
+msgid "Active Theme"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:241
+msgid "Name"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:249
+#: includes/pages/formidable-role-settings.php:128
+#: includes/pages/formidable-role-settings.php:181
+msgid "Author"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:253
+msgid "Author Website"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:257
+msgid "Theme Directory Location"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:271
+msgid "Network Active Plugins"
+msgstr ""
+
+#. translators: %d: number of active plugins.
+#: includes/pages/formidable-forms-integrate-system-info.php:299
+#, php-format
+msgid "Active Plugins (%d)"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:354
+msgid "Server"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:359
+msgid ""
+"The options shown below relate to your server setup. If changes are "
+"required, you may need your web host's assistance."
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:362
+msgid "Server Architecture"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:366
+msgid "Web Server"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:370
+msgid "PHP Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:374
+msgid "PHP SAPI"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:378
+msgid "PHP Max Input Variables"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:382
+msgid "PHP Time Limit"
+msgstr ""
+
+#. translators: %d: number of seconds
+#: includes/pages/formidable-forms-integrate-system-info.php:386
+#: includes/pages/formidable-forms-integrate-system-info.php:399
+#, php-format
+msgid "%d seconds"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:391
+msgid "PHP Memory Limit"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:395
+msgid "Max Input Time"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:404
+msgid "Upload Max Filesize"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:408
+msgid "PHP Post Max Size"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:412
+msgid "cURL Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:416
+msgid "Not Installed"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:421
+msgid "Is SUHOSIN Installed?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:425
+msgid "Is the Imagick Library Available?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:429
+msgid "Are Pretty Permalinks Supported?"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:444
+msgid ".htaccess Rules"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:445
+#: includes/pages/formidable-forms-integrate-system-info.php:646
+#: includes/pages/formidable-forms-integrate-system-info.php:651
+#: includes/pages/formidable-forms-integrate-system-info.php:656
+#: includes/pages/formidable-forms-integrate-system-info.php:661
+#: includes/pages/formidable-forms-integrate-system-info.php:666
+msgid "Writable"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:445
+msgid "Non Writable"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:448
+msgid "Current Time"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:452
+msgid "Current UTC Time"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:456
+msgid "Current Server Time"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:474
+msgid "Database"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:490
+msgid "Extension"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:494
+msgid "Server Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:498
+msgid "Client Version"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:502
+msgid "Database Username"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:506
+msgid "Database Host"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:510
+msgid "Database Name"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:514
+msgid "Table Prefix"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:518
+msgid "Database Charset"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:522
+msgid "Database Collation"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:526
+msgid "Max Allowed Packet Size"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:530
+msgid "Max Connections Number"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:539
+msgid "WordPress Constants"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:623
+msgid "Filesystem Permission"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:628
+msgid ""
+"Shows whether WordPress is able to write to the directories it needs access "
+"to."
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:644
+msgid "The main WordPress directory"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:646
+#: includes/pages/formidable-forms-integrate-system-info.php:651
+#: includes/pages/formidable-forms-integrate-system-info.php:656
+#: includes/pages/formidable-forms-integrate-system-info.php:661
+#: includes/pages/formidable-forms-integrate-system-info.php:666
+msgid "Not Writable"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:649
+msgid "The wp-content directory"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:654
+msgid "The uploads directory"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:659
+msgid "The plugins directory"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:664
+msgid "The themes directory"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:714
+msgid "Debug Log"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:741
+msgid "Type"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:743
+msgid "File"
+msgstr ""
+
+#: includes/pages/formidable-forms-integrate-system-info.php:758
+msgid "No error logs found."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:26
+msgid "Plugin Preferences"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:28
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is "
+"uninstalled."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:34
+msgid "Delete Plugin Data on Uninstall"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:37
+msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:56
+msgid "Uninstall Data Notice"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:59
+msgid "Enable this option only if you want a complete cleanup"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:62
+msgid "All plugin settings and data will be permanently removed"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:65
+msgid "Incorrect settings can delete all sensitive form and user data"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:83
+msgid "Plugin preferences updated successfully."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:95
+msgid "Confirm Data Deletion"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:96
+msgid ""
+"Enabling this option will permanently delete all plugin data, including "
+"settings and integrations, when the plugin is uninstalled."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:97
+msgid ""
+"If you plan to upgrade from Free to Pro, you may lose your existing "
+"configuration data."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:98
+msgid ""
+"Proceed only if you want a complete cleanup. This action cannot be undone."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:105
+msgid "Enable Deletion"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:118
+msgid "Rich Text Fields Format Settings"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:123
+msgid ""
+"Choose whether to preserve HTML formatting when importing content from Rich "
+"Text Fields into Google Sheets."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:130
+msgid "Enable HTML Formatting for Rich Text Fields"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:134
+msgid ""
+"Preserve HTML formatting in Rich Text Field content when importing data into "
+"Google Sheets."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:158
+msgid "HTML Formatting Guide"
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:161
+msgid ""
+"Enable this option to allow HTML content in Product Description and Short "
+"Description fields."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:164
+msgid ""
+"When enabled, HTML tags from the sheet (e.g., &lt;p&gt;, &lt;br&gt;, "
+"&lt;strong&gt;) will be imported as is."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:167
+msgid "Disable this option to import plain text without HTML formatting."
+msgstr ""
+
+#: includes/pages/formidable-general-settings.php:170
+msgid "Use this option only if your sheet contains valid HTML content."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:36
+#: includes/pages/formidable-gs-setting-info.php:232
+msgid "Dashboard"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:38
+#: includes/pages/formidable-gs-setting-info.php:233
 msgid "Integration"
 msgstr ""
 
-#: includes/pages/formidable-gs-setting-info.php:69
+#: includes/pages/formidable-gs-setting-info.php:40
+#: includes/pages/formidable-gs-setting-info.php:234
 msgid "Form Feeds"
 msgstr ""
 
-#: includes/pages/formidable-gs-setting-info.php:71
+#: includes/pages/formidable-gs-setting-info.php:46
+#: includes/pages/formidable-gs-setting-info.php:237
 msgid "Extensions"
 msgstr ""
 
-#: includes/pages/gsc-feed-google-sheet.php:48
-msgid "Make Sure, your selected Method is:"
+#: includes/pages/formidable-gs-setting-info.php:81
+msgid "Existing"
 msgstr ""
 
-#: includes/pages/gsc-feed-google-sheet.php:51
+#: includes/pages/formidable-gs-setting-info.php:96
 msgid ""
-"You must have to <a href=\"admin.php?page=formidable-form-google-sheet-"
-"config&tab=integration\" target=\"_blank\">Authenticate using your Google "
-"Account</a> along with Google Drive and Google Sheets Permissions in order "
-"to enable the settings for configuration."
+"You're using GSheetConnector for Formidable Forms. To unlock more features "
+"consider "
 msgstr ""
 
-#: includes/pages/gsc-feed-google-sheet.php:157
+#: includes/pages/formidable-gs-setting-info.php:97
+msgid "upgrading to Pro"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:99
+msgid "Dismiss this message"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:116
+msgid "Your connection has expired or has not been set up yet."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:117
+msgid ""
+"Please reauthenticate with your Google account to continue syncing data "
+"without interruptions."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:119
+msgid "Authenticate Now"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:120
+msgid "Learn How"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:132
+msgid "Enjoying the Plugin?"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:133
+msgid ""
+"If you are enjoying the plugin, please consider leaving a 5-star review. "
+"Your support helps us improve and grow."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:135
+msgid "Ok, you deserve it!"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:136
+msgid "I already did"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:137
+msgid "I need help"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:138
+#: includes/pages/formidable-gs-setting-info.php:157
+#: includes/pages/formidable-gs-setting-info.php:174
+msgid "Maybe Later"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:151
+msgid "Unlock Advance Features of Formidable Forms Pro version 🚀"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:152
+msgid ""
+"Use advanced features like Manual Authentication and automatic field "
+"mapping, no need to create columns in Google Sheets manually."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:153
+msgid ""
+"Choose only the fields you need with simple toggles, use advanced tags, sync "
+"past form entries, and get priority support."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:155
+msgid "View License Types"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:156
+msgid "Compare Features"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:168
+msgid "Enhance Your Setup"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:169
+msgid "Extend your workflow with our add-ons."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:170
+msgid "Discover tools that integrate seamlessly and help you get more done."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:172
+msgid "Explore Add-ons"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:173
+msgid "View Details"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:206
+msgid "Documentation"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:215
+msgid "Changelog"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:225
+msgid "Google Sheet"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:295
+msgid "Advanced Tools for Easy Spreadsheet Control"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:296
+msgid ""
+"Improve your sheet management with smart automation and flexible "
+"customization features."
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:304
+msgid "Manually Adding Sheet Name & Tab Name"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:306
+msgid "Automated Sheet Name & Tab Name"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:311
+msgid "Send Missed Entries to GSheet"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:312
+msgid "Custom Ordering"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:314
+msgid "Enable/Disable Sheet Headers"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:317
+msgid "Dynamic Fields & Advanced Fields"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:322
+msgid "Quick Configuration"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:326
+msgid "Excellent Priority Customer Support"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:327
+msgid "Comprehensive Documentation"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:331
+msgid "Upgrad Now"
+msgstr ""
+
+#: includes/pages/formidable-gs-setting-info.php:332
+msgid "Free vs Pro"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:32
+msgid "Unlock Role-Based Access Control"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:33
+msgid "Advanced options are available in PRO"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:39
+#: includes/pages/google-sheet-settings.php:19
+msgid "Role Permissions"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:42
+msgid "Allow specific WordPress roles"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:43
+msgid "Enable/disable integration access"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:44
+msgid "Control form feed visibility"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:45
+msgid "Restrict settings management"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:50
+msgid "Security Control"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:53
+msgid "Prevent unauthorized changes"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:54
+msgid "Secure Google Sheet credentials"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:55
+msgid "Role-based configuration control"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:56
+msgid "Protect integration settings"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:61
+msgid "Management Benefits"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:64
+msgid "Grant access to trusted editors"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:65
+msgid "Hide settings from subscribers"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:66
+msgid "Team-based permission structure"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:67
+msgid "Improved dashboard security"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:72
+msgid "Audit & Monitoring"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:75
+msgid "Track role-based changes"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:76
+msgid "Monitor integration access"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:77
+msgid "Review permission updates"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:78
+msgid "Maintain admin accountability"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:99
+msgid "Access Management"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:102
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:108
+msgid "Plugin Access Control"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:110
+msgid ""
+"Control who can configure Google Sheets integration inside Contact "
+"Formidables forms."
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:114
+#: includes/pages/formidable-role-settings.php:167
+msgid "Administrator"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:121
+#: includes/pages/formidable-role-settings.php:174
+msgid "Editor"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:135
+#: includes/pages/formidable-role-settings.php:188
+msgid "Contributor"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:143
+#: includes/pages/formidable-role-settings.php:198
+msgid "Permission Guidelines"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:145
+msgid "Control which user roles can access the GSheetConnector plugin"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:146
+msgid "Allow selected users to manage Google Sheets integration settings"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:147
+msgid ""
+"Restrict access to sensitive features like feeds, logs, and configurations"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:148
+msgid "Only enabled roles will see the plugin menu or dashboard widget"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:149
+msgid "Recommended: Allow only Administrators and trusted Editors"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:161
+msgid "Form Permission"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:162
+msgid ""
+"Control who can configure Google Sheets integration inside Formidable forms."
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:200
+msgid ""
+"Control which user roles can access Google Sheet settings inside Formidable "
+"Forms"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:201
+msgid "Allow users to configure sheet connections in individual forms"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:202
+msgid "Manage access to \"Google Sheet Pro\" tab in Formidable Forms editor"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:203
+msgid "Prevent unauthorized users from modifying form integrations"
+msgstr ""
+
+#: includes/pages/formidable-role-settings.php:204
+msgid "Recommended: Allow only Administrators and trusted Editor"
+msgstr ""
+
+#: includes/pages/google-sheet-settings.php:18
+msgid "General Settings"
+msgstr ""
+
+#: includes/pages/google-sheet-settings.php:20
+msgid "Version Control"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:99
+msgid "Sheet Sync Feeds"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:100
+msgid ""
+"Create, connect, and manage how your form submissions are automatically "
+"synced to Google Sheets in real time."
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:106
+msgid "+ Add Form Feed"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:109
+msgid "- Close Form Feed"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:114
+msgid "Create Sheet Sync Feed"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:115
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions "
+"with Google Sheets in real time."
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:127
+#: includes/pages/gsc-feed-google-sheet.php:129
+msgid "Select Form"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:150
+msgid "Submit"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:168
+msgid "Actions"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:169
+msgid "Connected Sheet"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:170
+msgid "Status"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:207
+msgid ""
+"This feed is linked to a GSheetConnector Action on this form's Actions & "
+"Notifications tab. Deleting it will also remove that Action - this cannot be "
+"undone."
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:208
+msgid ""
+"Are you sure you want to delete this feed? This action cannot be undone."
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:211
+msgid "Form ID :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:212
+msgid "Feed Name :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:215
+msgid "Form Name :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:216
+msgid "Timestamp :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:217
+msgid "Actions :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:218
+msgid "Preview form"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:218
 msgid "Edit"
 msgstr ""
 
-#: includes/pages/gsc-feed-google-sheet.php:161
+#: includes/pages/gsc-feed-google-sheet.php:218
+#: includes/pages/gsc-feed-google-sheet.php:309
 msgid "Delete"
 msgstr ""
 
-#: includes/pages/gsc-feed-google-sheet.php:182
-msgid "No Page Add"
+#: includes/pages/gsc-feed-google-sheet.php:221
+msgid "Connected Sheet :"
 msgstr ""
 
-#: includes/pages/pro-popup.php:9
-msgid "GSheetConnector for Formidable PRO Features"
+#: includes/pages/gsc-feed-google-sheet.php:223
+msgid "View spreadsheet"
 msgstr ""
 
-#: includes/pages/pro-popup.php:10
+#: includes/pages/gsc-feed-google-sheet.php:225
+msgid "No spreadsheet connected"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:228
+msgid "Status :"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:231
 msgid ""
-"This features is available in the PRO version of the plugin. To "
-"<strong>Enable the options Upgrade to the PRO</strong> version to unlock all "
-"these awesome features."
+"Only one active feed per form on the free plan - upgrade to PRO to enable "
+"more."
 msgstr ""
 
-#: includes/pages/pro-popup.php:12
-msgid "Upgrade To PRO"
+#: includes/pages/gsc-feed-google-sheet.php:240
+msgid "Active"
 msgstr ""
 
-#: includes/pages/pro-popup.php:16
+#: includes/pages/gsc-feed-google-sheet.php:241
+msgid "Inactive"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:268
+msgid "Prev"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:286
+msgid "Next"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:302
+msgid "Delete Feed"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:303
+msgid "Are you sure you want to delete this feed?"
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:322
 msgid ""
-"Bonus: GSheetConnector for Formidable Lite users will get <strong>Special "
-"Discounts</strong> for unlimited site licence, automatically applied at "
-"checkout."
+"This form already has a feed. To create an additional feed for the same "
+"form, please upgrade to the PRO version."
+msgstr ""
+
+#: includes/pages/gsc-feed-google-sheet.php:323
+msgid ""
+"With PRO, you can create multiple feeds for a form and connect them to "
+"different Google Sheets."
+msgstr ""
+
+#: lib/vendor/freemius/assets/js/pricing/freemius-pricing.js:2
+msgid "display"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
@@ -777,10 +3110,6 @@ msgstr ""
 
 #. Description of the plugin/theme
 msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "GSheetConnector"
 msgstr ""
 
 #. Author URI of the plugin/theme

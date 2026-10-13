@@ -2,11 +2,11 @@
 Contributors: westerndeal, abdullah17  
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
-Requires at least: 5.6
+Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 1.1.7
+Stable tag: 2.0.0
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -132,6 +132,18 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+= 2.0.0 (13-10-2026) =
+- Added: Introduced a refreshed and more intuitive user interface.
+- Added: Added a new Dashboard tab for quick access to plugin information and key details.
+- Added: Introduced a Notification Bar to display important updates and alerts.
+- Added: Introduced dedicated `forminatorgs_feeds` and `forminatorgs_feedmeta` database tables for improved feed data management.
+- Updated: Updated the Freemius integration code and related files.
+- Enhanced: Redesigned the Feed Settings interface for improved usability and navigation.
+- Enhanced: Automatically migrated existing feed settings from the WordPress `posts` and `postmeta` tables to the new feed tables.
+- Fixed: Resolved a compatibility issue with Plugin Check (PCP).
+- Fixed: Resolved an issue where entry data was written to blank (unnamed) header columns in Google Sheets.
+- Removed: Removed the unused `lib` directory from the plugin package.
 
 = 1.1.7 (31-08-2026) =
 - Fixed: Form submissions now sync correctly even when the Google Sheet does not contain an Entry ID column.

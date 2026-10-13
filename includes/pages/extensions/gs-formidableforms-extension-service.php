@@ -1,16 +1,13 @@
 <?php
-
-/**
- * Extension class for GS formidable Google Sheet Connector Pro extensions operations
- * @since 1.1.2
- */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only settings/info page, no state-changing actions
 // Exit if accessed directly
 if (!defined('ABSPATH')) {
     exit;
 }
-
 /**
- * GS_Extension Class
+ * Extension class for GSheetConnector for Formidable Forms - install / activate /
+ * deactivate the sibling GSheetConnector add-ons from the Extensions tab.
+ *
  * @since 1.1.2
  */
 class FormidableForms_Extensions
@@ -22,38 +19,44 @@ class FormidableForms_Extensions
      */
     public function __construct()
     {
-        // Install Fluent Forms plugin
-        add_action('wp_ajax_gsformidable_install_plugin', array($this, 'gsformidable_install_plugin'));
-
-        // Activate Fluent Forms plugin
-        add_action('wp_ajax_gsformidable_activate_plugin', array($this, 'gsformidable_activate_plugin'));
-
-        // Deactivate Fluent Forms plugin
-        add_action("wp_ajax_gsformidable_deactivate_plugin", array($this, "gsformidable_deactivate_plugin"));
-
+        add_action('wp_ajax_formidable_form_install_plugin', array($this, 'formidable_form_install_plugin'));
+        add_action('wp_ajax_formidable_form_activate_plugin', array($this, 'formidable_form_activate_plugin'));
+        add_action('wp_ajax_formidable_form_deactivate_plugin', array($this, 'formidable_form_deactivate_plugin'));
     }
-    function gsformidable_deactivate_plugin()
+
+    /**
+     * Shared guard for the plugin install / activate / deactivate AJAX
+     * endpoints: verify the page nonce and the required capability, or bail.
+     *
+     * @param string $capability Capability the current user must hold.
+     * @return void
+     */
+    private function gsfrm_verify_request($capability)
     {
-        // nonce check
-        check_ajax_referer('gsformidable_ajax_nonce', 'security');
-        if (!current_user_can('activate_plugins')) {
-            wp_send_json_error('You do not have permission to deactivate plugins.');
+        if (!check_ajax_referer('gsfrm_extensions_nonce', 'security', false)) {
+            wp_send_json_error(array('message' => 'Security check failed. Please reload the page and try again.'), 403);
         }
 
-        if (!isset($_POST['plugin_slug'])) {
+        if (!current_user_can($capability)) {
+            wp_send_json_error(array('message' => 'You do not have permission to perform this action.'), 403);
+        }
+    }
+
+    public function formidable_form_deactivate_plugin()
+    {
+        $this->gsfrm_verify_request('activate_plugins');
+
+        include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        if (!isset($_POST['plugin_slug'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
             wp_send_json_error('Plugin slug is missing.');
         }
 
-        $plugin_slug = sanitize_text_field(wp_unslash($_POST['plugin_slug']));
+        $plugin_slug = sanitize_text_field(wp_unslash($_POST['plugin_slug'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
-
-        if (empty($plugin_slug)) {
+        // Must be a real "<dir>/<file>.php" plugin basename - never a traversal path.
+        if (empty($plugin_slug) || false !== strpos($plugin_slug, '..') || !array_key_exists($plugin_slug, get_plugins())) {
             wp_send_json_error('Invalid plugin.');
-        }
-
-        // Ensure plugin exists before attempting to deactivate
-        if (!file_exists(WP_PLUGIN_DIR . '/' . $plugin_slug)) {
-            wp_send_json_error('Plugin not found.');
         }
 
         deactivate_plugins($plugin_slug);
@@ -62,24 +65,26 @@ class FormidableForms_Extensions
             wp_send_json_error('Failed to deactivate plugin.');
         }
 
-        //error_log("Success: Plugin deactivated - " . $plugin_slug);
         wp_send_json_success('Plugin deactivated successfully.');
     }
 
-    function gsformidable_install_plugin()
+    public function formidable_form_install_plugin()
     {
-        // nonce check
-        check_ajax_referer('gsformidable_ajax_nonce', 'security');
-        if (!isset($_POST['plugin_slug'], $_POST['download_url'])) {
+        $this->gsfrm_verify_request('install_plugins');
+
+        if (!isset($_POST['plugin_slug'], $_POST['download_url'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             wp_send_json_error(['message' => 'Missing required parameters.']);
         }
 
-        $plugin_slug = sanitize_text_field(wp_unslash($_POST['plugin_slug']));
-        $download_url = esc_url_raw(wp_unslash($_POST['download_url']));
-
+        $plugin_slug  = sanitize_text_field(wp_unslash($_POST['plugin_slug'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $download_url = esc_url_raw(wp_unslash($_POST['download_url'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
         if (empty($plugin_slug) || empty($download_url)) {
             wp_send_json_error(['message' => 'Invalid plugin data.']);
+        }
+        $download_host = wp_parse_url($download_url, PHP_URL_HOST);
+        if (!in_array(strtolower((string) $download_host), array('downloads.wordpress.org', 'wordpress.org'), true)) {
+            wp_send_json_error(['message' => 'Downloads are only permitted from wordpress.org.']);
         }
 
         include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -100,7 +105,6 @@ class FormidableForms_Extensions
                 break;
             }
         }
-
         // Check if the plugin is already installed
         if ($plugin_path) {
             // Plugin is installed, check for updates
@@ -130,20 +134,15 @@ class FormidableForms_Extensions
         }
     }
 
-    function gsformidable_activate_plugin()
+    public function formidable_form_activate_plugin()
     {
-        // nonce check
-        check_ajax_referer('gsformidable_ajax_nonce', 'security');
-        if (!current_user_can('activate_plugins')) {
-            wp_send_json_error(['message' => 'Permission denied.']);
-        }
+        $this->gsfrm_verify_request('activate_plugins');
 
-        if (!isset($_POST['plugin_slug'])) {
+        if (!isset($_POST['plugin_slug'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             wp_send_json_error(['message' => 'Missing plugin slug.']);
         }
 
-        $plugin_slug = sanitize_text_field(wp_unslash($_POST['plugin_slug']));
-
+        $plugin_slug = sanitize_text_field(wp_unslash($_POST['plugin_slug'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
         include_once ABSPATH . 'wp-admin/includes/plugin.php';
 
@@ -155,6 +154,6 @@ class FormidableForms_Extensions
 
         wp_send_json_success();
     }
-
 }
-$FormidableForms_Extensions = new FormidableForms_Extensions();
+new FormidableForms_Extensions();
+// phpcs:enable WordPress.Security.NonceVerification.Recommended

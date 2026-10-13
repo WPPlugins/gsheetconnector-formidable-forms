@@ -1,537 +1,944 @@
-<!-- tab extension page  -->
-<div class="wrap extension-wrap">
-  <h2></h2>
-  <?php
-
-  $all_plugins = get_plugins();
-  $active_theme = wp_get_theme();
-
-  $plugins = [
-    'formidable/formidable.php' => [
-      'connector' => 'gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php',
-      'connector-pro' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
-      'name' => 'GSheetConnector for Formidable Forms',
-      'link' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/formidable-gsc.webp',
-      'text' => 'Formidable Forms, a bridge between your Formidable Forms and Google Sheets.',
-      'pro_plugin_active' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
-      'button' => 'Install Now',
-      'badge' => 'Free',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
-      'buyLink' => '',
-      'mainPlugin' => 'formidable/formidable.php',
-      'theme' => 'formidable'
-    ],
-    'gravityforms/gravityforms.php' => [
-      'connector' => 'gsheetconnector-gravityforms/gsheetconnector-gravityforms.php',
-      'connector-pro' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
-      'name' => 'Gravity Forms Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/grvity-gsc.webp',
-      'text' => 'Gravity Forms Google Sheets Connector Plugin is a bridge between your Gravity Forms and Google Sheets.',
-      'pro_plugin_active' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-gravity-forms.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
-      'mainPlugin' => 'gravityforms/gravityforms.php',
-      'theme' => 'gravityforms'
-
-    ],
-    'contact-form-7/wp-contact-form-7.php' => [
-      'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
-      'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
-      'name' => 'CF7 Google Sheets Connector',
-      'link' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/cf7-gsc.webp',
-      'text' => 'CF7 Google Sheets Connector is an addon plugin, a bridge between Contact Form 7 and Google Sheets.',
-      'pro_plugin_active' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
-      'url' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/cf7-google-sheets-connector.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
-      'mainPlugin' => 'contact-form-7/wp-contact-form-7.php',
-      'theme' => 'contact-form-7'
-
-    ],
-    'woocommerce/woocommerce.php' => [
-      'connector' => 'wc-gsheetconnector/wc-gsheetconnector.php',
-      'connector-pro' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
-      'name' => 'WooCommerce Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/woocommerce-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/woo-gsc.webp',
-      'text' => 'WooCommerce is a powerful and customizable eCommerce platform for building online stores.',
-      'pro_plugin_active' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
-      'url' => 'https://wordpress.org/plugins/wc-gsheetconnector/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/wc-gsheetconnector/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/wc-gsheetconnector.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/woocommerce-google-sheet-connector-pro',
-      'mainPlugin' => 'woocommerce/woocommerce.php',
-      'theme' => 'woocommerce'
-    ],
-    'pro-elements/pro-elements.php' => [
-      'connector' => 'gsheetconnector-for-elementor-forms/gsheetconnector-for-elementor-forms.php',
-      'connector-pro' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
-      'name' => 'Elementor Forms Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/elementor-forms-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/elementor-gsc.webp',
-      'text' => 'A bridge between your WordPress-based Elementor Forms or Metform Elementor Builder to Google Sheets.',
-      'pro_plugin_active' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-for-elementor-forms/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-elementor-forms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-elementor-forms.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/elementor-forms-google-sheet-connector-pro',
-      'mainPlugin' => ['pro-elements/pro-elements.php', 'elementor-pro/elementor-pro.php'],
-      'theme' => 'elements'
-
-    ],
-
-    'wpforms-lite/wpforms.php' => [
-      'connector' => 'gsheetconnector-wpforms/gsheetconnector-wpforms.php',
-      'connector-pro' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
-      'name' => 'WPForms Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/wpforms-gsc.webp',
-      'text' => 'A bridge between your WordPress-based WPForms and Google Sheets.',
-      'pro_plugin_active' => 'gsheetconnector-wpform-pro/gsheetconnector-wpforms-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-wpforms.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
-      'mainPlugin' => 'wpforms-lite/wpforms.php',
-      'theme' => 'wpforms'
-
-    ],
-    'ninja-forms/ninja-forms.php' => [
-      'connector' => 'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
-      'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaform-pro.php',
-      'name' => 'Ninja Forms Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/ninja-gsc.webp',
-      'text' => 'Ninja Forms, a powerful tool to connect your forms with Google Sheets in real-time.',
-      'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaforms-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-ninjaforms/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-ninja-forms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-ninja-forms.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector',
-      'mainPlugin' => 'ninja-forms/ninja-forms.php',
-      'theme' => 'ninja-forms'
-    ],
-
-    'easy-digital-downloads/easy-digital-downloads.php' => [
-      'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
-      'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
-      'name' => 'Easy Digital Downloads Google Sheet Connector',
-      'link' => 'https://www.gsheetconnector.com/easy-digital-downloads-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/edd-gsc.webp',
-      'text' => 'Easy Digital Downloads Google Sheet Connector sends order entries to Google Sheets in real-time.',
-      'pro_plugin_active' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
-      'button' => 'Install Now',
-      'badge' => 'PRO',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
-      'buyLink' => 'https://www.gsheetconnector.com/edd-google-sheet-connector-pro',
-      'mainPlugin' => 'easy-digital-downloads/easy-digital-downloads.php',
-      'theme' => 'easy-digital-downloads'
-
-    ],
-    'avada/avada.php' => [
-      'connector' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
-      'connector-pro' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
-      'name' => 'Avada Forms Google Sheet Connector Pro',
-      'link' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/avada-gsc.webp',
-      'text' => 'Avada Theme Fusion Builder addon simplifies real-time data transmission from Avada theme-based forms to Google Sheets with premium features.',
-      'pro_plugin_active' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
-      'url' => '',
-      'button' => 'Install Now',
-      'badge' => 'Available PRO Version',
-      'freeLink' => '',
-      'downloadLink' => '',
-      'buyLink' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
-      'mainPlugin' => 'avada',
-      'theme' => 'Avada'
-
-    ],
-    'divi/divi.php' => [
-      'connector' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
-      'connector-pro' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
-      'name' => 'Divi Forms Google Sheet Connector Pro',
-      'link' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/divi-gsc.webp',
-      'text' => 'Divi Forms GSheetConnector, an addon for DIVI Theme/Builder, simplifies real-time syncing of data from DIVI theme forms to both the database and Google Sheets.',
-      'pro_plugin_active' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
-      'url' => '',
-      'button' => 'Install Now',
-      'badge' => 'Available PRO Version',
-      'freeLink' => '',
-      'downloadLink' => '',
-      'buyLink' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
-      'mainPlugin' => 'Divi',
-      'theme' => 'Divi'
-    ],
-    'forminator/forminator.php' => [
-      'connector' => 'gsheetconnector-forminator/gsheetconnector-forminator.php',
-      'connector-pro' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
-      'name' => 'GSheetConnector for Forminator Forms',
-      'link' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
-      'img' => 'https://www.gsheetconnector.com/wp-content/uploads/wpplugin-org/forminator-gsc.webp',
-      'text' => 'GSheetConnector for Forminator Forms is an addon plugin, a bridge between Forminator Forms and Google Sheets.',
-      'pro_plugin_active' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
-      'button' => 'Install Now',
-      'badge' => 'Free',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-forminator.zip',
-      'buyLink' => '',
-      'mainPlugin' => 'forminator/forminator.php',
-      'theme' => 'forminator'
-    ],
-
-    'caldera-forms/caldera-forms.php' => [
-      'connector' => '',
-      'connector-pro' => '',
-      'name' => 'Caldera Forms Google Sheets Connector',
-      'link' => 'https://wordpress.org/plugins/gsheetconnector-caldera-forms/',
-      'img' => 'https://ps.w.org/gsheetconnector-caldera-forms/assets/icon-128x128.jpg?rev=2399438',
-      'text' => 'Caldera Forms Closure, No more updates on this plugin due to Caldera Forms being sunset/retired on December 31, 2021.',
-      'pro_plugin_active' => '',
-      'url' => 'https://wordpress.org/plugins/gsheetconnector-caldera-forms/',
-      'button' => '',
-      'badge' => 'Free',
-      'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-caldera-forms/',
-      'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-caldera-forms.zip',
-      'buyLink' => '',
-      'mainPlugin' => 'caldera-forms/caldera-forms.php',
-      'theme' => 'caldera-forms'
-    ]
-  ];
-
-  ?>
-
-
-  <h2>Install and Activated Plugins</h2>
-  <div class="gsheetconnector-addons-list">
-    <?php
-    // Iterate through each plugin and verify if both the main plugin and its connector are active
-    foreach ($plugins as $plugin => $details) {
-      $is_main_installed = false;
-      $is_main_active = false;
-      if (!empty($details['mainPlugin']) && is_array($details['mainPlugin'])) {
-        foreach ($details['mainPlugin'] as $main_plugin) {
-          if (isset($all_plugins[$main_plugin])) {
-            $is_main_installed = true;
-          }
-          if (is_plugin_active($main_plugin)) {
-            $is_main_active = true;
-            break; // Stop checking if at least one is active
-          }
-        }
-      } elseif (!empty($details['mainPlugin']) && is_string($details['mainPlugin'])) {
-        // If `mainPlugin` is a single string (not an array), check directly
-        $is_main_installed = isset($all_plugins[$details['mainPlugin']]);
-        $is_main_active = is_plugin_active($details['mainPlugin']);
-      }
-      $active_theme = wp_get_theme();
-      $active_theme_slug = $active_theme->get_stylesheet();
-
-      $is_pro_installed = isset($details['pro_plugin_active']) && isset($all_plugins[$details['pro_plugin_active']]);
-      $is_pro_active = is_plugin_active($details['pro_plugin_active']);
-      $is_free_installed = isset($details['connector']) && isset($all_plugins[$details['connector']]);
-      $is_free_active = is_plugin_active($details['connector']);
-
-
-      if (isset($details['pro_plugin_active']) && $is_main_active) {
-        if (!is_plugin_active($details['pro_plugin_active'])) {
-          if ($is_free_active || $is_pro_installed) {
-            if ($is_pro_installed) { ?>
-              <div class="gsheetconnector-list-item">
-                <div class="addon-item-header">
-                  <div class="plugin-premium">PRO</div>
-                  <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank">
-                    <img src="<?php echo esc_url($details['img']); ?>" alt="<?php echo esc_attr($details['name']); ?>"
-                      loading="plugin-img">
-                  </a>
-                  <div class="addon-item-header-meta">
-                    <div class="addon-item-meta-title">
-                      <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank" class="addon-link">
-                        <?php echo esc_html($details['name']); ?>
-                      </a>
+<?php
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+?>
+<div class="wrap w-100 m-0">
+    <div class="inner-wrap  w-100 bg-white p-40">
+        <!-- Start About Section -->
+        <div class="gsc-about-wrapper animated-border">
+            <!-- Hero -->
+            <div class="gsc-about-hero">
+                <div class="gsc-about-hero-content">
+                    <div class="about-us-heading fw-500 mb-20 text-center">
+                        <?php esc_html_e('About GSheetConnector', 'gsheetconnector-formidable-forms'); ?>
                     </div>
-                    <div class="addon-item-header-meta-excerpt">
-
-                      <?php echo esc_html($details['text']); ?>
-
+                    <div class="about-us-subheading fw-300 mb-20 text-center">
+                        <?php esc_html_e('Built by Experts. Trusted by Thousands.', 'gsheetconnector-formidable-forms'); ?>
                     </div>
-                  </div>
-                </div>
-                <div class="addon-item-footer">
-                  <div class="button-bar">
-                    <button class="gf-formidable-activate-plugin-btn button button-free proactive"
-                      data-plugin="<?php echo esc_attr($details['pro_plugin_active']); ?>">
-                      <?php esc_attr_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                    </button>
-                    <span class="loading-sign-active"></span>
-                  </div>
-                </div>
-              </div>
-            <?php } else { ?>
-              <div class="gsheetconnector-list-item">
-                <div class="activated">
-                  <a href="#" class="button button-free gf-formidable-deactivate-plugin-pro"
-                    data-download="<?php echo esc_url($details['connector']); ?>"
-                    data-plugin="<?php echo esc_attr($details['connector']); ?>">Deactivate</a>
-                </div>
-                <div class="addon-item-header">
-                  <div class="plugin-free">Free</div>
-                  <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank">
-                    <img src="<?php echo esc_url($details['img']); ?>" alt="<?php echo esc_attr($details['name']); ?>">
-                  </a>
-                  <div class="addon-item-header-meta">
-                    <div class="addon-item-meta-title">
-                      <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank" class="addon-link">
-                        <?php echo esc_html($details['name']); ?>
-                      </a>
+                    <p class="text-dark about-us-descs text-center mb-10">
+                        <?php esc_html_e(
+                            'Led by experienced developers and powered by a passionate team, GSheetConnector helps WordPress users automate their workflows with confidence.',
+                            'gsheetconnector-formidable-forms'
+                        ); ?>
+                    </p>
+                    <p class="text-dark about-us-descs text-center">
+                        <?php esc_html_e(
+                            'We focus on building tools that are fast, secure, and easy to use - so you can spend less time managing data.',
+                            'gsheetconnector-formidable-forms'
+                        ); ?>
+                    </p>
+                    <div class="gsc-connection-box flex-wrap gsc-founder-card mt-30 justify-between">
+                        <div class="d-flex flex-wrap align-center gap-10 responsive-center">
+                            <div>
+                                <img src="<?php echo esc_url(GSCFRMDFORM_VERSION_URL); ?>/assets/img/founder.webp" alt="Founder">
+                            </div>
+                            <div class="responsive-text-center">
+                                <p class="gsc-name">
+                                    <?php echo esc_html__('WordPress Plugin Founder', 'gsheetconnector-formidable-forms'); ?>
+                                </p>
+                                <p class="gsc-role mb-0">
+                                    <?php echo esc_html__('Product Lead & Visionary', 'gsheetconnector-formidable-forms'); ?>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="gs-signature text-center">
+                            <div class="founder-heading fw-500 text-dark mb-10">
+                                <?php echo esc_html__('Abdullah Kaludi', 'gsheetconnector-formidable-forms'); ?>
+                            </div>
+                            <span>
+                                <?php echo esc_html__('Founder & Lead Developer', 'gsheetconnector-formidable-forms'); ?>
+                            </span>
+                        </div>
                     </div>
-                    <div class="addon-item-header-meta-excerpt">
-                      <a href="<?php echo esc_url($details['buyLink']); ?>" target="_blank" class="addon-link">
-                        <?php esc_attr_e('Upgrade to PRO', 'gsheetconnector-formidable-forms'); ?>
-                      </a><br>
-                      <?php echo esc_html($details['text']); ?>
+                    <div class="heading mb-20 mt-20 text-center">
+                        <?php esc_html_e('Meet Our Core Team', 'gsheetconnector-formidable-forms'); ?>
                     </div>
-                  </div>
-                </div>
-                <div class="addon-item-footer">
-                  <div class="button-bar">
+                    <!-- Team Avatars -->
+                    <div class="gsc-about-avatars d-flex align-center flex-wrap gap-10 mt-30 justify-center">
 
-                  </div>
+                        <?php
+                        $gsfrm_asset_url = GSCFRMDFORM_VERSION_URL . '/assets/img/';
+                        ?>
+                        <img src="<?php echo esc_url($gsfrm_asset_url . 'avatar-2.jfif'); ?>" alt="">
+                        <img src="<?php echo esc_url($gsfrm_asset_url . 'avatar-3.png'); ?>" alt="">
+                        <img src="<?php echo esc_url($gsfrm_asset_url . 'avatar-5.jfif'); ?>" alt="">
+                        <img src="<?php echo esc_url($gsfrm_asset_url . 'avatar-4.png'); ?>" alt="">
+                        <img src="<?php echo esc_url($gsfrm_asset_url . 'avatar.jpeg'); ?>" alt="">
+                    </div>
                 </div>
-              </div>
-            <?php }
-          }
-        } else { ?>
-          <div class="gsheetconnector-list-item">
-            <div class="activated">
-              <a href="#" class="button button-free gf-formidable-deactivate-plugin-pro"
-                data-download="<?php echo esc_url($details['connector-pro']); ?>"
-                data-plugin="<?php echo esc_attr($details['connector-pro']); ?>">Deactivate</a>
             </div>
-            <div class="addon-item-header">
-              <div class="plugin-premium">PRO</div>
-              <a href="<?php echo esc_url($details['link']); ?>" target="_blank">
-                <img src="<?php echo esc_url($details['img']); ?>" alt="<?php echo esc_attr($details['name']); ?>">
-              </a>
-              <div class="addon-item-header-meta">
-                <div class="addon-item-meta-title">
-                  <a href="<?php echo esc_url($details['link']); ?>" target="_blank" class="addon-link">
-                    <?php echo esc_html($details['name'] . ' Pro'); ?>
-                  </a>
+            <!-- Content -->
+            <div class="gsc-about-content">
+                <!-- Left -->
+                <div class="gsc-about-text">
+                    <div class="heading mt-0">
+                        <?php esc_html_e('Our Mission', 'gsheetconnector-formidable-forms'); ?>
+                    </div>
+                    <p>
+                        <?php esc_html_e(
+                            'Our mission is to make form automation simple, secure, and reliable for every WordPress user - from beginners to enterprise teams.',
+                            'gsheetconnector-formidable-forms'
+                        ); ?>
+                    </p>
+                    <ul class="gsc-about-list">
+                        <li><?php esc_html_e('Fast & Reliable Data Sync', 'gsheetconnector-formidable-forms'); ?></li>
+                        <li><?php esc_html_e('100% Secure Authentication', 'gsheetconnector-formidable-forms'); ?></li>
+                        <li><?php esc_html_e('Real-Time Google Sheets Updates', 'gsheetconnector-formidable-forms'); ?></li>
+                        <li><?php esc_html_e('Easy Setup & Configuration', 'gsheetconnector-formidable-forms'); ?></li>
+                        <li><?php esc_html_e('Dedicated Support Team', 'gsheetconnector-formidable-forms'); ?></li>
+                    </ul>
                 </div>
-                <div class="addon-item-header-meta-excerpt">
-                  <strong><?php esc_attr_e('Already using PRO version', 'gsheetconnector-formidable-forms'); ?></strong>
-                   <?php echo esc_html($details['text']); ?>
+                <!-- Right -->
+                <div class="gsc-about-stats">
+                    <div class="gsc-stat-card d-flex align-center justify-center bg-white text-white">
+                        <div class="gsc-stat-card-header">
+                            <span class="gsfrm-pro-counter" data-count="11">0</span><span class="suffix">+</span>
+                        </div>
+                        <span><?php esc_html_e('Forms Successfully Synced', 'gsheetconnector-formidable-forms'); ?></span>
+                    </div>
+                    <div class="gsc-stat-card d-flex align-center justify-center bg-white text-white">
+                        <div class="gsc-stat-card-header">
+                            <span class="gsfrm-pro-counter" data-count="50">0</span><span class="suffix">+</span>
+                        </div>
+                        <span><?php esc_html_e('Trusted by Active Users', 'gsheetconnector-formidable-forms'); ?></span>
+                    </div>
+                    <div class="gsc-stat-card d-flex align-center justify-center bg-white text-white">
+                        <div class="gsc-stat-card-header">
+                            <span class="gsfrm-pro-counter" data-count="99.9">0</span><span class="suffix">%</span>
+                        </div>
+                        <span><?php esc_html_e('Reliable Uptime', 'gsheetconnector-formidable-forms'); ?></span>
+                    </div>
+                    <div class="gsc-stat-card d-flex align-center justify-center bg-white text-white">
+                        <div class="d-flex align-center gap-10">
+                            <div class="gsc-stat-card-header">
+                                <span class="gsfrm-pro-counter" data-count="24">0</span><span class="suffix">/7</span>
+                            </div>
+                        </div>
+                        <span><?php esc_html_e('Dedicated Support', 'gsheetconnector-formidable-forms'); ?></span>
+                    </div>
                 </div>
-              </div>
             </div>
-            <div class="addon-item-footer">
-              <div class="button-bar"></div>
-            </div>
-          </div>
-        <?php }
-      }
-    }
-    ?>
-  </div>
-
-  <!-- second section -->
-  <h2>Recommended Plugins</h2>
-  <div class="gsheetconnector-addons-list">
-    <?php foreach ($plugins as $plugin => $data):
-      $is_main_active = false;
-
-      if (!empty($data['mainPlugin']) && is_array($data['mainPlugin'])) {
-        foreach ($data['mainPlugin'] as $main_plugin) {
-          if (is_plugin_active($main_plugin)) { // Use WordPress function directly
-            $is_main_active = true;
-            break; // Stop checking once one is active
-          }
-        }
-      } elseif (!empty($data['mainPlugin']) && is_string($data['mainPlugin'])) {
-        // If `mainPlugin` is a single string, check directly
-        $is_main_active = is_plugin_active($data['mainPlugin']);
-      }
-      $active_theme = wp_get_theme();
-      $active_theme_slug = $active_theme->get_stylesheet();
-
-      $is_pro_installed = isset($data['pro_plugin_active']) && isset($all_plugins[$data['pro_plugin_active']]);
-      $is_pro_active = is_plugin_active($data['pro_plugin_active']);
-      $is_free_installed = isset($data['connector']) && isset($all_plugins[$data['connector']]);
-      $is_free_active = is_plugin_active($data['connector']);
-      if (!($active_theme_slug === $data['theme'])) {
-        if ($is_main_active && !$is_pro_installed && !$is_pro_active && !$is_free_active): ?>
-          <div class="gsheetconnector-list-item">
-            <div class="addon-item-header">
-              <div class="plugin-free">Free</div>
-              <a href="<?php echo esc_url($data['url']); ?>" target="_blank">
-                <img src="<?php echo esc_url($data['img']); ?>" alt="<?php echo esc_attr($data['name']); ?>">
-              </a>
-              <div class="addon-item-header-meta">
-                <div class="addon-item-meta-title">
-                  <a href="<?php echo esc_url($data['url']); ?>" target="_blank" class="addon-link ">
-                    <?php echo esc_html($data['name']); ?>
-                  </a>
-                </div>
-                <div class="addon-item-header-meta-excerpt">
-                  <?php echo esc_html($data['text']); ?>
-                </div>
-              </div>
-            </div>
-            <div class="addon-item-footer">
-              <div class="button-bar">
-                <?php if ($is_free_active): ?>
-                  <button class="button button-secondary" disabled>
-                    <?php esc_attr_e('Activated', 'gsheetconnector-formidable-forms'); ?>
-                  </button>
-                <?php elseif ($is_free_installed && !$is_free_active): ?>
-                  <button class="gf-formidable-activate-plugin-btn button button-free"
-                    data-plugin="<?php echo esc_attr($data['connector']); ?>">
-                    <?php esc_attr_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                  </button>
-                  <span class="loading-sign-active"></span>
-
-                <?php else: ?>
-                  <button class="gf-formidable-install-plugin-btn button "
-                    data-download="<?php echo esc_url($data['downloadLink']); ?>"
-                    data-plugin="<?php echo esc_attr($plugin); ?>">
-                    <?php echo esc_html($data['button']); ?>
-                  </button>
-                  <span class="loading-sign-install"></span>
-                  <!-- Ensure Activate button exists but is hidden -->
-                  <button class="gf-formidable-activate-plugin-btn button button-free"
-                    data-plugin="<?php echo esc_attr($data['connector']); ?>" style="display: none;">
-                    <?php esc_attr_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                  </button>
-                  <span class="loading-sign-active"></span>
-                <?php endif; ?>
-              </div>
-            </div>
-          </div>
-        <?php endif; ?>
-      <?php } else { ?>
-        <div class="gsheetconnector-list-item">
-          <div class="addon-item-header">
-
-            <a href="<?php echo esc_url($data['buyLink']); ?>" target="_blank">
-              <img src="<?php echo esc_url($data['img']); ?>" alt="<?php echo esc_attr($data['name']); ?>">
-            </a>
-            <div class="addon-item-header-meta">
-              <div class="plugin-premium">PRO</div>
-              <div class="addon-item-meta-title">
-                <a href="<?php echo esc_url($data['buyLink']); ?>" target="_blank" class="addon-link">
-                  <?php echo esc_html($data['name']); ?>
-                </a>
-              </div>
-              <div class="addon-item-header-meta-excerpt">
-                <?php echo esc_html($data['text']); ?>
-              </div>
-            </div>
-          </div>
-          <div class="addon-item-footer">
-            <div class="button-bar">
-              <div class="addon-item-meta-title">
-                <a href="<?php echo esc_url($data['link']); ?>" target="_blank" class="button">
-                  <?php echo esc_html($data['button']); ?>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
-      <?php } ?>
-    <?php endforeach; ?>
-  </div>
+        <!-- End About Section -->
+        <div class="extensions-list">
+            <?php wp_nonce_field('gsfrm_extensions_nonce', 'gsfrm_extensions_nonce'); ?>
+            <div class="heading mt-40"><?php esc_html_e('Add-ons & Extensions', 'gsheetconnector-formidable-forms'); ?></div>
+            <p><?php echo esc_html__('Extend your Google Sheets integration with powerful add-ons. Install, manage, and activate extensions to unlock advanced features.', 'gsheetconnector-formidable-forms'); ?></p>
+            <?php
+            $gsfrm_all_plugins = get_plugins();
+            $gsfrm_active_theme = wp_get_theme();
+            $plugins = [
+                'formidable/formidable.php' => [
+                    'connector' => 'gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php',
+                    'connector-pro' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
+                    'name' => __('Formidable Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/formidable-addon.webp',
+                    'text' => __('Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track submissions, and simplify data reporting with real-time integration.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('Free', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro',
+                    'mainPlugin' => 'formidable/formidable.php',
+                    'theme' => 'formidable',
+                    'docs' => 'https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/formidable-forms-google-sheet-connector'
+                ],
+                'contact-form-7/wp-contact-form-7.php' => [
+                    'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
+                    'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
+                    'name' => __('CF7 Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-cf7-gsc.webp',
+                    'text' => __('Easily connect Contact Form 7 to Google Sheets and automatically sync form submissions in real-time. Every entry is instantly added to your selected spreadsheet, helping you manage leads, inquiries, and customer data efficiently without manual export.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
+                    'url' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge'  => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/cf7-google-sheets-connector.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
+                    'mainPlugin' => 'contact-form-7/wp-contact-form-7.php',
+                    'theme' => 'contact-form-7',
+                    'docs' => 'https://www.gsheetconnector.com/docs/cf7-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/cf7-google-sheet-connector-pro'
+                ],
+                'wpforms-lite/wpforms.php' => [
+                    'connector' => 'gsheetconnector-wpforms/gsheetconnector-wpforms.php',
+                    'connector-pro' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
+                    'name' => __('WPForms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-wpf-gsc.webp',
+                    'text' => __('Integrate WPForms with Google Sheets and send form entries directly to your spreadsheet automatically. Track leads, manage customer data, and streamline reporting with seamless Google Sheets integration and real-time sync.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-wpforms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
+                    'mainPlugin' => ['wpforms-lite/wpforms.php', 'wpforms/wpforms.php'],
+                    'theme' => 'wpforms',
+                    'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnnector-for-wpforms',
+                    'demo' => 'https://demo.gsheetconnector.com/wpforms-google-sheet-connector-pro'
+                ],
+
+                'gravityforms/gravityforms.php' => [
+                    'connector' => 'gsheetconnector-gravityforms/gsheetconnector-gravityforms.php',
+                    'connector-pro' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
+                    'name' => __('Gravity Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-gravity-gsc.webp',
+                    'text' => __('Connect Gravity Forms to Google Sheets and automatically push form submissions to your spreadsheet. Simplify data management, improve workflow automation, and keep all entries organized in one secure location.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-gravity-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
+                    'mainPlugin' => 'gravityforms/gravityforms.php',
+                    'theme' => 'gravityforms',
+                    'docs' => 'https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/gravityforms-google-sheet-connector-pro'
+                ],
+
+                'ninja-forms/ninja-forms.php' => [
+                    'connector' => 'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
+                    'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
+                    'name' => __('Ninja Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-ninjaf-gsc.webp',
+                    'text' => __('Automatically sync Ninja Forms submissions to Google Sheets with one-click integration. Capture leads, monitor responses, and manage data efficiently with instant spreadsheet updates and easy reporting.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-ninjaforms/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-ninja-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-ninja-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector',
+                    'mainPlugin' => 'ninja-forms/ninja-forms.php',
+                    'theme' => 'ninja-forms',
+                    'docs' => 'https://gsheetconnector.com/docs/ninja-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/ninjaforms-google-sheet-connector-pro'
+                ],
+
+                'forminator/forminator.php' => [
+                    'connector' => 'gsheetconnector-forminator/gsheetconnector-forminator.php',
+                    'connector-pro' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
+                    'name' => __('Forminator Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/forminator-addon.webp',
+                    'text' => __('Integrate Forminator Forms with Google Sheets to automatically store form entries in your spreadsheet. Eliminate manual data entry and ensure accurate, real-time syncing for better data tracking and analysis.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('Free', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-forminator/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-forminator.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro',
+                    'mainPlugin' => 'forminator/forminator.php',
+                    'theme' => 'forminator',
+                    'docs' => 'https://www.gsheetconnector.com/docs/forminator-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/forminator-google-sheet-connector'
+                ],
 
 
-  <!-- 3th section-->
-  <h2> Our Other Plugins</h2>
-  <div class="gsheetconnector-addons-list">
-    <?php
-    // Loop through the array and generate HTML
-    foreach ($plugins as $plugin => $data) {
-      $is_main_active = false;
+                'fluentform/fluentform.php' => [
+                    'connector' => 'gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php',
+                    'connector-pro' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
+                    'name' => __('Fluent Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-fluent-forms-gsc.webp',
+                    'text' => __('Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every form entry is instantly added to your selected spreadsheet, helping you manage leads, customer inquiries, and business data without manual export. Streamline your workflow, improve reporting accuracy, and keep all submissions organized with seamless Google Sheets integration.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('Free', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
+                    'downloadLink' => '"https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.1.0.8.zip"',
+                    'buyLink' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
+                    'mainPlugin' => 'fluentform/fluentform.php',
+                    'theme' => '',
+                    'docs' => 'https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/fluent-gsheet-connector'
+                ],
 
-      if (!empty($data['mainPlugin']) && is_array($data['mainPlugin'])) {
-        foreach ($data['mainPlugin'] as $main_plugin) {
-          if (is_plugin_active($main_plugin)) {
-            $is_main_active = true;
-            break; // Stop checking once one is active
-          }
-        }
-      } elseif (!empty($data['mainPlugin']) && is_string($data['mainPlugin'])) {
-        // If `mainPlugin` is a single string, check directly
-        $is_main_active = is_plugin_active($data['mainPlugin']);
-      }
+                'pro-elements/pro-elements.php' => [
+                    'connector' => 'gsheetconnector-for-elementor-forms/gsheetconnector-for-elementor-forms.php',
+                    'connector-pro' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
+                    'name' => __('Elementor Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/elementor-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-elemntor-gsc.webp',
+                    'text' => __('Sync Elementor Forms with Google Sheets instantly. Automatically add new form submissions to your spreadsheet, manage leads efficiently, and simplify reporting with real-time data synchronization.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-elementor-forms/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-elementor-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-elementor-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/elementor-forms-google-sheet-connector-pro',
+                    'mainPlugin' => ['pro-elements/pro-elements.php', 'elementor-pro/elementor-pro.php'],
+                    'theme' => 'elements',
+                    'docs' => 'https://www.gsheetconnector.com/docs/elementor-google-sheet-connector',
+                    'demo' => 'https://demo.gsheetconnector.com/elementor-forms-gsheetconnector-pro'
+                ],
+                'avada/avada.php' => [
+                    'connector' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
+                    'connector-pro' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
+                    'name' => __('Avada Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-avada-gsc.webp',
+                    'text' => __('Connect Avada Forms to Google Sheets and automatically transfer form entries to your spreadsheet. Streamline lead management, automate data collection, and improve business reporting with seamless integration.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
+                    'url' => '',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('Available PRO Version', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => '',
+                    'downloadLink' => '',
+                    'buyLink' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
+                    'mainPlugin' => ['fusion-core/fusion-core.php', 'fusion-builder/fusion-builder.php'],
+                    'theme' => 'Avada',
+                    'docs' => 'https://www.gsheetconnector.com/docs/avada-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/avadaforms-google-sheet-connector-pro'
+                ],
 
-      // Check if the required theme is active
-      $active_theme = wp_get_theme();
-      $active_theme_slug = $active_theme->get_stylesheet(); // Get active theme slug
-      $is_pro_installed = isset($data['pro_plugin_active']) && isset($all_plugins[$data['pro_plugin_active']]);
-      $is_free_installed = isset($data['connector']) && isset($all_plugins[$data['connector']]);
-      $is_pro_active = is_plugin_active($data['pro_plugin_active']);
-      $is_free_active = is_plugin_active($data['connector']);
-      $is_pro_active = is_plugin_active($data['pro_plugin_active']);
-      // Check if the main plugin(main plugin) is active
-      if (!($active_theme_slug === $data['theme'])):
-        if (!$is_main_active): ?>
-          <div class="gsheetconnector-list-item">
-            <div class="addon-item-header">
-              <?php if (('Avada' === $data['theme']) || ('Divi' === $data['theme'])) { ?>
-                <div class="plugin-premium">PRO</div>
-              <?php } else { ?>
-                <div class="plugin-free">Free</div>
-              <?php } ?>
-              <a href="<?php echo esc_url($data['link']); ?>" target="_blank">
-                <img src="<?php echo esc_html($data['img']); ?>" alt="logo">
-              </a>
-              <div class="addon-item-header-meta">
-                <div class="addon-item-meta-title">
-                  <a href="<?php echo esc_url($data['link']); ?>" target="_blank">
-                    <?php echo esc_html($data['name']); ?>
-                  </a>
+                'divi/divi.php' => [
+                    'connector' => '',
+                    'connector-pro' => 'divi-db-gsheetconnector-pro/divi-db-gsheetconnector-pro.php',
+                    'name' => __('Divi Forms Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-divi-gsc.webp',
+                    'text' => __('Integrate Divi Forms with Google Sheets and automatically sync submissions in real-time. Store customer data securely, track inquiries efficiently, and eliminate manual spreadsheet updates.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'divi-db-gsheetconnector-pro/divi-db-gsheetconnector-pro.php',
+                    'url' => '',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('Available PRO Version', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => '',
+                    'downloadLink' => '',
+                    'buyLink' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
+                    'mainPlugin' => '',
+                    'theme' => 'Divi',
+                    'docs' => 'https://www.gsheetconnector.com/docs/divi-forms-google-sheet-connector',
+                    'demo' => 'https://demo.gsheetconnector.com/divi-forms-gsheetconnector-pro'
+                ],
+
+                'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php' => [
+                    'connector' => 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php',
+                    'connector-pro' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
+                    'name' => __('WP Core Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/gsc-wp-core.webp',
+                    'text' => __('Automatically send WordPress core data (like comments or custom submissions) to Google Sheets. Simplify website data tracking, automate record keeping, and centralize important information in one organized spreadsheet.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'button' => (''),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => '',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-core-lite.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
+                    'mainPlugin' => ['formidable/formidable.php', 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php'],
+                    'theme' => '',
+                    'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnector-for-wp-core',
+                    'demo' => ''
+                ],
+
+                'woocommerce/woocommerce.php' => [
+                    'connector' => 'wc-gsheetconnector/wc-gsheetconnector.php',
+                    'connector-pro' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
+                    'name' => __('WooCommerce Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/woocommerce-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-woo-gsc.webp',
+                    'text' => __('Sync WooCommerce orders with Google Sheets automatically. Store order details, customer information, and transaction data in real-time for easy reporting, accounting, and business analysis.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
+                    'url' => 'https://wordpress.org/plugins/wc-gsheetconnector/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/wc-gsheetconnector/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/wc-gsheetconnector.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/woocommerce-google-sheet-connector-pro',
+                    'mainPlugin' => 'woocommerce/woocommerce.php',
+                    'theme' => 'woocommerce',
+                    'docs' => 'https://www.gsheetconnector.com/docs/woocommerce-gsheetconnector',
+                    'demo' => 'https://woogsheets.gsheetconnector.com'
+                ],
+
+                'easy-digital-downloads/easy-digital-downloads.php' => [
+                    'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
+                    'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
+                    'name' => __('Easy Digital Downloads Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/easy-digital-downloads-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/pro-edd-gsc.webp',
+                    'text' => __('Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. Track digital product sales, monitor transactions, and manage customer data effortlessly with real-time spreadsheet integration.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/edd-google-sheet-connector-pro',
+                    'mainPlugin' => ['easy-digital-downloads/easy-digital-downloads.php', 'easy-digital-downloads-pro/easy-digital-downloads.php'],
+                    'theme' => 'easy-digital-downloads',
+                    'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
+                ],
+            ];
+            ?>
+            <div class="gsc-market-header">
+                <div class="extensions-sub-heading"><?php echo esc_html(__('Installed & Active Plugins', 'gsheetconnector-formidable-forms')); ?></div>
+                <div>
+                    <p><?php echo esc_html(__('View and manage all currently installed and active connectors on your site. You can activate, deactivate, or upgrade plugins from here.', 'gsheetconnector-formidable-forms')); ?>
+                    </p>
                 </div>
-                <div class="addon-item-header-meta-excerpt">
-                  <?php echo esc_html($data['text']); ?>
+            </div>
+            <div class="gsheetconnector-addons-list gsc-ext-grid">
+
+                <?php
+                foreach ($plugins as $plugin => $gsfrm_details) {
+                    // =========================
+                    // MAIN PLUGIN CHECK
+                    // =========================
+                    $gsfrm_is_main_installed = false;
+                    $gsfrm_is_main_active    = false;
+                    if (!empty($gsfrm_details['mainPlugin']) && is_array($gsfrm_details['mainPlugin'])) {
+                        foreach ($gsfrm_details['mainPlugin'] as $gsfrm_main_plugin) {
+                            if (isset($gsfrm_all_plugins[$gsfrm_main_plugin])) {
+                                $gsfrm_is_main_installed = true;
+                            }
+                            if (is_plugin_active($gsfrm_main_plugin)) {
+                                $gsfrm_is_main_active = true;
+                                break;
+                            }
+                        }
+                    } elseif (!empty($gsfrm_details['mainPlugin']) && is_string($gsfrm_details['mainPlugin'])) {
+
+                        $gsfrm_is_main_installed = isset($gsfrm_all_plugins[$gsfrm_details['mainPlugin']]);
+
+                        $gsfrm_is_main_active = is_plugin_active($gsfrm_details['mainPlugin']);
+                    }
+
+                    if (!$gsfrm_is_main_active && !empty($gsfrm_details['theme'])) {
+                        $gsfrm_current_theme = wp_get_theme();
+                        if (
+                            $gsfrm_details['theme'] === $gsfrm_current_theme->get_stylesheet()
+                            || $gsfrm_details['theme'] === $gsfrm_current_theme->get_template()
+                        ) {
+                            $gsfrm_is_main_installed = true;
+                            $gsfrm_is_main_active    = true;
+                        }
+                    }
+
+                    $gsfrm_is_pro_installed = !empty($gsfrm_details['pro_plugin_active']) &&
+                        isset($gsfrm_all_plugins[$gsfrm_details['pro_plugin_active']]);
+
+                    $gsfrm_is_pro_active = !empty($gsfrm_details['pro_plugin_active']) &&
+                        is_plugin_active($gsfrm_details['pro_plugin_active']);
+
+                    $gsfrm_is_free_installed = !empty($gsfrm_details['connector']) &&
+                        isset($gsfrm_all_plugins[$gsfrm_details['connector']]);
+
+                    $gsfrm_is_free_active = !empty($gsfrm_details['connector']) &&
+                        is_plugin_active($gsfrm_details['connector']);
+                    if (!$gsfrm_is_main_active) {
+                        continue;
+                    }
+                    if ($gsfrm_is_pro_active) {
+                ?>
+                        <div class="gsheetconnector-list-item gsc-ext-card">
+                            <div class="addon-item-header">
+                                <div class="extension-bg-color-set">
+                                    <div class="gsc-ext-top">
+                                        <a href="<?php echo esc_url($gsfrm_details['link']); ?>" target="_blank">
+                                            <img src="<?php echo esc_url($gsfrm_details['img']); ?>"
+                                                alt="<?php echo esc_attr($gsfrm_details['name']); ?>"
+                                                class="gsc-ext-icon">
+                                        </a>
+                                        <div class="plugin-premium gsc-ext-badge pro-badge">
+                                            <?php esc_html_e('Pro', 'gsheetconnector-formidable-forms'); ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="addon-item-header-meta">
+                                    <div class="addon-item-meta-title">
+                                        <a href="<?php echo esc_url($gsfrm_details['link']); ?>"
+                                            target="_blank"
+                                            class="addon-link">
+                                            <?php echo esc_html($gsfrm_details['name']); ?>
+                                        </a>
+                                    </div>
+                                    <div class="addon-item-header-meta-excerpt">
+                                        <?php echo esc_html($gsfrm_details['text']); ?>
+                                    </div>
+                                    <div class="addon-item-footer">
+                                        <div class="activated gsc-ext-actions">
+                                            <a href="<?php echo esc_url($gsfrm_details['docs']); ?>"
+                                                target="_blank"
+                                                class="addon-link btn btn-default link-hover-white">
+                                                <?php esc_attr_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
+                                            </a>
+                                            <a href="javascript:void(0);"
+                                                class="btn deactivate-btn deactivate-plugin"
+                                                data-download="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>"
+                                                data-plugin="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>">
+                                                <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
+                                            </a>
+
+                                            <span class="loading-sign-deactive mt-25"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php
+                    } elseif ($gsfrm_is_free_active) {
+                    ?>
+                        <div class="gsheetconnector-list-item gsc-ext-card">
+                            <div class="addon-item-header">
+                                <div class="extension-bg-color-set">
+                                    <div class="gsc-ext-top">
+                                        <a href="<?php echo esc_url($gsfrm_details['buyLink']); ?>" target="_blank">
+                                            <img src="<?php echo esc_url($gsfrm_details['img']); ?>"
+                                                alt="<?php echo esc_attr($gsfrm_details['name']); ?>"
+                                                class="gsc-ext-icon">
+                                        </a>
+                                        <div class="plugin-free gsc-ext-badge free-green">
+                                            <?php esc_html_e('Free', 'gsheetconnector-formidable-forms'); ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="addon-item-header-meta">
+                                    <div class="addon-item-meta-title">
+                                        <a href="<?php echo esc_url($gsfrm_details['buyLink']); ?>"
+                                            target="_blank"
+                                            class="addon-link">
+                                            <?php echo esc_html($gsfrm_details['name']); ?>
+                                        </a>
+                                    </div>
+                                    <div class="addon-item-header-meta-excerpt">
+                                        <?php echo esc_html($gsfrm_details['text']); ?>
+                                    </div>
+                                    <div class="activated gsc-ext-actions">
+
+                                        <a href="<?php echo esc_url($gsfrm_details['docs']); ?>"
+                                            target="_blank"
+                                            class="addon-link btn btn-default link-hover-white">
+
+                                            <?php esc_attr_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
+
+                                        </a>
+
+                                        <a href="javascript:void(0);"
+                                            class="btn deactivate-btn deactivate-plugin"
+                                            data-download="<?php echo esc_attr($gsfrm_details['connector']); ?>"
+                                            data-plugin="<?php echo esc_attr($gsfrm_details['connector']); ?>">
+
+                                            <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
+
+                                        </a>
+                                        <span class="loading-sign-deactive mt-25"></span>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                <?php
+                    }
+                }
+                ?>
+            </div>
+            <!-- Second section -->
+            <div class="gsc-market-header">
+                <div class="extensions-sub-heading">
+                    <?php echo esc_html(__('Recommended Plugins', 'gsheetconnector-formidable-forms')); ?>
                 </div>
-              </div>
+                <div>
+                    <p><?php echo esc_html(__('Discover recommended plugins that enhance your workflow and help you get more value from your Google Sheets integration.', 'gsheetconnector-formidable-forms')); ?></p>
+                </div>
             </div>
-            <div class="addon-item-footer">
+            <div class="gsheetconnector-addons-list gsc-ext-grid">
+                <?php
+                $gsfrm_self_plugin = defined('GSCFRMDFORM_VERSION_BASE_NAME')
+                    ? GSCFRMDFORM_VERSION_BASE_NAME
+                    : 'gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php';
+                foreach ($plugins as $plugin => $gsfrm_data):
+                    // Skip this plugin's own card in the "Recommended Plugins" list.
+                    if (
+                        (!empty($gsfrm_data['pro_plugin_active']) && $gsfrm_data['pro_plugin_active'] === $gsfrm_self_plugin)
+                        || (!empty($gsfrm_data['connector-pro']) && $gsfrm_data['connector-pro'] === $gsfrm_self_plugin)
+                        || (!empty($gsfrm_data['connector']) && $gsfrm_data['connector'] === $gsfrm_self_plugin)
+                    ) {
+                        continue;
+                    }
+                    // Don't recommend a connector that is already installed and active.
+                    if (!empty($gsfrm_data['pro_plugin_active']) && is_plugin_active($gsfrm_data['pro_plugin_active'])) {
+                        continue;
+                    }
+                    $gsfrm_is_main_active = false;
+                    if (!empty($gsfrm_data['mainPlugin'])) {
+                        $gsfrm_main_plugins = is_array($gsfrm_data['mainPlugin']) ? $gsfrm_data['mainPlugin'] : [$gsfrm_data['mainPlugin']];
+                        foreach ($gsfrm_main_plugins as $gsfrm_main_plugin) {
+                            if (is_plugin_active($gsfrm_main_plugin)) {
+                                $gsfrm_is_main_active = true;
+                                break;
+                            }
+                        }
+                    }
+                    $gsfrm_active_theme      = wp_get_theme();
+                    $gsfrm_active_theme_slug = $gsfrm_active_theme->get_stylesheet();
+                    $gsfrm_is_theme_match    = ($gsfrm_active_theme_slug === $gsfrm_data['theme']);
+                    $gsfrm_is_pro_installed  = !empty($gsfrm_data['pro_plugin_active']) && isset($gsfrm_all_plugins[$gsfrm_data['pro_plugin_active']]);
+                    $gsfrm_is_pro_active     = !empty($gsfrm_data['pro_plugin_active']) && is_plugin_active($gsfrm_data['pro_plugin_active']);
+                    $gsfrm_is_free_installed = !empty($gsfrm_data['connector']) && isset($gsfrm_all_plugins[$gsfrm_data['connector']]);
+                    $gsfrm_is_free_active    = !empty($gsfrm_data['connector']) && is_plugin_active($gsfrm_data['connector']);
+                    if ($gsfrm_is_pro_active) {
+                        continue;
+                    }
+                    if (!$gsfrm_is_theme_match) {
+                        if (!$gsfrm_is_main_active) continue;
+                        if ($gsfrm_is_free_active && !$gsfrm_is_pro_installed) continue;
 
-              <div class="button-bar">
+                        // Hide card when the Install button would be empty
+                        $gsfrm_will_show_install_btn = !$gsfrm_is_pro_installed
+                            && !($gsfrm_is_free_installed && !$gsfrm_is_free_active);
 
-              </div>
+                        if (
+                            $gsfrm_will_show_install_btn
+                            && trim((string) ($gsfrm_data['button'] ?? '')) === ''
+                        ) {
+                            continue;
+                        }
+                    }
+                ?>
+                    <?php if ($gsfrm_is_theme_match): ?>
+                        <div class="gsheetconnector-list-item gsc-ext-card">
+                            <div class="addon-item-header">
+                                <div class="extension-bg-color-set">
+                                    <div class="gsc-ext-top">
+                                        <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank">
+                                            <img src="<?php echo esc_url($gsfrm_data['img']); ?>" class="gsc-ext-icon"
+                                                alt="<?php echo esc_attr($gsfrm_data['name']); ?>">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="addon-item-header-meta">
+                                    <?php if ($gsfrm_is_pro_active): ?>
+                                        <div class="plugin-premium gsc-ext-badge pro-badge pro-active-badge">
+                                            <?php echo esc_html(__('Pro Active', 'gsheetconnector-formidable-forms')); ?>
+                                        </div>
+                                    <?php else: ?>
+                                        <div class="plugin-premium gsc-ext-badge pro-badge">
+                                            <?php echo esc_html(__('Pro', 'gsheetconnector-formidable-forms')); ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <div class="addon-item-meta-title">
+                                        <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank" class="addon-link">
+                                            <?php echo esc_html($gsfrm_data['name']); ?>
+                                        </a>
+                                    </div>
+                                    <div class="addon-item-header-meta-excerpt">
+                                        <?php echo esc_html($gsfrm_data['text']); ?>
+                                    </div>
+                                    <div class="addon-item-footer">
+                                        <div class="button-bar gsc-ext-actions">
+                                            <?php if (!empty($gsfrm_data['docs'])): ?>
+                                                <a href="<?php echo esc_url($gsfrm_data['docs']); ?>" target="_blank"
+                                                    class="addon-link btn btn-default link-hover-white">
+                                                    <?php esc_html_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
+                                                </a>
+                                            <?php endif; ?>
+                                            <?php if ($gsfrm_is_pro_active): ?>
+                                                <span class="btn activated" tabindex="-1">
+                                                    <?php esc_html_e('Already Active', 'gsheetconnector-formidable-forms'); ?>
+                                                </span>
+                                            <?php elseif ($gsfrm_is_pro_installed): ?>
+                                                <button class="activate-plugin-btn btn activate button-pro"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php elseif ($gsfrm_is_free_installed && !$gsfrm_is_free_active): ?>
+                                                <button class="activate-plugin-btn btn activate button-free"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php elseif (!empty($gsfrm_data['downloadLink'])): ?>
+                                                <button class="install-plugin-btn btn btn-default"
+                                                    data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
+                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                    <?php echo esc_html($gsfrm_data['button']); ?>
+                                                </button>
+                                                <span class="loading-sign-install mt-25"></span>
+                                                <button class="activate-plugin-btn btn activate button-free"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
+                                                    style="display:none;">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php else: ?>
+                                                <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank" class="btn activate">
+                                                    <?php esc_html_e('Get Pro', 'gsheetconnector-formidable-forms'); ?>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <div class="gsheetconnector-list-item gsc-ext-card">
+                            <div class="addon-item-header">
+                                <div class="extension-bg-color-set">
+                                    <div class="gsc-ext-top">
+                                        <a href="<?php echo esc_url($gsfrm_data['url']); ?>" target="_blank">
+                                            <img src="<?php echo esc_url($gsfrm_data['img']); ?>"
+                                                alt="<?php echo esc_attr($gsfrm_data['name']); ?>"
+                                                class="gsc-ext-icon">
+                                        </a>
+                                        <?php if ($gsfrm_is_pro_active): ?>
+                                            <div class="plugin-premium gsc-ext-badge pro-badge pro-active-badge">
+                                                <?php echo esc_html(__('Pro Active', 'gsheetconnector-formidable-forms')); ?>
+                                            </div>
+                                        <?php elseif ($gsfrm_is_pro_installed): ?>
+                                            <div class="plugin-premium gsc-ext-badge pro-badge">
+                                                <?php echo esc_html(__('Pro', 'gsheetconnector-formidable-forms')); ?>
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="plugin-free gsc-ext-badge free-green">
+                                                <?php echo esc_html(__('Free', 'gsheetconnector-formidable-forms')); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                                <div class="addon-item-header-meta">
+                                    <div class="addon-item-meta-title">
+                                        <a href="<?php echo esc_url($gsfrm_data['url']); ?>" target="_blank" class="addon-link">
+                                            <?php echo esc_html($gsfrm_data['name']); ?>
+                                        </a>
+                                    </div>
+                                    <div class="addon-item-header-meta-excerpt">
+                                        <?php echo esc_html($gsfrm_data['text']); ?>
+                                    </div>
+
+                                    <div class="addon-item-footer">
+                                        <div class="button-bar gsc-ext-actions">
+                                            <?php if (!empty($gsfrm_data['docs'])): ?>
+                                                <a href="<?php echo esc_url($gsfrm_data['docs']); ?>" target="_blank"
+                                                    class="addon-link btn btn-default link-hover-white">
+                                                    <?php esc_html_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
+                                                </a>
+                                            <?php endif; ?>
+                                            <?php if ($gsfrm_is_pro_active): ?>
+                                                <span class="btn activated" tabindex="-1">
+                                                    <?php esc_html_e('Already Active', 'gsheetconnector-formidable-forms'); ?>
+                                                </span>
+                                            <?php elseif ($gsfrm_is_pro_installed): ?>
+                                                <button class="activate-plugin-btn btn activate button-pro"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php elseif ($gsfrm_is_free_installed && !$gsfrm_is_free_active): ?>
+                                                <button class="activate-plugin-btn btn activate button-free"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php elseif (!empty($gsfrm_data['downloadLink'])): ?>
+                                                <button class="install-plugin-btn btn btn-default"
+                                                    data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
+                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                    <?php echo esc_html($gsfrm_data['button']); ?>
+                                                </button>
+                                                <span class="loading-sign-install mt-25"></span>
+                                                <button class="activate-plugin-btn btn activate button-free"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
+                                                    style="display:none;">
+                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                </button>
+                                                <span class="loading-sign-active mt-25"></span>
+                                            <?php else: ?>
+                                                <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank" class="btn activate">
+                                                    <?php esc_html_e('Get Pro', 'gsheetconnector-formidable-forms'); ?>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
-          </div>
-        <?php endif;
-      endif;
-    }
+            <!-- 3th section-->
+            <!--NEW-->
+            <div class="gsc-marketplace">
+                <div class="gsc-market-header">
+                    <div>
+                        <div class="extensions-sub-heading"><?php echo esc_html(__('Explore More Plugins', 'gsheetconnector-formidable-forms')); ?></div>
+                        <div>
+                            <p class="mt-15 mb-0"><?php echo esc_html(__('Discover the right connector for your workflow and automate data syncing.', 'gsheetconnector-formidable-forms')); ?>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="gsc-market-tabs d-flex flex-wrap gap-10 pt-15 pb-15 pl-15 pr-15">
 
-    ?>
-  </div>
-  <?php wp_nonce_field('gsformidable_ajax_nonce', 'gsformidable_ajax_nonce'); ?>
+                        <button class="market-tab active fw-600" data-filter="all"><?php echo esc_html(__('All', 'gsheetconnector-formidable-forms')); ?></button>
+                        <button class="market-tab fw-600" data-filter="forms"><?php echo esc_html(__('Forms', 'gsheetconnector-formidable-forms')); ?></button>
+                        <button class="market-tab fw-600" data-filter="builders"><?php echo esc_html(__('Page Builders', 'gsheetconnector-formidable-forms')); ?></button>
+                        <button class="market-tab fw-600" data-filter="shop"><?php echo esc_html(__('eCommerce', 'gsheetconnector-formidable-forms')); ?></button>
+                    </div>
+                </div>
+                <div class="gsheetconnector-addons-list gsc-ext-grid">
+                    <?php foreach ($plugins as $plugin => $gsfrm_data):
+                        $gsfrm_is_main_active = false;
+                        if (!empty($gsfrm_data['mainPlugin'])) {
+                            if (is_array($gsfrm_data['mainPlugin'])) {
+                                foreach ($gsfrm_data['mainPlugin'] as $gsfrm_main_plugin) {
+                                    if (is_plugin_active($gsfrm_main_plugin)) {
+                                        $gsfrm_is_main_active = true;
+                                        break;
+                                    }
+                                }
+                            } elseif (is_string($gsfrm_data['mainPlugin'])) {
+                                $gsfrm_is_main_active = is_plugin_active($gsfrm_data['mainPlugin']);
+                            }
+                        }
 
+                        // Theme-based connectors (Avada / Divi): the active theme is the trigger.
+                        if (!$gsfrm_is_main_active && !empty($gsfrm_data['theme'])) {
+                            $gsfrm_current_theme = wp_get_theme();
+                            if (
+                                $gsfrm_data['theme'] === $gsfrm_current_theme->get_stylesheet()
+                                || $gsfrm_data['theme'] === $gsfrm_current_theme->get_template()
+                            ) {
+                                $gsfrm_is_main_active = true;
+                            }
+                        }
+
+                        $gsfrm_is_free_installed = !empty($gsfrm_data['connector'])
+                            && isset($gsfrm_all_plugins[$gsfrm_data['connector']]);
+
+                        $gsfrm_is_pro_installed  = !empty($gsfrm_data['pro_plugin_active'])
+                            && isset($gsfrm_all_plugins[$gsfrm_data['pro_plugin_active']]);
+                        if ($gsfrm_is_main_active) {
+                            continue;
+                        }
+                        $gsfrm_category = 'forms';
+                        if (in_array($gsfrm_data['theme'], ['Avada', 'Divi', 'elements'], true)) {
+                            $gsfrm_category = 'builders';
+                        } elseif (in_array($gsfrm_data['theme'], ['woocommerce', 'easy-digital-downloads'], true)) {
+                            $gsfrm_category = 'shop';
+                        }
+                    ?>
+                        <div class="gsheetconnector-list-item gsc-ext-card gsc-market-item <?php echo esc_attr($gsfrm_category); ?>">
+                            <div class="extension-bg-color-set">
+                                <div class="gsc-ext-top">
+                                    <a href="<?php echo esc_url($gsfrm_data['link']); ?>" target="_blank">
+                                        <img src="<?php echo esc_url($gsfrm_data['img']); ?>" class="gsc-ext-icon" alt="">
+                                    </a>
+                                    <?php if (!empty($gsfrm_data['freeLink'])): ?>
+                                        <span class="plugin-free gsc-ext-badge free-green"><?php echo esc_html(__('Free', 'gsheetconnector-formidable-forms')); ?></span>
+                                    <?php else: ?>
+                                        <span class="plugin-premium gsc-ext-badge pro-badge"><?php echo esc_html(__('Pro', 'gsheetconnector-formidable-forms')); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            <div class="addon-item-header-meta">
+                                <div class="addon-item-meta-title">
+                                    <a href="<?php echo esc_url($gsfrm_data['link']); ?>"
+                                        target="_blank"
+                                        class="addon-link">
+                                        <?php echo esc_html($gsfrm_data['name']); ?>
+                                    </a>
+                                </div>
+                                <div class="addon-item-header-meta-excerpt">
+                                    <?php echo esc_html($gsfrm_data['text']); ?>
+                                </div>
+                                <div class="addon-item-footer">
+                                    <div class="button-bar gsc-ext-actions">
+                                        <?php
+                                        ?>
+                                        <a href="<?php echo esc_url($gsfrm_data['docs']); ?>" target="_blank"
+                                            class="btn btn-default link-hover-white"><?php echo esc_html(__('View Docs', 'gsheetconnector-formidable-forms')); ?>
+                                        </a>
+                                        <?php
+                                        ?>
+                                        <?php if (!empty($gsfrm_data['demo'])): ?>
+                                            <a href="<?php echo esc_url($gsfrm_data['demo']); ?>" target="_blank"
+                                                class="btn buy text-decoration-none"><?php echo esc_html(__('View Demo', 'gsheetconnector-formidable-forms')); ?>
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <!--NEW-->
+            <?php wp_nonce_field('gs_avada_extensions_nonce', 'gs_avada_extensions_nonce'); ?>
+        </div>
+        <div id="gsfrm-confirm-dective-popup" class="gsfrm-popup-overlay d-none">
+            <div class="gsfrm-popup text-center">
+
+                <div class="gsc-modal-icon">
+                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z" fill="#d97706"></path>
+                    </svg>
+                </div>
+                <div class="gsc-modal-title">
+                    <?php echo esc_html__('Deactivate Plugin', 'gsheetconnector-formidable-forms'); ?>
+                </div>
+
+                <p class="gsc-modal-text">
+                    <?php echo esc_html__('Are you sure you want to deactivate this plugin?', 'gsheetconnector-formidable-forms'); ?>
+                </p>
+                <div class="popup-actions d-flex justify-center gap-10">
+                    <button type="button"
+                        class="btn deactivate-btn"
+                        id="gsfrm-dective-popup-cancel">
+                        <?php echo esc_html__('Cancel', 'gsheetconnector-formidable-forms'); ?>
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-primary"
+                        id="gsfrm-deactive-popup-confirm">
+                        <?php echo esc_html__('Deactivate', 'gsheetconnector-formidable-forms'); ?>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+        <div id="gsfrm-confirm-active-popup" class="gsfrm-popup-overlay d-none">
+            <div class="gsfrm-popup text-center">
+
+                <div class="gsc-modal-icon">
+                    <svg width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.2202 21.25H5.78015C5.14217 21.2775 4.50834 21.1347 3.94373 20.8364C3.37911 20.5381 2.90402 20.095 2.56714 19.5526C2.23026 19.0101 2.04372 18.3877 2.02667 17.7494C2.00963 17.111 2.1627 16.4797 2.47015 15.92L8.69013 5.10999C9.03495 4.54078 9.52077 4.07013 10.1006 3.74347C10.6804 3.41681 11.3346 3.24518 12.0001 3.24518C12.6656 3.24518 13.3199 3.41681 13.8997 3.74347C14.4795 4.07013 14.9654 4.54078 15.3102 5.10999L21.5302 15.92C21.8376 16.4797 21.9907 17.111 21.9736 17.7494C21.9566 18.3877 21.7701 19.0101 21.4332 19.5526C21.0963 20.095 20.6211 20.5381 20.0565 20.8364C19.4919 21.1347 18.8581 21.2775 18.2202 21.25V21.25Z" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M10.8809 17.15C10.8809 17.0021 10.9102 16.8556 10.9671 16.7191C11.024 16.5825 11.1074 16.4586 11.2125 16.3545C11.3175 16.2504 11.4422 16.1681 11.5792 16.1124C11.7163 16.0567 11.8629 16.0287 12.0109 16.03C12.2291 16.034 12.4413 16.1021 12.621 16.226C12.8006 16.3499 12.9398 16.5241 13.0211 16.7266C13.1023 16.9292 13.122 17.1512 13.0778 17.3649C13.0335 17.5786 12.9272 17.7745 12.7722 17.9282C12.6172 18.0818 12.4203 18.1863 12.2062 18.2287C11.9921 18.2711 11.7703 18.2494 11.5685 18.1663C11.3666 18.0833 11.1938 17.9426 11.0715 17.7618C10.9492 17.5811 10.8829 17.3683 10.8809 17.15ZM11.2409 14.42L11.1009 9.20001C11.0876 9.07453 11.1008 8.94766 11.1398 8.82764C11.1787 8.70761 11.2424 8.5971 11.3268 8.5033C11.4112 8.40949 11.5144 8.33449 11.6296 8.28314C11.7449 8.2318 11.8697 8.20526 11.9959 8.20526C12.1221 8.20526 12.2469 8.2318 12.3621 8.28314C12.4774 8.33449 12.5805 8.40949 12.6649 8.5033C12.7493 8.5971 12.8131 8.70761 12.852 8.82764C12.8909 8.94766 12.9042 9.07453 12.8909 9.20001L12.7609 14.42C12.7609 14.6215 12.6808 14.8149 12.5383 14.9574C12.3957 15.0999 12.2024 15.18 12.0009 15.18C11.7993 15.18 11.606 15.0999 11.4635 14.9574C11.321 14.8149 11.2409 14.6215 11.2409 14.42Z" fill="#d97706"></path>
+                    </svg>
+                </div>
+                <div class="popup-actions-active justify-center">
+                    <div class="popup-actions-active-msg mb-20"></div>
+
+                    <button type="button"
+                        class="btn btn-active"
+                        id="gsfrm-popup-active">
+                        <?php echo esc_html__('Close', 'gsheetconnector-formidable-forms'); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<!-- wrap #end -->
