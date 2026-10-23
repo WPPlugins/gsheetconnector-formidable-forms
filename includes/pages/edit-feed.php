@@ -205,7 +205,7 @@ $show_setting   = (!empty($authenticated) && 'valid' === $formidable_per) ? 1 : 
                     <div class="col-6 res-top-20">
                         <div class="form-group field-row mr-10">
                             <label for="edit-sheet-id"><?php esc_html_e('Google Spreadsheet ID', 'gsheetconnector-formidable-forms'); ?>
-                                <span class="tooltip" data-tooltip="<?php echo esc_attr__('Paste the Spreadsheet ID from your Google Sheet URL: https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit', 'gsheetconnector-formidable-forms'); ?>" data-tooltip-pos="right" data-tooltip-length="medium">
+                                <span class="tooltip" data-tooltip="<?php echo esc_attr__('Paste the Spreadsheet ID from your Google Sheet URL: ', 'gsheetconnector-formidable-forms'); ?><?php echo "https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit"; ?>" data-tooltip-pos="right" data-tooltip-length="medium">
                                     <i class="fa-solid fa-circle-question help-icon"></i>
                                 </span>
                             </label>

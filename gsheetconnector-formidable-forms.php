@@ -8,7 +8,7 @@
  * Author URI:   https://www.gsheetconnector.com/
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Version:      2.0.0
+ * Version:      2.1.0
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -66,8 +66,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 		do_action('gscfrmd_fs_loaded');
 	}
 }
-define('GSCFRMDFORM_VERSION_VERSION', '2.0.0');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '2.0.0');
+define('GSCFRMDFORM_VERSION_VERSION', '2.1.0');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '2.1.0');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');

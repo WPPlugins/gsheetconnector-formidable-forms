@@ -1,874 +1,2306 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2026-08-31 12:46+0530\n"
-"PO-Revision-Date: 2026-08-31 12:46+0530\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-13 17:03+0530\n"
+"PO-Revision-Date: 2026-10-21 17:54+0530\n"
+"Last-Translator: POForge <noreply@poforge.com>\n"
+"Language-Team: zh_CN <noreply@poforge.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: gsheetconnector-formidable-forms.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: gsheetconnector-formidable-forms.php:231
-msgid "Get Formidable Pro"
-msgstr "获取 Formidable Pro"
-
-#: gsheetconnector-formidable-forms.php:258
-#: includes/class-formidable-forms-integration.php:96
-msgid "Google Sheets"
-msgstr "Google表格"
-
-#: gsheetconnector-formidable-forms.php:320
 msgid "Settings saved successfully."
 msgstr "设置已成功保存。"
 
-#: gsheetconnector-formidable-forms.php:777
+msgid ""
+"Settings were not saved: Sheet Name, Sheet ID, Tab Name and Tab ID are all "
+"required."
+msgstr "设置未保存：工作表名称、工作表 ID、标签名称和标签 ID 是必填项。"
+
+msgid ""
+"Settings were not saved: the feed storage was not ready. Please reload this page "
+"and try again."
+msgstr "设置未保存：数据源存储尚未准备好。请重新加载此页面并重试。"
+
+msgid "Settings were not saved. Please try again."
+msgstr "设置未保存。请再试一次。"
+
+msgid "Invalid nonce"
+msgstr "无效的 nonce"
+
+msgid "Feed activated."
+msgstr "数据源已激活。"
+
+msgid "Feed deactivated."
+msgstr "数据源已停用。"
+
+msgid "Failed to update status. Please try again."
+msgstr "更新状态失败。请再试一次。"
+
+msgid ""
+"Your Google sign-in session has expired. Please click \"Sign in with Google\" "
+"again."
+msgstr "您的 Google 登录会话已过期。请再次点击“使用 Google 登录”。"
+
+msgid "Missing key."
+msgstr "缺少密钥。"
+
 msgid ""
 "GSheetConnector Add-on requires Formidable Form plugin to be installed and "
 "activated."
-msgstr "GSheetConnector Add-on 需要安装并激活 Formidable Form 插件。"
+msgstr "GSheetConnector 附加组件需要安装并激活 Formidable Form 插件。"
 
-#: gsheetconnector-formidable-forms.php:879
-#: includes/pages/formidable-gs-setting-info.php:70
-msgid "Settings"
-msgstr "設置"
-
-#: gsheetconnector-formidable-forms.php:1045 includes/pages/extensions.php:12
 msgid "GSheetConnector for Formidable Forms"
-msgstr "GSheetConnector 重力形式提要设置"
+msgstr "Formidable Forms 的 GSheetConnector"
 
-#: includes/Action/class-frmformsgsheetconnector.php:31
-#: includes/Action/class-frmformsgsheetconnector.php:191
 msgid "Send Your Forms Data To Google Sheet"
-msgstr "将表单数据发送到 Google 表格"
+msgstr "将您的表单数据发送到 Google 表格"
 
-#: includes/Action/class-frmformsgsheetconnector.php:85
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration) "
-msgstr "使用现有客户端/密钥（自动 Google API 配置）"
+msgstr "使用现有的客户端/密钥（自动配置 Google API）"
 
-#: includes/Action/class-frmformsgsheetconnector.php:87
-msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
-msgstr "使用手动客户端/密钥（使用您的 Google API 配置）"
-
-#: includes/Action/class-frmformsgsheetconnector.php:110
-#: includes/pages/gsc-feed-google-sheet.php:50
 msgid "Authentication Required:"
 msgstr "需要身份验证："
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "You must have to"
-msgstr " 你必须必须 "
+msgstr "您必须"
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid "Authenticate using your Google Account"
 msgstr "使用您的 Google 帐号进行身份验证"
 
-#: includes/Action/class-frmformsgsheetconnector.php:111
 msgid ""
 "along with Google Drive and Google Sheets Permissions in order to enable the "
 "settings for configuration."
-msgstr "以及 Google Drive 和 Google Sheets 权限，以便启用配置设置。"
+msgstr "以及 Google Drive 和 Google Sheets 权限，以启用配置的设置。"
 
-#: includes/Action/class-frmformsgsheetconnector.php:123
-#: includes/pages/edit-feed.php:51
-msgid "Sheet Name"
-msgstr "工作表名称"
-
-#: includes/Action/class-frmformsgsheetconnector.php:131
-#: includes/pages/edit-feed.php:61
-msgid "Sheet ID"
-msgstr "表 ID"
-
-#: includes/Action/class-frmformsgsheetconnector.php:139
-#: includes/pages/edit-feed.php:77
-msgid "Tab Name"
-msgstr "选项卡名称"
-
-#: includes/Action/class-frmformsgsheetconnector.php:147
-#: includes/pages/edit-feed.php:89
-msgid "Tab ID"
-msgstr "标签ID"
-
-#: includes/Action/class-frmformsgsheetconnector.php:163
 msgid "Google Sheets Link"
-msgstr "Google 表格链接"
+msgstr "Google Sheets 链接"
 
-#: includes/Action/class-frmformsgsheetconnector.php:176
 msgid "View Google Sheet"
 msgstr "查看 Google 表格"
 
-#: includes/class-formidable-form-utility.php:87
-msgid "There's something wrong with your code..."
-msgstr "您的代碼有問題..."
+msgid "Google Sheets Integration for Formidable Forms"
+msgstr "Formidable Forms 的 Google Sheets 集成"
 
-#: includes/class-formidable-forms-integration.php:37
-msgid "Formidable Forms - Google Sheet Integration"
-msgstr "强大的表格 - Google 表格集成"
+msgid "Select how Formidable Forms should authenticate with Google Sheets."
+msgstr "选择 Formidable Forms 应如何与 Google Sheets 身份验证。"
 
-#: includes/class-formidable-forms-integration.php:38
 msgid ""
-"Choose your Google API Setting from the dropdown. You can select Use "
-"Existing Client/Secret Key (Auto Google API Configuration) or Use Manual "
-"Client/Secret Key (Use Your Google API Configuration - Pro Version) or Use "
-"Service Account (Recommended- Pro Version) . After saving, the related "
-"integration settings will appear, and you can complete the setup."
+"Sign in with your Google account to connect Formidable Forms with Google Sheets. "
+"Once connected, your data syncs based on your settings. Learn more in the "
+"documentation"
 msgstr ""
-"从下拉菜单中选择 Google API 设置。你可以选择使用现有客户端/秘钥（自动 Google "
-"API 配置）或使用手动客户端/秘钥（使用你的 Google API 配置 - 专业版）或使用服"
-"务账户（建议使用 - 专业版）。保存后，将显示相关的集成设置，然后即可完成设置。"
+"使用您的 Google 帐号登录，将 Formidable Forms 与 Google Sheets 连接。连接后，您的"
+"数据将根据您的设置进行同步。详见文档"
 
-#: includes/class-formidable-forms-integration.php:42
-msgid "Choose Google API Setting"
-msgstr "选择 Google API 设置："
-
-#: includes/class-formidable-forms-integration.php:45
-#: includes/pages/gsc-feed-google-sheet.php:35
-msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
-msgstr "使用现有客户端/密钥（自动 Google API 配置）"
-
-#: includes/class-formidable-forms-integration.php:48
 msgid ""
-"Use Manual Client/Secret Key (Use Your Google API Configuration) (Upgrade To "
-"PRO)"
-msgstr "使用手动客户端/密钥（使用您的 Google API 配置）（升级到专业版）"
-
-#: includes/class-formidable-forms-integration.php:51
-#, fuzzy
-msgid "Use Service Account (Recommended- Pro Version) (Upgrade To PRO)"
-msgstr "使用服务账户（推荐 - 专业版）（升级至专业版）"
-
-#: includes/class-formidable-forms-integration.php:57
-#: includes/class-formidable-forms-integration.php:246
-#: includes/pages/extensions/extensions.php:313
-msgid "Upgrade to PRO"
-msgstr "升级到专业版"
-
-#: includes/class-formidable-forms-integration.php:81
-msgid ""
-"Google Sheet Integration - Use Existing Client/Secret Key (Auto Google API "
-"Configuration)"
-msgstr "Google Sheet 集成 - 使用现有客户端/密钥（自动 Google API 配置）"
-
-#: includes/class-formidable-forms-integration.php:84
-#, fuzzy
-msgid ""
-"Automatic integration allows you to connect Formidable Forms with Google "
-"Sheets using built-in Google API configuration. By authorizing your Google "
-"account, the plugin will handle API setup and authentication automatically, "
-"enabling seamless form data sync. Learn more in the documentation"
+"Authentication failed. Your Google access token may be expired or invalid. Please "
+"deactivate and re-authenticate with the required permissions."
 msgstr ""
-"自动集成功能可让您通过内置的Google API配置将Formidable Forms与Google表格连"
-"接。授权您的Google账户后，插件将自动处理API设置和身份验证，实现表单数据的无缝"
-"同步。更多详情请参阅文档。"
+"身份验证失败。您的 Google 访问令牌可能已过期或无效。请停用并重新进行所需权限的验"
+"证。"
 
-#: includes/class-formidable-forms-integration.php:84
-msgid "click here"
-msgstr "点击这里"
-
-#: includes/class-formidable-forms-integration.php:89
-msgid "Authenticate with your Google account, follow these steps:"
-msgstr "使用您的 Google 帐户进行身份验证，请按照以下步骤操作："
-
-#: includes/class-formidable-forms-integration.php:92
-msgid "Click on the \"Sign In With Google\" button."
-msgstr "点击“使用 Google 登录”按钮。"
-
-#: includes/class-formidable-forms-integration.php:94
-msgid "Grant permissions for the following:"
-msgstr "授予以下权限："
-
-#: includes/class-formidable-forms-integration.php:95
-msgid "Google Drive"
-msgstr "谷歌云盘"
-
-#: includes/class-formidable-forms-integration.php:97
-msgid "* Ensure that you enable the checkbox for each of these services."
-msgstr "* 确保为其中每一项服务启用复选框。"
-
-#: includes/class-formidable-forms-integration.php:99
 msgid ""
-"This will allow the integration to access your Google Drive and Google "
-"Sheets."
-msgstr "这将允许集成访问您的 Google Drive 和 Google 表格。"
-
-#: includes/class-formidable-forms-integration.php:105
-msgid "Google Access Code "
-msgstr "谷歌访问代码"
-
-#: includes/class-formidable-forms-integration.php:108
-msgid "Currently Active"
-msgstr "目前活跃的"
-
-#: includes/class-formidable-forms-integration.php:110
-msgid "Deactivate"
-msgstr "停用"
-
-#: includes/class-formidable-forms-integration.php:121
-msgid "Click on Sign in with Google button"
-msgstr "点击“使用 Google 登录”按钮"
-
-#: includes/class-formidable-forms-integration.php:137
-msgid "Save & Authenticate"
-msgstr "保存并验证"
-
-#: includes/class-formidable-forms-integration.php:147
-msgid ""
-"Something went wrong! It looks like you have not given the permission for "
-"Google Drive and Google Sheets from your Google account. Please Deactivate "
-"Auth and Re-Authenticate with the required permissions."
+"We do not store any of the data from your Google account on our servers - "
+"everything is processed and stored on your server. We take your privacy extremely "
+"seriously and ensure it is never misused."
 msgstr ""
-"出了点问题！您似乎没有从您的 Google 帐户授予 Google Drive 和 Google 表格的权"
-"限。请停用身份验证并使用所需权限重新进行身份验证。"
+"我们不在服务器上存储您 Google 帐号的任何数据 - 所有数据都是在您的服务器上处理和存"
+"储的。我们非常重视您的隐私，并确保决不被滥用。"
 
-#: includes/class-formidable-forms-integration.php:153
-msgid "Also,"
-msgstr "还 ，    "
-
-#: includes/class-formidable-forms-integration.php:155
-#: includes/pages/edit-feed.php:199
-msgid "Click Here"
-msgstr "点击这里"
-
-#: includes/class-formidable-forms-integration.php:156
-msgid ""
-"and check if \"GSheetConnector for WP Contact Forms\" is listed under Third-"
-"party apps with account access; if it is, remove it."
-msgstr ""
-"如果它在具有帐户访问权限的第三方应用程序下显示“GSheetConnector for WP "
-"Contact Forms”，则将其删除。"
-
-#. translators: %s is the connected Google email address.
-#: includes/class-formidable-forms-integration.php:170
-msgid "Connected Email Account"
-msgstr "关联的电子邮件帐户："
-
-#: includes/class-formidable-forms-integration.php:174
-#, php-format
-msgid "%s"
-msgstr "%s"
-
-#: includes/class-formidable-forms-integration.php:183
-msgid ""
-"Something is wrong! Your Auth code may be incorrect or expired. Please "
-"Deactivate and Re-Authenticate with the code."
-msgstr ""
-"出事了！您的授权码可能不正确或已过期。请停用并使用代码重新进行身份验证。"
-
-#: includes/class-formidable-forms-integration.php:194
-msgid ""
-"We do not store any of the data from your Google account on our servers, "
-"everything is processed & stored on your server. We take your privacy "
-"extremely seriously and ensure it is never misused."
-msgstr ""
-"我们不会将您的Google帐户中的任何数据存储在我们的服务器上，所有内容都经过处理"
-"并存储在您的服务器上。我们非常重视您的隐私，并确保它永远不会被滥用。"
-
-#: includes/class-formidable-forms-integration.php:194
 msgid "Learn more."
 msgstr "了解更多。"
 
-#: includes/class-formidable-forms-integration.php:199
-msgid "Debug Log"
-msgstr "调试日志"
-
-#: includes/class-formidable-forms-integration.php:200
-#: includes/pages/gsc-feed-google-sheet.php:164
-msgid "View"
-msgstr "查看"
-
-#: includes/class-formidable-forms-integration.php:201
-#: includes/pages/formidable-forms-integrate-system-info.php:42
-msgid "Clear"
-msgstr "清除"
-
-#: includes/class-formidable-forms-integration.php:222
-msgid "No errors found."
-msgstr "没有发现错误."
-
-#: includes/class-formidable-forms-integration.php:226
-msgid "No log file exists as no errors are generated."
-msgstr "不存在日志文件，因为不会生成任何错误。"
-
-#: includes/class-formidable-forms-integration.php:236
-msgid "Next steps…"
-msgstr "下一步…"
-
-#: includes/class-formidable-forms-integration.php:247
-#, fuzzy
-msgid "Sync Orders, Order wise data and much more..."
-msgstr "同步订单、按订单分类的数据以及更多功能..."
-
-#: includes/class-formidable-forms-integration.php:258
-msgid "Compatibility"
-msgstr "兼容性"
-
-#: includes/class-formidable-forms-integration.php:259
-msgid "Compatibility with Formidable-Forms Third-Party Plugins"
-msgstr "与 Formidable-Forms 第三方插件的兼容性"
-
-#: includes/class-formidable-forms-integration.php:270
-msgid "Multi Languages"
-msgstr "多语言"
-
-#: includes/class-formidable-forms-integration.php:271
-msgid "This plugin supports multi-languages as well"
-msgstr "这个插件也支持多种语言！"
-
-#: includes/class-formidable-forms-integration.php:282
-msgid "Support Wordpress multisites"
-msgstr "支持Wordpress多站点"
-
-#: includes/class-formidable-forms-integration.php:283
 msgid ""
-"With the use of a Multisite, you’ll also have a new level of user-available: "
-"the Super Admin."
-msgstr "通过使用多站点，您还将拥有一个新的用户可用级别：超级管理员。"
+"Connect Formidable Forms to Google Sheets using your own Google Cloud project. "
+"Ideal for advanced users who need full API control, custom OAuth setup, and "
+"independent credential management."
+msgstr ""
+"使用您自己的 Google Cloud 项目将 Formidable Forms 连接到 Google Sheets。适合需要完"
+"全 API 控制、自定义 OAuth 设置和独立凭据管理的高级用户。"
 
-#: includes/class-formidable-forms-integration.php:295
-msgid "Product Support"
-msgstr "产品支持"
-
-#: includes/class-formidable-forms-integration.php:303
-msgid "Online Documentation"
-msgstr "在线文档"
-
-#: includes/class-formidable-forms-integration.php:304
-msgid "Understand all the capabilities of Formidable-Forms GsheetConnector"
-msgstr "了解 Formidable-Forms GsheetConnector 的所有功能"
-
-#: includes/class-formidable-forms-integration.php:313
-msgid "Ticket Support"
-msgstr "购买支持"
-
-#: includes/class-formidable-forms-integration.php:314
-msgid "Direct help from our qualified support team"
-msgstr "官方专业团队为您直接提供帮助"
-
-#: includes/class-formidable-forms-integration.php:323
-msgid "Affiliate Program"
-msgstr "联盟计划"
-
-#: includes/class-formidable-forms-integration.php:324
-msgid "Earn flat 30"
-msgstr "赚取固定 30"
-
-#: includes/class-formidable-forms-integration.php:325
-msgid "on every sale"
-msgstr "在每笔销售中"
-
-#: includes/pages/admin-footer.php:11
-#, php-format
-msgid "Enjoy using %1$s? Check out our reviews or leave your own on %2$s."
-msgstr "喜欢使用 %1$s？查看我们的评论或在%2$s留下您自己的评论。"
-
-#: includes/pages/admin-footer.php:15
-msgid "WordPress.org"
-msgstr "WordPress.org"
-
-#: includes/pages/edit-feed.php:47
-msgid "Edit Feed and Integrate with Google Sheets"
-msgstr "编辑 Feed 并与 Google 表格集成"
-
-#: includes/pages/edit-feed.php:54
 msgid ""
-"Go to your google account and click on Google apps icon and than click "
-"Sheet, Select the name of the appropriate sheet you want to link your "
-"contact form or create new sheet."
-msgstr ""
-"转到您的Google帐户，然后单击Google应用程序图标，然后单击“工作表”，选择要链接"
-"联系表单的相应工作表的名称或创建新工作表。"
+"Authenticate directly with Google using a secure authentication flow without "
+"third-party dependency."
+msgstr "直接与 Google 进行安全的身份验证流进行身份验证，而无需依赖第三方。"
 
-#: includes/pages/edit-feed.php:71
-msgid "you can get sheet id from your sheet URL"
-msgstr "您可以从工作表 URL 获取工作表 ID"
-
-#: includes/pages/edit-feed.php:82
 msgid ""
-"Open your Google Sheet with which you want to link your contact form . You "
-"will notice a tab names at bottom of the screen. Copy the tab name where you "
-"want to have an entry of contact form."
+"Securely connect Formidable Forms to Google Sheets using a Google Cloud Service "
+"Account JSON key. Ideal for automated server-to-server syncing without requiring "
+"manual Google login."
 msgstr ""
-"打开要链接联系表单的 Google 表格。您会注意到屏幕底部的选项卡名称。将选项卡名"
-"称复制到要输入联系人表单的位置。"
+"使用 Google Cloud 服务帐号 JSON 密钥安全地将 Formidable Forms 连接到 Google "
+"Sheets。适合无需手动 Google 登录的自动 server-to-server 同步。"
 
-#: includes/pages/edit-feed.php:94
-msgid "you can get tab id from your sheet URL"
-msgstr "您可以从工作表 URL 获取选项卡 ID"
+msgid "Formidable Forms Google Sheets Error"
+msgstr "Formidable Forms Google Sheets 错误"
 
-#: includes/pages/edit-feed.php:112
-msgid "Sheet URL"
-msgstr "工作表 URL"
+msgid "No logs found."
+msgstr "未找到日志。"
 
-#: includes/pages/edit-feed.php:123
-msgid "Save Changes"
-msgstr "保存更改"
+msgid "JavaScript Error"
+msgstr "JavaScript 错误"
 
-#: includes/pages/edit-feed.php:137
-msgid "Auto Google Sheet Settings "
-msgstr "自动 Google 表格设置 ："
+msgid "No Formidable Forms are connected with Google Sheets."
+msgstr "与 Google Sheets 连接的 Formidable Forms 不存在。"
 
-#: includes/pages/edit-feed.php:138 includes/pages/edit-feed.php:256
-#: includes/pages/edit-feed.php:320 includes/pages/edit-feed.php:407
-#: includes/pages/extensions.php:20 includes/pages/extensions.php:44
-#: includes/pages/extensions.php:69 includes/pages/extensions.php:94
-#: includes/pages/extensions.php:120 includes/pages/extensions.php:144
-#: includes/pages/extensions.php:168 includes/pages/extensions.php:193
-#: includes/pages/extensions.php:228
-#: includes/pages/formidable-general-settings.php:17
-msgid "PRO"
-msgstr "升级到专业版"
+msgid "Feed name already exists in the list, Please enter unique name of feed."
+msgstr "数据源名称已存在于列表中，请输入唯一的数据源名称。"
 
-#: includes/pages/edit-feed.php:144
-msgid "Google Spreadsheet Name"
-msgstr "Google 电子表格名称"
+msgid "Could not create the feed."
+msgstr "无法创建数据源。"
 
-#: includes/pages/edit-feed.php:146 includes/pages/edit-feed.php:165
-msgid "Select"
-msgstr "选择 "
+msgid "Feed not found."
+msgstr "未找到数据源。"
 
-#: includes/pages/edit-feed.php:150
-msgid "Create New"
-msgstr "创建新的"
+msgid "A feed with this name already exists. Please choose another name."
+msgstr "同名的数据源已存在。请选取其他名称。"
 
-#: includes/pages/edit-feed.php:154
+msgid "GSheetConnector Support"
+msgstr "GSheetConnector 支持"
+
 msgid ""
-"Not fetching sheet details to the dropdown than add sheet and tab name "
-"manually."
-msgstr "不获取工作表详细信息到下拉列表，而是手动添加工作表和选项卡名称。"
+"Sync Formidable Forms data with Google Sheets in real-time effortlessly and "
+"accurately."
+msgstr "与 Google Sheets 实时轻松准确地同步 Formidable Forms 数据。"
 
-#: includes/pages/edit-feed.php:163
-msgid "Google Sheet Tab Name"
-msgstr "Google 表格标签页名称"
+msgid "Plugin Feed Pro Settings"
+msgstr "插件数据源专业设置"
 
-#: includes/pages/edit-feed.php:172
 msgid ""
-"Not fetching sheet Tab details to the dropdown than add sheet and tab name "
-"manually."
-msgstr "不将工作表标签详细信息提取到下拉列表中，而是手动添加工作表和标签名称。"
+"Common features shared across every GSheetConnector Pro add-on - built for "
+"reliability, flexibility, and scale."
+msgstr ""
+"所有 GSheetConnector Pro 附加组件共享的常见功能 - 为可靠性、灵活性和可扩展性而构"
+"建。"
 
-#: includes/pages/edit-feed.php:186
-msgid "Create Spreadsheet"
-msgstr "创建新电子表格"
+msgid "Cron Schedule"
+msgstr "Cron 调度"
 
-#: includes/pages/edit-feed.php:201
-msgid " to fetch spreadsheet details."
-msgstr "以获取电子表格详细信息。"
+msgid "Scheduled Cron Sync"
+msgstr "计划的 Cron 同步"
 
-#: includes/pages/edit-feed.php:319
-msgid "Header Management "
-msgstr "标头管理"
-
-#: includes/pages/edit-feed.php:338
-msgid "Freeze First Header Row."
-msgstr "冻结第一个标题行。"
-
-#: includes/pages/edit-feed.php:355 includes/pages/edit-feed.php:391
 msgid ""
-"This feature locks the top row in your selected sheet, providing a "
-"consistent reference point as you scroll through your data."
-msgstr ""
-"此功能可锁定所选工作表中的顶行，从而在您滚动浏览数据时提供一致的参考点。"
+"To start sending form entries to Google Sheets, connect your Google account first."
+msgstr "要开始将表单条目发送到 Google 表格，请首先连接您的 Google 帐户。"
 
-#: includes/pages/edit-feed.php:373
+msgid "Click the Sign in with Google button"
+msgstr "点击使用 Google 登录按钮"
+
+msgid "Grant access to Google Drive & Google Sheets"
+msgstr "授予 Google Drive 和 Google Sheets 访问权限"
+
 msgid ""
-"Apply colors to the entire sheet, distinguishing odd and even rows for "
-"enhanced readability."
-msgstr "将颜色应用于整个工作表，区分奇数行和偶数行，以提高可读性。"
-
-#: includes/pages/edit-feed.php:406
-msgid "Sync Formidable Forms entries to Google Sheet"
-msgstr "同步 - 将 Avada 表单条目同步到 Google 表格"
-
-#: includes/pages/extensions.php:5
-#, fuzzy
-#| msgid "Upgrade to PRO"
-msgid "Upgrade"
-msgstr "升级到专业版"
-
-#: includes/pages/extensions.php:8 includes/pages/extensions.php:57
-#: includes/pages/extensions.php:82 includes/pages/extensions.php:108
-#: includes/pages/extensions.php:132 includes/pages/extensions.php:156
-#: includes/pages/extensions.php:181 includes/pages/extensions.php:216
-#: includes/pages/extensions.php:241 includes/pages/extensions.php:265
-#: includes/pages/extensions.php:288
-msgid "logo"
+"Paste the Spreadsheet ID from your Google Sheet URL: https://docs.google.com/"
+"spreadsheets/d/SPREADSHEET_ID/edit"
 msgstr ""
+"粘贴您的 Google 表格 URL 中的电子表格 ID：https://docs.google.com/spreadsheets/d/"
+"SPREADSHEET_ID/edit"
 
-#: includes/pages/extensions.php:12 includes/pages/extensions.php:36
-#: includes/pages/extensions.php:61 includes/pages/extensions.php:86
-#: includes/pages/extensions.php:112 includes/pages/extensions.php:136
-#: includes/pages/extensions.php:160 includes/pages/extensions.php:185
-#: includes/pages/extensions.php:220 includes/pages/extensions.php:245
-#: includes/pages/extensions.php:269 includes/pages/extensions.php:292
-#, fuzzy
-#| msgid "Learn more."
-msgid "Learn more"
-msgstr "了解更多。"
+msgid "Spreadsheet Download (PRO)"
+msgstr "电子表格下载（专业版）"
 
-#: includes/pages/extensions.php:15
+msgid "Automatic Google Sheet Configuration"
+msgstr "自动 Google 表格配置"
+
+msgid "Select Fields to Sync & Conditional Logic"
+msgstr "选择要同步的字段和条件逻辑"
+
+msgid "Google Sheets Data Sync & Cron Schedule"
+msgstr "Google Sheets 数据同步和 Cron 调度"
+
+msgid "Automatic scheduled re-sync"
+msgstr "自动计划重新同步"
+
+msgid "Recurring, weekly or one-time runs"
+msgstr "重复、每周或一次性运行"
+
+msgid "Set-and-forget background sync"
+msgstr "设置并忘记的后台同步"
+
+msgid "Select Column"
+msgstr "选择列"
+
+msgid " Sync All Submissions"
+msgstr "同步所有提交"
+
+msgid " Sync by Date Range"
+msgstr "按日期范围同步"
+
 msgid ""
-"Formidable Forms, A bridge between your WordPress based Formidable Forms "
-"forms and Google Sheets."
+"Automatically re-sync this feed to Google Sheets on a schedule - every few "
+"minutes, weekly, or once at a chosen date and time."
 msgstr ""
+"按计划自动重新同步此数据源到 Google Sheets - 每几分钟、每周或选择的日期和时间一"
+"次。"
 
-#: includes/pages/extensions.php:23
-#, fuzzy
-#| msgid "Upgrade to PRO"
-msgid "Upgrade Now"
-msgstr "升级到专业版"
+msgid "Automatic Scheduling"
+msgstr "自动调度"
 
-#: includes/pages/extensions.php:36
-#, fuzzy
-#| msgid "GSheetConnector for Formidable Forms"
-msgid "GSheetConnector for Forminator Forms"
-msgstr "GSheetConnector 重力形式提要设置"
+msgid "Not Scheduled"
+msgstr "未调度"
 
-#: includes/pages/extensions.php:39
+msgid "Schedule Recurrence"
+msgstr "调度频率"
+
+msgid "Every week on…"
+msgstr "每周在……"
+
+msgid "One time run at…"
+msgstr "一次性运行在……"
+
+msgid "Every Ten Minutes"
+msgstr "每十分钟"
+
+msgid "Every Thirty Minutes"
+msgstr "每三十分钟"
+
+msgid "Once Daily"
+msgstr "每天一次"
+
+msgid "Twice Daily"
+msgstr "每天两次"
+
+msgid "Every Fifteen Days"
+msgstr "每十五天"
+
+msgid "Sunday"
+msgstr "周日"
+
+msgid "Monday"
+msgstr "周一"
+
+msgid "Tuesday"
+msgstr "周二"
+
+msgid "Wednesday"
+msgstr "周三"
+
+msgid "Thursday"
+msgstr "周四"
+
+msgid "Friday"
+msgstr "周五"
+
+msgid "Saturday"
+msgstr "周六"
+
+msgid "Pick Date"
+msgstr "选择日期"
+
+msgid "Pick Time"
+msgstr "选择时间"
+
+msgid "Pro Active"
+msgstr "积极主动"
+
+msgid "Already Active"
+msgstr "已激活"
+
+msgid "Formidable Forms feeds connected with Google Sheets."
+msgstr "与 Google Sheets 连接的 Formidable Forms 数据源。"
+
+msgid "Plugin name"
+msgstr "插件名称"
+
+msgid "Permalink Structure"
+msgstr "永久链接结构"
+
+msgid "Default Comment Status"
+msgstr "默认评论状态"
+
+msgid "Environment Type"
+msgstr "环境类型"
+
+msgid "Author Website"
+msgstr "作者网站"
+
+msgid "Theme Directory Location"
+msgstr "主题目录位置"
+
+msgid "Network Active Plugins"
+msgstr "网络激活的插件"
+
+msgid "Active Plugins (%d)"
+msgstr "活动插件 (%d)"
+
+msgid "%d seconds"
+msgstr "%d 秒"
+
+msgid "Rich Text Fields Format Settings"
+msgstr "富文本字段格式设置"
+
 msgid ""
-"GSheetConnector for Forminator Forms is an addon plugin, A bridge between "
-"your WordPress based Forminator Forms forms and Google Sheets."
-msgstr ""
+"Choose whether to preserve HTML formatting when importing content from Rich Text "
+"Fields into Google Sheets."
+msgstr "选择是否在将内容从富文本字段导入到 Google Sheets 时保留 HTML 格式。"
 
-#: includes/pages/extensions.php:47 includes/pages/extensions.php:72
-#: includes/pages/extensions.php:98 includes/pages/extensions.php:123
-#: includes/pages/extensions.php:147 includes/pages/extensions.php:171
-#: includes/pages/extensions.php:196 includes/pages/extensions.php:231
-#: includes/pages/extensions.php:303
-msgid "Download"
-msgstr ""
+msgid "Enable HTML Formatting for Rich Text Fields"
+msgstr "为富文本字段启用 HTML 格式"
 
-#: includes/pages/extensions.php:48 includes/pages/extensions.php:73
-#: includes/pages/extensions.php:99 includes/pages/extensions.php:124
-#: includes/pages/extensions.php:148 includes/pages/extensions.php:172
-#: includes/pages/extensions.php:197 includes/pages/extensions.php:232
-#: includes/pages/extensions.php:256 includes/pages/extensions.php:280
-msgid "Buy Now"
-msgstr ""
-
-#: includes/pages/extensions.php:61
-#, fuzzy
-#| msgid "Formidable GSheetConnector"
-msgid "WPForms Google Sheet Connector"
-msgstr "强大的 GSheetConnector"
-
-#: includes/pages/extensions.php:64
 msgid ""
-"WPForms, A bridge between your WordPress based WPForms and Google Sheets. It "
-"helps to record the entries in real-time."
-msgstr ""
+"Preserve HTML formatting in Rich Text Field content when importing data into "
+"Google Sheets."
+msgstr "在将数据导入到 Google Sheets 时，在富文本字段内容中保留 HTML 格式。"
 
-#: includes/pages/extensions.php:86
-#, fuzzy
-#| msgid "Formidable Forms - GSheetConnector"
-msgid "Ninja Forms Google Sheet Connector"
-msgstr "强大的形式 - GSheetConnector"
+msgid "HTML Formatting Guide"
+msgstr "HTML 格式指南"
 
-#: includes/pages/extensions.php:89
 msgid ""
-"Ninja Forms, A bridge between your WordPress based Ninja Forms and Google "
-"Sheets. It helps to record the entries in real-time."
-msgstr ""
+"Enable this option to allow HTML content in Product Description and Short "
+"Description fields."
+msgstr "启用此选项以允许产品描述和简短描述字段中的 HTML 内容。"
 
-#: includes/pages/extensions.php:112
-#, fuzzy
-#| msgid "Formidable Forms - GSheetConnector"
-msgid "Gravity Forms Google Sheet Connector"
-msgstr "强大的形式 - GSheetConnector"
-
-#: includes/pages/extensions.php:115
 msgid ""
-"Gravity Forms Google Sheets Connector Plugin is a Bridge between your "
-"Gravity Forms and Google Sheets."
+"When enabled, HTML tags from the sheet (e.g., &lt;p&gt;, &lt;br&gt;, "
+"&lt;strong&gt;) will be imported as is."
 msgstr ""
+"启用后，工作表中的 HTML 标签（例如，&lt;p&gt;、&lt;br&gt;、&lt;strong&gt;）将原样"
+"导入。"
 
-#: includes/pages/extensions.php:136
-#, fuzzy
-#| msgid "Formidable GSheetConnector"
-msgid "WooCommerce Google Sheet Connector"
-msgstr "强大的 GSheetConnector"
+msgid "Disable this option to import plain text without HTML formatting."
+msgstr "禁用此选项，以便导入不带 HTML 格式的纯文本。"
 
-#: includes/pages/extensions.php:139
+msgid "Use this option only if your sheet contains valid HTML content."
+msgstr "仅在您的工作表包含有效的 HTML 内容时使用此选项。"
+
 msgid ""
-"WooCommerce Google Spreadsheet Addon Plugin to connect with Google Sheets."
+"You're using GSheetConnector for Formidable Forms. To unlock more features "
+"consider "
 msgstr ""
+"您正在使用适用于 Formidable Forms 的 GSheetConnector。要解锁更多功能，请考虑 "
 
-#: includes/pages/extensions.php:160
-#, fuzzy
-#| msgid "Formidable Forms - GSheetConnector"
-msgid "Elementor Forms Google Sheet Connector"
-msgstr "强大的形式 - GSheetConnector"
+msgid "Dismiss this message"
+msgstr "忽略此消息"
 
-#: includes/pages/extensions.php:163
+msgid "Your connection has expired or has not been set up yet."
+msgstr "您的连接已过期或尚未设置。"
+
 msgid ""
-"A bridge between your WordPress based Elementor Forms or Metform Elementor "
-"Builder to Google Sheets."
-msgstr ""
+"Please reauthenticate with your Google account to continue syncing data without "
+"interruptions."
+msgstr "请重新验证您的 Google 帐号，以便继续同步数据而不间断。"
 
-#: includes/pages/extensions.php:185
-#, fuzzy
-#| msgid "Formidable GSheetConnector"
-msgid "CF7 Google Sheets Connector"
-msgstr "强大的 GSheetConnector"
+msgid "Unlock Advance Features of Formidable Forms Pro version 🚀"
+msgstr "解锁 Formidable Forms 专业版的高级功能 🚀"
 
-#: includes/pages/extensions.php:188
+msgid "Documentation"
+msgstr "文档"
+
+msgid "Changelog"
+msgstr "更新日志"
+
+msgid "Dynamic Fields & Advanced Fields"
+msgstr "动态字段和高级字段"
+
+msgid "Upgrad Now"
+msgstr "立即升级"
+
+msgid "Free vs Pro"
+msgstr "免费版与专业版"
+
 msgid ""
-"CF7 Google Sheet Connector is an addon plugin, A bridge between your "
-"WordPress based Contact Form 7 forms and Google Sheets."
-msgstr ""
+"Control who can configure Google Sheets integration inside Contact Formidables "
+"forms."
+msgstr "控制谁可以在 Contact Formidables 表单中配置 Google Sheets 集成。"
 
-#: includes/pages/extensions.php:220
-msgid "Easy Digital Downloads Google Sheet Connector"
-msgstr ""
+msgid "Editor"
+msgstr "编辑"
 
-#: includes/pages/extensions.php:223
+msgid "Contributor"
+msgstr "贡献者"
+
+msgid "Only enabled roles will see the plugin menu or dashboard widget"
+msgstr "只有启用的角色才会看到插件菜单或仪表板小部件"
+
+msgid "Form Permission"
+msgstr "表单权限"
+
+msgid "Control who can configure Google Sheets integration inside Formidable forms."
+msgstr "控制谁可以在 Formidable 表单中配置 Google Sheets 集成。"
+
 msgid ""
-"Easy Digital Downloads Google Sheet Connector sends orders entries to Google "
-"Sheet in a real-time"
-msgstr ""
+"Control which user roles can access Google Sheet settings inside Formidable Forms"
+msgstr "控制哪些用户角色可以访问 Formidable Forms 中的 Google Sheets 设置"
 
-#: includes/pages/extensions.php:245
-#, fuzzy
-#| msgid "Formidable Forms - GSheetConnector"
-msgid "Avada Forms Google Sheet Connector Pro"
-msgstr "强大的形式 - GSheetConnector"
+msgid "Manage access to \"Google Sheet Pro\" tab in Formidable Forms editor"
+msgstr "管理对 Formidable Forms 编辑器中“Google Sheet Pro”选项卡的访问"
 
-#: includes/pages/extensions.php:248
+msgid "Recommended: Allow only Administrators and trusted Editor"
+msgstr "推荐：仅允许管理员和受信任的编辑"
+
 msgid ""
-"Avada Theme Fusion Builder addon, simplifies real-time data transmission "
-"from Avada theme-based forms to Google Sheets with premium features."
-msgstr ""
+"Create, connect, and manage how your form submissions are automatically synced to "
+"Google Sheets in real time."
+msgstr "创建、连接并管理您的表单提交如何实时自动同步到 Google Sheets。"
 
-#: includes/pages/extensions.php:253 includes/pages/extensions.php:277
-#, fuzzy
-#| msgid "Already using PRO version"
-msgid "Available PRO Version"
-msgstr "已在使用 PRO 版本"
+msgid "Create Sheet Sync Feed"
+msgstr "创建电子表格同步数据源"
 
-#: includes/pages/extensions.php:269
-#, fuzzy
-#| msgid "Formidable GSheetConnector"
-msgid "Divi Forms Google Sheet Connector Pro"
-msgstr "强大的 GSheetConnector"
-
-#: includes/pages/extensions.php:272
 msgid ""
-"Divi Forms GSheetConnector, an addon for DIVI Theme/Builder, simplifies real-"
-"time syncing of data from DIVI theme forms to both the database and Google "
-"Sheets."
+"This feed is linked to a GSheetConnector Action on this form's Actions & "
+"Notifications tab. Deleting it will also remove that Action - this cannot be "
+"undone."
 msgstr ""
+"此数据源链接到此表单的操作和通知选项卡上的 GSheetConnector 操作。删除它还将删除该"
+"操作 - 这是不可逆的。"
 
-#: includes/pages/extensions.php:292
-#, fuzzy
-#| msgid "Formidable Forms - GSheetConnector"
-msgid "Caldera Forms Google Sheets Connector"
-msgstr "强大的形式 - GSheetConnector"
+msgid "Form ID :"
+msgstr "表单 ID :"
 
-#: includes/pages/extensions.php:295
+msgid "Feed Name :"
+msgstr "数据源名称 :"
+
+msgid "Form Name :"
+msgstr "表单名称 :"
+
+msgid "Timestamp :"
+msgstr "时间戳 :"
+
+msgid "Actions :"
+msgstr "操作 :"
+
+msgid "Preview form"
+msgstr "预览表单"
+
+msgid "Connected Sheet :"
+msgstr "已连接的电子表格 :"
+
+msgid "Status :"
+msgstr "状态 :"
+
 msgid ""
-"Caldera Forms Closure, No more updates on this plugin Due to Caldera Forms "
-"being sunset/retired on December 31, 2021"
-msgstr ""
+"Only one active feed per form on the free plan - upgrade to PRO to enable more."
+msgstr "每个表单在免费计划中仅允许一个活动的数据源 - 升级到专业版以启用更多。"
 
-#: includes/pages/extensions.php:300
-msgid "Free"
-msgstr ""
-
-#: includes/pages/extensions/extensions.php:287
-#: includes/pages/extensions/extensions.php:413
-#: includes/pages/extensions/extensions.php:427
-msgid "Activate"
-msgstr "启用"
-
-#: includes/pages/extensions/extensions.php:346
-msgid "Already using PRO version"
-msgstr "已在使用 PRO 版本"
-
-#: includes/pages/extensions/extensions.php:408
-msgid "Activated"
+msgid "Active"
 msgstr "激活"
 
-#: includes/pages/formidable-form-dashboard-widget.php:19
-msgid "Formidable Forms connected with Google Sheets"
-msgstr "与 Google 表格关联的强大表单"
+msgid "Inactive"
+msgstr "未激活"
 
-#: includes/pages/formidable-form-dashboard-widget.php:48
-msgid "No Formidable Forms are connected with Google Sheets."
-msgstr "没有强大的表单与 Google 表格相关联。"
+msgid "Prev"
+msgstr "上一个"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:9
-msgid "You do not have permission to access this page."
-msgstr "您没有权限访问此页面。"
+msgid "Next"
+msgstr "下一个"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:16
-msgid "System Info"
-msgstr "系统信息"
+msgid "Are you sure you want to delete this feed?"
+msgstr "您确定要删除此数据源吗？"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:18
-msgid "Copy System Info to Clipboard"
-msgstr "将系统信息复制到剪贴板"
+msgid ""
+"This form already has a feed. To create an additional feed for the same form, "
+"please upgrade to the PRO version."
+msgstr "此表单已经有一个数据源。要为同一表单创建其他数据源，请升级到专业版。"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:31
+msgid ""
+"With PRO, you can create multiple feeds for a form and connect them to different "
+"Google Sheets."
+msgstr ""
+"使用专业版，您可以为一个表单创建多个数据源，并将其连接到不同的 Google Sheets。"
+
+msgid "GSheetConnector For Formidable Forms"
+msgstr "Formidable Forms 的 GSheetConnector"
+
+msgid "https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+
+msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
+msgstr "将您的 Formidable Forms 数据发送到您的 Google Sheets 电子表格。"
+
+msgid "Upgrade to Pro"
+msgstr "升级到 Pro"
+
+msgid "Google Sheets"
+msgstr "Google 表格"
+
+msgid "You do not have permission to perform this action."
+msgstr "您没有权限执行此操作。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "使用手动客户端/密钥（使用您的 Google API 配置）"
+
+msgid "Sheet Name"
+msgstr "表格名称"
+
+msgid "Sheet ID"
+msgstr "表格 ID"
+
+msgid "Tab Name"
+msgstr "标签名称"
+
+msgid "Tab ID"
+msgstr "标签 ID"
+
+msgid "There's something wrong with your code..."
+msgstr "您的代码有问题..."
+
+msgid "Choose Google API Setting"
+msgstr "选择 Google API 设置"
+
+msgid "Existing Client / Secret Key (Auto Setup)"
+msgstr "现有客户端/密钥（自动设置）"
+
+msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "手动客户端/密钥（使用您的 Google API 配置）"
+
+msgid "Service Account (Recommended)"
+msgstr "服务账户（推荐）"
+
+msgid "Google Account Connection"
+msgstr "Google 账户连接"
+
+msgid "Auto Setup"
+msgstr "自动设置"
+
+msgid "click here"
+msgstr "点击这里"
+
+msgid "Authenticate with Your Google Account"
+msgstr "使用您的 Google 帐户进行身份验证"
+
+msgid "Click on the <strong>Sign in with Google</strong> button."
+msgstr "点击 <strong>使用 Google 登录</strong> 按钮。"
+
+msgid "Log in using your Google account."
+msgstr "使用您的 Google 帐户登录。"
+
+msgid "Select the Google account where your Sheets are stored."
+msgstr "选择存储您的表格的 Google 帐户。"
+
+msgid "Grant access to:"
+msgstr "授予访问权限："
+
+msgid "Google Drive"
+msgstr "Google Drive"
+
+msgid "Click <strong>Allow</strong> to finish authorization."
+msgstr "点击 <strong>允许</strong> 完成授权。"
+
+msgid "Save the authentication code if prompted."
+msgstr "如果提示，请保存身份验证代码。"
+
+msgid "This allows the plugin to securely sync your form data with Google Sheets."
+msgstr "这允许插件安全地将您的表单数据与 Google Sheets 同步。"
+
+msgid ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> and <strong>Google "
+"Sheets</strong> permissions were not granted during authentication with Google.</"
+"p>\n"
+"                                            <p class=\"fw-400 text-"
+"dark\"><strong>Refer to Step 4 in the Connection Guide shown alongside.</"
+"strong><br> Then, deactivate the connection and re-authorize it, ensuring both "
+"Google Drive and Google Sheets permissions are enabled.</p>"
+msgstr ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> 和 <strong>Google "
+"Sheets</strong> 权限在与 Google 认证时未被授予。</p>\n"
+"                                            <p class=\"fw-400 text-dark\"><strong>"
+"请参考旁边显示的连接指南中的第 4 步。</strong><br> 然后，停用连接并重新授权，确保"
+"启用 Google Drive 和 Google Sheets 的权限。</p>"
+
+msgid "Connect Your Google Account"
+msgstr "连接您的 Google 帐户"
+
+msgid ""
+"Securely link your Google account to start syncing form entries automatically."
+msgstr "安全地链接您的 Google 帐户以开始自动同步表单条目。"
+
+msgid "Sign in with Google"
+msgstr "使用 Google 登录"
+
+msgid "Client Token"
+msgstr "客户端令牌"
+
+msgid "Save Client Token"
+msgstr "保存客户端令牌"
+
+msgid "Connected Email Account"
+msgstr "已连接的电子邮件账户"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Deactivate"
+msgstr "停用"
+
+msgid "Connection Status & Next Steps"
+msgstr "连接状态与后续步骤"
+
+msgid ""
+"Your Google account has been successfully connected. You are now ready to sync "
+"your form submissions with Google Sheets securely and automatically."
+msgstr ""
+"您的 Google 账户已成功连接。您现在可以安全且自动地将表单提交与 Google Sheets 同"
+"步。"
+
+msgid "Create New Feed"
+msgstr "创建新 Feed"
+
+msgid "Select Google Spreadsheet"
+msgstr "选择 Google 电子表格"
+
+msgid "Add Labels in Sheet Headers Manually"
+msgstr "手动在表格标题中添加标签"
+
+msgid "Enable Fields to Sync"
+msgstr "启用字段同步"
+
+msgid "PRO"
+msgstr "专业版"
+
+msgid "Customize the Headers Appearance"
+msgstr "自定义标题外观"
+
+msgid "Use Sync Settings (Past Entries)"
+msgstr "使用同步设置（过去的条目）"
+
+msgid "Upgrade to unlock"
+msgstr "升级以解锁"
+
+msgid "Connection Guide"
+msgstr "连接指南"
+
+msgid "Step-by-Step"
+msgstr "逐步操作"
+
+msgid ""
+"Follow these steps to connect your Google account and start syncing your form "
+"data with Google Sheets."
+msgstr "按照以下步骤连接您的 Google 账户并开始将表单数据与 Google Sheets 同步。"
+
+msgid "Step-1 Connect Your Google Account"
+msgstr "步骤-1 连接您的 Google 账户"
+
+msgid ""
+"Sign in with your Google account to start the automatic Google Sheets integration."
+msgstr "使用您的 Google 账户登录以开始自动 Google Sheets 集成。"
+
+msgid "Step-2 Choose Google Account"
+msgstr "步骤-2 选择 Google 账户"
+
+msgid "Choose the Google account where your Sheets are stored."
+msgstr "选择存储您的 Sheets 的 Google 账户。"
+
+msgid "check our detailed guideline"
+msgstr "查看我们的详细指南"
+
+msgid "Step-3 Review Access Information"
+msgstr "步骤-3 审核访问信息"
+
+msgid "Google will show what information the plugin can access."
+msgstr "Google 将显示插件可以访问的信息。"
+
+msgid "Step-4 Grant Required Permissions"
+msgstr "步骤-4 授予所需权限"
+
+msgid "Allow required permissions for Google Sheets and Drive access."
+msgstr "允许访问 Google Sheets 和 Drive 的所需权限。"
+
+msgid "Step-5 Save Authentication Code"
+msgstr "步骤-5 保存认证代码"
+
+msgid "Save the authentication code to complete the Google account connection."
+msgstr "保存认证代码以完成 Google 账户连接。"
+
+msgid "Step-6 Integration Completed"
+msgstr "步骤-6 集成完成"
+
+msgid "Your Google account is now successfully connected."
+msgstr "您的 Google 账户现在已成功连接。"
+
+msgid "Manual Google Sheets Integration"
+msgstr "手动 Google Sheets 集成"
+
+msgid "Custom API Credentials"
+msgstr "自定义 API 凭证"
+
+msgid ""
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
+msgstr "使用您自己的 Google Cloud 客户端 ID 和客户端密钥进行完整的认证控制。"
+
+msgid "Secure Authentication"
+msgstr "安全认证"
+
+msgid "Advanced Configuration"
+msgstr "高级配置"
+
+msgid ""
+"Set custom Redirect URIs, manage scopes, and configure API settings based on your "
+"project needs."
+msgstr "设置自定义重定向 URI，管理范围，并根据您的项目需求配置 API 设置。"
+
+msgid "Priority Technical Support"
+msgstr "优先技术支持"
+
+msgid ""
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
+msgstr "从我们的专家团队获取快速帮助，进行设置、故障排除和优化。"
+
+msgid "Upgrade to Unlock"
+msgstr "升级以解锁"
+
+msgid "View Pro Features"
+msgstr "查看专业功能"
+
+msgid "Service Account Google Sheets Integration"
+msgstr "服务账户 Google Sheets 集成"
+
+msgid "Secure JSON Authentication"
+msgstr "安全 JSON 认证"
+
+msgid ""
+"Authenticate using a secure Google Cloud JSON key file for direct and encrypted "
+"communication with Google Sheets."
+msgstr ""
+"使用安全的 Google Cloud JSON 密钥文件进行身份验证，以便与 Google Sheets 进行直接和"
+"加密的通信。"
+
+msgid "No Authentication Login Required"
+msgstr "无需身份验证登录"
+
+msgid ""
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
+msgstr "启用自动后台同步，无需在设置过程中进行 Google 账户登录。"
+
+msgid "Direct Spreadsheet Access"
+msgstr "直接电子表格访问"
+
+msgid ""
+"Share your Google Sheet with the service account email to enable automatic data "
+"transfer."
+msgstr "与服务账户电子邮件共享您的 Google Sheet，以启用自动数据传输。"
+
+msgid "Production-Ready & Reliable"
+msgstr "生产就绪且可靠"
+
+msgid ""
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
+msgstr "为专业和高流量环境中的稳定、不间断同步而构建。"
+
+msgid "Deactivate Integration"
+msgstr "停用集成"
+
+msgid ""
+"Are you sure you want to deactivate Google Sheets integration? This will stop "
+"syncing your form entries."
+msgstr "您确定要停用 Google Sheets 集成吗？这将停止同步您的表单条目。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Error log table not found."
+msgstr "未找到错误日志表。"
+
 msgid "Error Log"
 msgstr "错误日志"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:33
-msgid "If you have"
-msgstr "如果你有"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:35
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
-
-#: includes/pages/formidable-forms-integrate-system-info.php:37
 msgid ""
-"enabled, errors are stored in a log file. Here you can find the last 100 "
-"lines in reversed order so that you or the GSheetConnector support team can "
-"view it easily. The file cannot be edited here."
-msgstr ""
-"启用后，错误将存储在日志文件中。在这里，您可以以相反的顺序找到最后 100 行，以"
-"便您或 GSheetConnector 支持团队可以轻松查看它。无法在此处编辑文件。"
+"Error logs are saved in the database. Please clear them regularly to avoid "
+"increasing the database size."
+msgstr "错误日志已保存在数据库中。请定期清理以避免增加数据库大小。"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:40
-msgid "Copy Error Log to Clipboard"
-msgstr "将系统信息复制到剪贴板"
+msgid "Clear Logs"
+msgstr "清除日志"
 
-#: includes/pages/formidable-forms-integrate-system-info.php:48
-msgid "Copied"
-msgstr "复制"
+msgid "Download CSV"
+msgstr "下载CSV"
 
-#: includes/pages/formidable-gs-setting-info.php:44
-msgid "Formidable GSheetConnector"
-msgstr "强大的 GSheetConnector"
+msgid "Copy Logs"
+msgstr "复制日志"
 
-#: includes/pages/formidable-gs-setting-info.php:45
-msgid "Version :"
+msgid "Copied successfully."
+msgstr "复制成功。"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Error ID"
+msgstr "错误ID"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Message"
+msgstr "消息"
+
+msgid "Details"
+msgstr "详细信息"
+
+msgid "Invalid security token."
+msgstr "无效的安全令牌。"
+
+msgid "Logs are cleared."
+msgstr "日志已清除。"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "Form Name"
+msgstr "表单名称"
+
+msgid "Feed Name"
+msgstr "Feed 名称"
+
+msgid "Sheet URL"
+msgstr "表格 URL"
+
+msgid "Please rate"
+msgstr "请评分"
+
+msgid "on"
+msgstr "开启"
+
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+msgid "to help us spread the word."
+msgstr "以帮助我们传播信息。"
+
+msgid "Version:"
 msgstr "版本："
 
-#: includes/pages/formidable-gs-setting-info.php:59
-msgid "DASHBOARD"
-msgstr "仪表盘"
+msgid "Docs"
+msgstr "文档"
 
-#: includes/pages/formidable-gs-setting-info.php:68
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Support"
+msgstr "支持"
+
+msgid "Auth Required"
+msgstr "需要认证"
+
+msgid "Welcome To GSheetConnector"
+msgstr "欢迎使用 GSheetConnector"
+
+msgid ""
+"GSheetConnector is a powerful automation plugin that syncs WordPress data with "
+"Google Sheets in real time. It supports WooCommerce, Easy Digital Downloads, and "
+"popular form plugins such as Contact Form 7, Gravity Forms, Elementor Forms, "
+"along with 10+ additional WordPress integrations for efficient data management."
+msgstr ""
+"GSheetConnector 是一个强大的自动化插件，可以实时将 WordPress 数据与 Google 表格同"
+"步。它支持 WooCommerce、Easy Digital Downloads 和流行的表单插件，如 Contact Form "
+"7、Gravity Forms、Elementor Forms，以及 10 多个其他 WordPress 集成，以实现高效的数"
+"据管理。"
+
+msgid "Let's Connect"
+msgstr "让我们连接"
+
+msgid "Setup Guide & Troubleshooting"
+msgstr "设置指南与故障排除"
+
+msgid "Getting Started"
+msgstr "开始使用"
+
+msgid "Installation Process"
+msgstr "安装过程"
+
+msgid "Integration with Google (Existing Method)"
+msgstr "与 Google 的集成（现有方法）"
+
+msgid "Plugin Settings"
+msgstr "插件设置"
+
+msgid "Docs & Troubleshooting"
+msgstr "文档与故障排除"
+
+msgid "Licence Management"
+msgstr "许可证管理"
+
+msgid "Renew Subscription"
+msgstr "续订"
+
+msgid "Cancel Subscription"
+msgstr "取消订阅"
+
+msgid "Upgrade Plugin"
+msgstr "升级插件"
+
+msgid "How to Enable Debugging in WordPress"
+msgstr "如何在 WordPress 中启用调试"
+
+msgid "Invalid OAuth2 token"
+msgstr "无效的 OAuth2 令牌"
+
+msgid "Change Date/Time Format and Time Zone in Google Sheets"
+msgstr "在 Google Sheets 中更改日期/时间格式和时区"
+
+msgid "Additional Resources"
+msgstr "附加资源"
+
+msgid "Integration with Google (Manual Method)"
+msgstr "与 Google 的集成（手动方法）"
+
+msgid "Integration with Google (Service Method)"
+msgstr "与 Google 的集成（服务方法）"
+
+msgid "System Status"
+msgstr "系统状态"
+
+msgid "Role Settings"
+msgstr "角色设置"
+
+msgid "Plugins by Category"
+msgstr "按类别划分的插件"
+
+msgid "Find the perfect connector for your WordPress workflow."
+msgstr "为您的 WordPress 工作流程找到完美的连接器。"
+
+msgid "Contact Form Connectors"
+msgstr "联系表单连接器"
+
+msgid "6 plugins available"
+msgstr "可用 6 个插件"
+
+msgid "eCommerce Connectors"
+msgstr "电子商务连接器"
+
+msgid "2 plugins available"
+msgstr "可用 2 个插件"
+
+msgid "Page Builder Forms"
+msgstr "页面构建器表单"
+
+msgid "3 plugins available"
+msgstr "3 个可用插件"
+
+msgid "WP Core Connector"
+msgstr "WP Core Connector"
+
+msgid "1 plugin available"
+msgstr "1 个可用插件"
+
+msgid "Free Plugins"
+msgstr "免费插件"
+
+msgid "12 plugins available"
+msgstr "可用的 12 个插件"
+
+msgid "Need more support? We're here to help."
+msgstr "需要更多支持吗？我们随时为您提供帮助。"
+
+msgid "Submit a Support Ticket"
+msgstr "提交支持票"
+
+msgid "Our fast and friendly support team is always happy to help!"
+msgstr "我们快速友好的支持团队随时乐意提供帮助！"
+
+msgid "Amazing Key Features"
+msgstr "惊人的关键功能"
+
+msgid "Everything You Need to Sync Data"
+msgstr "您所需的一切以同步数据"
+
+msgid "Google Sheets API v4"
+msgstr "Google Sheets API v4"
+
+msgid "One-Click Authentication"
+msgstr "一键认证"
+
+msgid "Authenticated Email Display"
+msgstr "认证邮箱显示"
+
+msgid "Click & Fetch Automation"
+msgstr "点击并获取自动化"
+
+msgid "Create New Spreadsheet"
+msgstr "创建新电子表格"
+
+msgid "Image / PDF Attachment Link"
+msgstr "图片/PDF 附件链接"
+
+msgid "Manual Sheet / Tab Name"
+msgstr "手动表格/标签名称"
+
+msgid "Automated Sheet & Tab"
+msgstr "自动化表格和标签"
+
+msgid "Multiple Feeds to Sheets"
+msgstr "多个 Feed 到 Sheets"
+
+msgid "Drag-and-Drop Column Order"
+msgstr "拖放列顺序"
+
+msgid "Headers On / Off + Rename"
+msgstr "标题开/关 + 重命名"
+
+msgid "Freeze & Color Headers"
+msgstr "冻结和颜色标题"
+
+msgid "Sync Past Entries"
+msgstr "同步过去的条目"
+
+msgid "Role Management"
+msgstr "角色管理"
+
+msgid "Multi-Language Support"
+msgstr "多语言支持"
+
+msgid "Multi-Site Support"
+msgstr "多站点支持"
+
+msgid "Latest WP & PHP Support"
+msgstr "最新的 WP 和 PHP 支持"
+
+msgid "View Full Features"
+msgstr "查看完整功能"
+
+msgid "Form"
+msgstr "表单"
+
+msgid "Processing"
+msgstr "处理中"
+
+msgid "Sheet"
+msgstr "表格"
+
+msgid "Instant"
+msgstr "即时"
+
+msgid "Real-time updates"
+msgstr "实时更新"
+
+msgid "100%"
+msgstr "100%"
+
+msgid "Accuracy"
+msgstr "准确性"
+
+msgid "Flexible"
+msgstr "灵活"
+
+msgid "Custom mapping"
+msgstr "自定义映射"
+
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
+msgstr "使用现有客户端/密钥（自动 Google API 配置）"
+
+msgid "Google Sheets Setup Required"
+msgstr "需要 Google 表格设置"
+
+msgid "Your selected method is:"
+msgstr "您选择的方法是："
+
+msgid "Log in using your Google account"
+msgstr "使用您的 Google 账户登录"
+
+msgid "Select the Google account where your Sheets are stored"
+msgstr "选择存储您的 Sheets 的 Google 账户"
+
+msgid "Save the authentication code if prompted"
+msgstr "如果提示，请保存身份验证代码"
+
+msgid "Go to Integration Setup"
+msgstr "前往集成设置"
+
+msgid "Not Connected"
+msgstr "未连接"
+
+msgid "Back to Feeds List"
+msgstr "返回到数据列表"
+
+msgid "Feed Details"
+msgstr "表单详情"
+
+msgid ""
+"Displays the form and feed information used for Google Sheets synchronization."
+msgstr "显示用于 Google Sheets 同步的表单和馈送信息。"
+
+msgid "Form ID"
+msgstr "表单 ID"
+
+msgid "Timestamp"
+msgstr "时间戳"
+
+msgid "Manual Google Sheets Configuration"
+msgstr "手动 Google Sheets 配置"
+
+msgid "Connect your Google Sheet by entering the required sheet information."
+msgstr "通过输入所需的表格信息连接您的 Google 表格。"
+
+msgid "Google Spreadsheet Name"
+msgstr "Google 电子表格名称"
+
+msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
+msgstr "输入您的 Google 电子表格的确切名称（如 Google 表格中所示）。"
+
+msgid "Please fill out this field"
+msgstr "请填写此字段"
+
+msgid "Google Spreadsheet ID"
+msgstr "Google 电子表格 ID"
+
+msgid "Google Spreadsheet Tab Name"
+msgstr "Google 电子表格选项卡名称"
+
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr "输入您 Google 电子表格底部的确切工作表标签名称（例如，Sheet1）。"
+
+msgid "Google Spreadsheet Tab ID"
+msgstr "Google 电子表格选项卡 ID"
+
+msgid "Get the Tab ID from your sheet URL after gid=."
+msgstr "从您的工作表 URL 中获取 gid= 后的标签 ID。"
+
+msgid "View Spreadsheet"
+msgstr "查看电子表格"
+
+msgid "Save Settings"
+msgstr "保存设置"
+
+msgid "Unlock Advanced Features with Form Feeds"
+msgstr "解锁高级功能与表单供稿"
+
+msgid "FREE users get special upgrade pricing"
+msgstr "免费用户享受特别升级定价"
+
+msgid "Auto fetch Google Sheets list"
+msgstr "自动获取 Google 表格列表"
+
+msgid "Auto detect sheet tabs"
+msgstr "自动检测表格标签"
+
+msgid "One-click configuration"
+msgstr "一键配置"
+
+msgid "Real-time entry sync"
+msgstr "实时条目同步"
+
+msgid "Drag & drop field reordering"
+msgstr "拖放字段重新排序"
+
+msgid "Rename column headers"
+msgstr "重命名列标题"
+
+msgid "Select specific fields to sync"
+msgstr "选择特定字段进行同步"
+
+msgid "Apply rules based on form values"
+msgstr "根据表单值应用规则"
+
+msgid "Sync data only when conditions match"
+msgstr "仅在条件匹配时同步数据"
+
+msgid "Header Settings & Sheet Sorting"
+msgstr "标题设置与表格排序"
+
+msgid "Freeze header row"
+msgstr "冻结标题行"
+
+msgid "Custom font styling"
+msgstr "自定义字体样式"
+
+msgid "Header & row color control"
+msgstr "标题和行颜色控制"
+
+msgid "Sort by any column"
+msgstr "按任意列排序"
+
+msgid "Bulk sync past entries"
+msgstr "批量同步过去的条目"
+
+msgid "Date range sync"
+msgstr "日期范围同步"
+
+msgid "Real-time entry updates"
+msgstr "实时条目更新"
+
+msgid "Automatic Google Sheets Configuration"
+msgstr "自动 Google Sheets 配置"
+
+msgid ""
+"Automatic configure your Google Sheets and start syncing form submissions in real "
+"time."
+msgstr "自动配置您的 Google Sheets，并开始实时同步表单提交。"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Create New"
+msgstr "创建新建"
+
+msgid "Fetch Sheets"
+msgstr "获取表格"
+
+msgid "Spreadsheet Name and URL not showing?"
+msgstr "电子表格名称和 URL 未显示？"
+
+msgid "Click Here"
+msgstr "点击这里"
+
+msgid "to fetch sheets."
+msgstr "以获取表格。"
+
+msgid "Select Fields to Sync"
+msgstr "选择要同步的字段"
+
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if needed."
+msgstr "启用您想要发送到 Google Sheets 的字段，并在需要时重命名列。"
+
+msgid "Field List"
+msgstr "字段列表"
+
+msgid "Submission Info"
+msgstr "提交信息"
+
+msgid "Select All Fields"
+msgstr "选择所有字段"
+
+msgid "Entry ID"
+msgstr "条目 ID"
+
+msgid "Conditional Logic"
+msgstr "条件逻辑"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"字段设置中的启用条件逻辑选项允许您创建规则，根据值动态显示或隐藏提交到 Google 表"
+"格。"
+
+msgid "Process this feed if"
+msgstr "如果处理此数据源"
+
+msgid "Header Settings"
+msgstr "标题设置"
+
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for better "
+"readability and organization."
+msgstr "自定义您的表头和行的外观和行为，以提高可读性和组织性。"
+
+msgid "Header Behavior"
+msgstr "标题行为"
+
+msgid "Freeze Header"
+msgstr "冻结标题"
+
+msgid "Sheet Sorting"
+msgstr "表格排序"
+
+msgid "Sort Column"
+msgstr "排序列"
+
+msgid "Header Style"
+msgstr "标题样式"
+
+msgid "Header Appearance"
+msgstr "标题外观"
+
+msgid "Font Color"
+msgstr "字体颜色"
+
+msgid "Row Style"
+msgstr "行样式"
+
+msgid "Header Background"
+msgstr "标题背景"
+
+msgid "Odd Row Color"
+msgstr "奇数行颜色"
+
+msgid "Even Row Color"
+msgstr "偶数行颜色"
+
+msgid "Row Appearance"
+msgstr "行外观"
+
+msgid "Font Size"
+msgstr "字体大小"
+
+msgid "Google Sheets Data Sync"
+msgstr "Google Sheets 数据同步"
+
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a date "
+"range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+"轻松同步过去的表单提交到您连接的 Google 表格。选择一个日期范围，确保您的电子表格保"
+"持完整和最新。"
+
+msgid "From Date"
+msgstr "开始日期"
+
+msgid "To Date"
+msgstr "结束日期"
+
+msgid "Sync Entries"
+msgstr "同步条目"
+
+msgid "Monthly"
+msgstr "每月"
+
+msgid "About GSheetConnector"
+msgstr "关于 GSheetConnector"
+
+msgid "Built by Experts. Trusted by Thousands."
+msgstr "由专家构建，受到数千人的信任。"
+
+msgid ""
+"Led by experienced developers and powered by a passionate team, GSheetConnector "
+"helps WordPress users automate their workflows with confidence."
+msgstr ""
+"由经验丰富的开发者领导，拥有一支充满热情的团队，GSheetConnector 帮助 WordPress 用"
+"户自信地自动化他们的工作流程。"
+
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you can "
+"spend less time managing data."
+msgstr "我们专注于构建快速、安全、易于使用的工具，让您可以花更少的时间管理数据。"
+
+msgid "WordPress Plugin Founder"
+msgstr "WordPress 插件创始人"
+
+msgid "Product Lead & Visionary"
+msgstr "产品负责人及愿景者"
+
+msgid "Abdullah Kaludi"
+msgstr "阿卜杜拉·卡鲁迪"
+
+msgid "Founder & Lead Developer"
+msgstr "创始人及首席开发者"
+
+msgid "Meet Our Core Team"
+msgstr "认识我们的核心团队"
+
+msgid "Our Mission"
+msgstr "我们的使命"
+
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for every "
+"WordPress user - from beginners to enterprise teams."
+msgstr ""
+"我们的使命是让表单自动化对每个 WordPress 用户来说都简单、安全和可靠——从初学者到企"
+"业团队。"
+
+msgid "Fast & Reliable Data Sync"
+msgstr "快速可靠的数据同步"
+
+msgid "100% Secure Authentication"
+msgstr "100% 安全认证"
+
+msgid "Real-Time Google Sheets Updates"
+msgstr "实时 Google Sheets 更新"
+
+msgid "Easy Setup & Configuration"
+msgstr "简单的设置与配置"
+
+msgid "Dedicated Support Team"
+msgstr "专属支持团队"
+
+msgid "Forms Successfully Synced"
+msgstr "表单成功同步"
+
+msgid "Trusted by Active Users"
+msgstr "受到活跃用户的信任"
+
+msgid "Reliable Uptime"
+msgstr "可靠的正常运行时间"
+
+msgid "Dedicated Support"
+msgstr "专属支持"
+
+msgid "Add-ons & Extensions"
+msgstr "附加组件与扩展"
+
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, manage, and "
+"activate extensions to unlock advanced features."
+msgstr ""
+"通过强大的附加组件扩展您的 Google Sheets 集成。安装、管理和激活扩展以解锁高级功"
+"能。"
+
+msgid "Formidable Forms Google Sheet Connector"
+msgstr "Formidable Forms Google Sheet 连接器"
+
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track "
+"submissions, and simplify data reporting with real-time integration."
+msgstr ""
+"自动将 Formidable 表单条目同步到 Google 表格。管理潜在客户，跟踪提交，并通过实时集"
+"成简化数据报告。"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Free"
+msgstr "免费"
+
+msgid "CF7 Google Sheet Connector"
+msgstr "CF7 Google Sheet 连接器"
+
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data efficiently "
+"without manual export."
+msgstr ""
+"轻松将联系表单 7 连接到 Google 表格，并实时自动同步表单提交。每个条目会立即添加到"
+"您选择的电子表格中，帮助您高效管理潜在客户、咨询和客户数据，无需手动导出。"
+
+msgid "WPForms Google Sheet Connector"
+msgstr "WPForms Google Sheet 连接器"
+
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+"将 WPForms 与 Google 表格集成，自动将表单条目直接发送到您的电子表格中。通过无缝的 "
+"Google 表格集成和实时同步，跟踪潜在客户、管理客户数据并简化报告。"
+
+msgid "Gravity Forms Google Sheet Connector"
+msgstr "Gravity Forms Google Sheet 连接器"
+
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form submissions to "
+"your spreadsheet. Simplify data management, improve workflow automation, and keep "
+"all entries organized in one secure location."
+msgstr ""
+"将 Gravity Forms 连接到 Google 表格，并自动将表单提交推送到您的电子表格中。简化数"
+"据管理，改善工作流程自动化，并将所有条目组织在一个安全的位置。"
+
+msgid "Ninja Forms Google Sheet Connector"
+msgstr "Ninja Forms Google Sheet 连接器"
+
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently with "
+"instant spreadsheet updates and easy reporting."
+msgstr ""
+"通过一键集成自动将 Ninja Forms 提交同步到 Google 表格。捕获潜在客户，监控响应，并"
+"通过即时电子表格更新和简单报告高效管理数据。"
+
+msgid "Forminator Forms Google Sheet Connector"
+msgstr "Forminator Forms Google Sheet 连接器"
+
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form entries "
+"in your spreadsheet. Eliminate manual data entry and ensure accurate, real-time "
+"syncing for better data tracking and analysis."
+msgstr ""
+"将 Forminator 表单与 Google 表格集成，以自动将表单条目存储在您的电子表格中。消除手"
+"动数据输入，确保准确的实时同步，以便更好地跟踪和分析数据。"
+
+msgid "Fluent Forms Google Sheet Connector"
+msgstr "Fluent Forms Google Sheet 连接器"
+
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every "
+"form entry is instantly added to your selected spreadsheet, helping you manage "
+"leads, customer inquiries, and business data without manual export. Streamline "
+"your workflow, improve reporting accuracy, and keep all submissions organized "
+"with seamless Google Sheets integration."
+msgstr ""
+"实时自动将 Fluent Forms 提交同步到 Google Sheets。每个表单条目会立即添加到您选择的"
+"电子表格中，帮助您管理潜在客户、客户咨询和业务数据，无需手动导出。简化您的工作流"
+"程，提高报告准确性，并通过无缝的 Google Sheets 集成保持所有提交的有序。"
+
+msgid "Elementor Forms Google Sheet Connector"
+msgstr "Elementor Forms Google Sheet 连接器"
+
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new form "
+"submissions to your spreadsheet, manage leads efficiently, and simplify reporting "
+"with real-time data synchronization."
+msgstr ""
+"立即将 Elementor 表单与 Google 表格同步。自动将新表单提交添加到您的电子表格中，高"
+"效管理潜在客户，并通过实时数据同步简化报告。"
+
+msgid "Avada Forms Google Sheet Connector"
+msgstr "Avada Forms Google Sheet 连接器"
+
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries to "
+"your spreadsheet. Streamline lead management, automate data collection, and "
+"improve business reporting with seamless integration."
+msgstr ""
+"将 Avada 表单连接到 Google 表格，并自动将表单条目转移到您的电子表格中。简化潜在客"
+"户管理，自动化数据收集，并通过无缝集成改善业务报告。"
+
+msgid "Available PRO Version"
+msgstr "可用的专业版"
+
+msgid "Divi Forms Google Sheet Connector"
+msgstr "Divi Forms Google Sheet 连接器"
+
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions in "
+"real-time. Store customer data securely, track inquiries efficiently, and "
+"eliminate manual spreadsheet updates."
+msgstr ""
+"将 Divi 表单与 Google 表格集成，并实时自动同步提交。安全存储客户数据，高效跟踪查"
+"询，消除手动更新电子表格的工作。"
+
+msgid "WP Core Google Sheet Connector"
+msgstr "WP Core Google Sheet 连接器"
+
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) to "
+"Google Sheets. Simplify website data tracking, automate record keeping, and "
+"centralize important information in one organized spreadsheet."
+msgstr ""
+"自动将 WordPress 核心数据（如评论或自定义提交）发送到 Google 表格。简化网站数据跟"
+"踪，自动化记录保存，并在一个有序的电子表格中集中重要信息。"
+
+msgid "WooCommerce Google Sheet Connector"
+msgstr "WooCommerce Google Sheet 连接器"
+
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order details, "
+"customer information, and transaction data in real-time for easy reporting, "
+"accounting, and business analysis."
+msgstr ""
+"自动将 WooCommerce 订单与 Google 表格同步。实时存储订单详情、客户信息和交易数据，"
+"以便于报告、会计和业务分析。"
+
+msgid "Easy Digital Downloads Google Sheet Connector"
+msgstr "Easy Digital Downloads Google Sheet 连接器"
+
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. "
+"Track digital product sales, monitor transactions, and manage customer data "
+"effortlessly with real-time spreadsheet integration."
+msgstr ""
+"自动将 Easy Digital Downloads (EDD) 订单详情发送到 Google 表格。轻松跟踪数字产品销"
+"售，监控交易，并通过实时电子表格集成管理客户数据。"
+
+msgid "Installed & Active Plugins"
+msgstr "已安装和激活的插件"
+
+msgid ""
+"View and manage all currently installed and active connectors on your site. You "
+"can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+"查看和管理您网站上当前安装和激活的所有连接器。您可以从这里激活、停用或升级插件。"
+
+msgid "Pro"
+msgstr "专业版"
+
+msgid "View Docs"
+msgstr "查看文档"
+
+msgid "Recommended Plugins"
+msgstr "推荐插件"
+
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get more "
+"value from your Google Sheets integration."
+msgstr ""
+"发现推荐的插件，以增强您的工作流程，并帮助您从 Google Sheets 集成中获得更多价值。"
+
+msgid "Activate"
+msgstr "激活"
+
+msgid "Get Pro"
+msgstr "获得专业版"
+
+msgid "Explore More Plugins"
+msgstr "探索更多插件"
+
+msgid "Discover the right connector for your workflow and automate data syncing."
+msgstr "发现适合您工作流程的连接器，并自动同步数据。"
+
+msgid "All"
+msgstr "所有"
+
+msgid "Forms"
+msgstr "表单"
+
+msgid "Page Builders"
+msgstr "页面构建器"
+
+msgid "eCommerce"
+msgstr "电子商务"
+
+msgid "View Demo"
+msgstr "查看演示"
+
+msgid "Deactivate Plugin"
+msgstr "停用插件"
+
+msgid "Are you sure you want to deactivate this plugin?"
+msgstr "您确定要停用此插件吗？"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Unlock Beta Version Control"
+msgstr "解锁 Beta 版本控制"
+
+msgid "Test upcoming features before official release"
+msgstr "在正式发布之前测试即将推出的功能"
+
+msgid "Early Access"
+msgstr "提前访问"
+
+msgid "Get updates before public release"
+msgstr "在公开发布之前获取更新"
+
+msgid "Test new features in advance"
+msgstr "提前测试新功能"
+
+msgid "Try improvements early"
+msgstr "提前尝试改进"
+
+msgid "Stay ahead with new changes"
+msgstr "跟上新变化"
+
+msgid "Testing Purpose"
+msgstr "测试目的"
+
+msgid "Features may still be under testing"
+msgstr "功能可能仍在测试中"
+
+msgid "Some options may change later"
+msgstr "某些选项可能稍后会更改"
+
+msgid "Minor issues may occur"
+msgstr "可能会出现小问题"
+
+msgid "Used for feedback and improvements"
+msgstr "用于反馈和改进"
+
+msgid "Safety Notice"
+msgstr "安全通知"
+
+msgid "Recommended for staging sites"
+msgstr "推荐用于暂存网站"
+
+msgid "Avoid enabling on live websites"
+msgstr "避免在实时网站上启用"
+
+msgid "Take backup before testing"
+msgstr "测试前请备份"
+
+msgid "Disable anytime if needed"
+msgstr "如有需要，随时禁用"
+
+msgid "Update Control"
+msgstr "更新控制"
+
+msgid "Receive beta notifications"
+msgstr "接收测试版通知"
+
+msgid "Updates are not installed automatically"
+msgstr "更新不会自动安装"
+
+msgid "You control when to update"
+msgstr "您可以控制何时更新"
+
+msgid "Switch on/off anytime"
+msgstr "随时切换开/关"
+
+msgid "Beta Program Access"
+msgstr "Beta 程序访问"
+
+msgid ""
+"Get early access to upcoming features and improvements before they are officially "
+"released. Beta versions may include experimental updates and should be used for "
+"testing purposes only."
+msgstr ""
+"在即将发布的功能和改进正式发布之前，提前获取访问权限。Beta 版本可能包含实验性更"
+"新，仅应用于测试目的。"
+
+msgid "Enable Beta Updates"
+msgstr "启用 Beta 更新"
+
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be installed "
+"automatically."
+msgstr "接收通知并访问 Beta 版本。更新将不会自动安装。"
+
+msgid "Beta Usage Notice"
+msgstr "测试版使用通知"
+
+msgid "Beta versions may include unfinished or experimental features"
+msgstr "测试版可能包含未完成或实验性的功能"
+
+msgid "Some features may change or be removed in future updates"
+msgstr "某些功能可能会在未来的更新中更改或删除"
+
+msgid "Minor bugs or performance issues may occur"
+msgstr "可能会出现小错误或性能问题"
+
+msgid "We recommend enabling beta only on test or staging sites"
+msgstr "我们建议仅在测试或暂存网站上启用测试版"
+
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live production "
+"websites without proper backups."
+msgstr "测试版旨在用于测试目的。请勿在没有适当备份的情况下启用在生产网站上。"
+
+msgid "You do not have permission to access this page."
+msgstr "您没有权限访问此页面。"
+
+msgid "System Information"
+msgstr "系统信息"
+
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support."
+msgstr ""
+"查看有关您的插件、服务器和 WordPress 设置的详细信息，以便进行故障排除和支持。"
+
+msgid "Copy System Info"
+msgstr "复制系统信息"
+
+msgid "GSheetConnector"
+msgstr "GSheetConnector"
+
+msgid "Plugin Version"
+msgstr "插件版本"
+
+msgid "Plugin Subscription Plan"
+msgstr "插件订阅计划"
+
+msgid "Integration Method"
+msgstr "集成方式"
+
+msgid "Google Drive Permission"
+msgstr "Google Drive 权限"
+
+msgid "Google Sheet Permission"
+msgstr "Google Sheet 权限"
+
+msgid "WordPress Info"
+msgstr "WordPress 信息"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Site Language"
+msgstr "站点语言"
+
+msgid "Debug Mode"
+msgstr "调试模式"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Home URL"
+msgstr "主页 URL"
+
+msgid "Site URL"
+msgstr "站点 URL"
+
+msgid "Is this site using HTTPS?"
+msgstr "该站点是否使用 HTTPS？"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Is this a multisite?"
+msgstr "这是一个多站点吗？"
+
+msgid "Can anyone register on this site?"
+msgstr "任何人都可以在此站点注册吗？"
+
+msgid "Is this site discouraging search engines?"
+msgstr "该站点是否阻止搜索引擎？"
+
+msgid "User Count"
+msgstr "用户数量"
+
+msgid "Communication with WordPress.org"
+msgstr "与 WordPress.org 的通信"
+
+msgid "Active Theme"
+msgstr "活动主题"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Server"
+msgstr "服务器"
+
+msgid ""
+"The options shown below relate to your server setup. If changes are required, you "
+"may need your web host's assistance."
+msgstr ""
+"下面显示的选项与您的服务器设置有关。如果需要更改，您可能需要网络托管提供商的协助。"
+
+msgid "Server Architecture"
+msgstr "服务器架构"
+
+msgid "Web Server"
+msgstr "网络服务器"
+
+msgid "PHP Version"
+msgstr "PHP 版本"
+
+msgid "PHP SAPI"
+msgstr "PHP SAPI"
+
+msgid "PHP Max Input Variables"
+msgstr "PHP 最大输入变量"
+
+msgid "PHP Time Limit"
+msgstr "PHP 时间限制"
+
+msgid "PHP Memory Limit"
+msgstr "PHP 内存限制"
+
+msgid "Max Input Time"
+msgstr "最大输入时间"
+
+msgid "Upload Max Filesize"
+msgstr "上传最大文件大小"
+
+msgid "PHP Post Max Size"
+msgstr "PHP POST 最大大小"
+
+msgid "cURL Version"
+msgstr "cURL 版本"
+
+msgid "Not Installed"
+msgstr "未安装"
+
+msgid "Is SUHOSIN Installed?"
+msgstr "是否安装了 SUHOSIN？"
+
+msgid "Is the Imagick Library Available?"
+msgstr "Imagick 库是否可用？"
+
+msgid "Are Pretty Permalinks Supported?"
+msgstr "是否支持美化永久链接？"
+
+msgid ".htaccess Rules"
+msgstr ".htaccess 规则"
+
+msgid "Writable"
+msgstr "可写"
+
+msgid "Non Writable"
+msgstr "不可写"
+
+msgid "Current Time"
+msgstr "当前时间"
+
+msgid "Current UTC Time"
+msgstr "当前 UTC 时间"
+
+msgid "Current Server Time"
+msgstr "当前服务器时间"
+
+msgid "Database"
+msgstr "数据库"
+
+msgid "Extension"
+msgstr "扩展"
+
+msgid "Server Version"
+msgstr "服务器版本"
+
+msgid "Client Version"
+msgstr "客户端版本"
+
+msgid "Database Username"
+msgstr "数据库用户名"
+
+msgid "Database Host"
+msgstr "数据库主机"
+
+msgid "Database Name"
+msgstr "数据库名称"
+
+msgid "Table Prefix"
+msgstr "表前缀"
+
+msgid "Database Charset"
+msgstr "数据库字符集"
+
+msgid "Database Collation"
+msgstr "数据库排序规则"
+
+msgid "Max Allowed Packet Size"
+msgstr "最大允许数据包大小"
+
+msgid "Max Connections Number"
+msgstr "最大连接数"
+
+msgid "WordPress Constants"
+msgstr "WordPress 常量"
+
+msgid "Filesystem Permission"
+msgstr "文件系统权限"
+
+msgid ""
+"Shows whether WordPress is able to write to the directories it needs access to."
+msgstr "显示 WordPress 是否能够写入所需访问的目录。"
+
+msgid "The main WordPress directory"
+msgstr "主 WordPress 目录"
+
+msgid "Not Writable"
+msgstr "不可写"
+
+msgid "The wp-content directory"
+msgstr "wp-content 目录"
+
+msgid "The uploads directory"
+msgstr "上传目录"
+
+msgid "The plugins directory"
+msgstr "插件目录"
+
+msgid "The themes directory"
+msgstr "主题目录"
+
+msgid "Debug Log"
+msgstr "调试日志"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "File"
+msgstr "文件"
+
+msgid "No error logs found."
+msgstr "未找到错误日志。"
+
+msgid "Plugin Preferences"
+msgstr "插件偏好设置"
+
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is uninstalled."
+msgstr "管理插件卸载时设置和数据的处理方式。"
+
+msgid "Delete Plugin Data on Uninstall"
+msgstr "卸载时删除插件数据"
+
+msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
+msgstr "删除插件时移除所有插件数据（选项、元数据）。"
+
+msgid "Uninstall Data Notice"
+msgstr "卸载数据通知"
+
+msgid "Enable this option only if you want a complete cleanup"
+msgstr "仅在您希望进行完全清理时启用此选项"
+
+msgid "All plugin settings and data will be permanently removed"
+msgstr "所有插件设置和数据将被永久删除"
+
+msgid "Incorrect settings can delete all sensitive form and user data"
+msgstr "不正确的设置可能会删除所有敏感表单和用户数据"
+
+msgid "Plugin preferences updated successfully."
+msgstr "插件首选项已成功更新。"
+
+msgid "Confirm Data Deletion"
+msgstr "确认数据删除"
+
+msgid ""
+"Enabling this option will permanently delete all plugin data, including settings "
+"and integrations, when the plugin is uninstalled."
+msgstr "启用此选项将在卸载插件时永久删除所有插件数据，包括设置和集成。"
+
+msgid ""
+"If you plan to upgrade from Free to Pro, you may lose your existing configuration "
+"data."
+msgstr "如果您计划从免费版升级到专业版，您可能会丢失现有的配置数据。"
+
+msgid "Proceed only if you want a complete cleanup. This action cannot be undone."
+msgstr "仅在您想要完全清理时继续。此操作无法撤销。"
+
+msgid "Enable Deletion"
+msgstr "启用删除"
+
+msgid "Dashboard"
+msgstr "仪表板"
+
 msgid "Integration"
 msgstr "集成"
 
-#: includes/pages/formidable-gs-setting-info.php:69
 msgid "Form Feeds"
-msgstr "换页"
+msgstr "表单数据"
 
-#: includes/pages/formidable-gs-setting-info.php:71
 msgid "Extensions"
 msgstr "扩展"
 
-#: includes/pages/gsc-feed-google-sheet.php:48
-msgid "Make Sure, your selected Method is:"
-msgstr "确保您选择的 Method （方法） 为："
+msgid "Existing"
+msgstr "现有"
 
-#: includes/pages/gsc-feed-google-sheet.php:51
+msgid "upgrading to Pro"
+msgstr "升级到专业版"
+
+msgid "Authenticate Now"
+msgstr "立即验证"
+
+msgid "Learn How"
+msgstr "了解如何"
+
+msgid "Enjoying the Plugin?"
+msgstr "您喜欢这个插件吗？"
+
 msgid ""
-"You must have to <a href=\"admin.php?page=formidable-form-google-sheet-"
-"config&tab=integration\" target=\"_blank\">Authenticate using your Google "
-"Account</a> along with Google Drive and Google Sheets Permissions in order "
-"to enable the settings for configuration."
-msgstr ""
-"您必须 <a href=\"admin.php?page=formidable-form-google-sheet-"
-"config&tab=integration\" target=\"_blank\">使用您的 Google 帐户</a> 以及 "
-"Google Drive 和 Google 表格权限进行身份验证，才能启用配置设置。"
+"If you are enjoying the plugin, please consider leaving a 5-star review. Your "
+"support helps us improve and grow."
+msgstr "如果您喜欢这个插件，请考虑留下 5 星评价。您的支持帮助我们改进和成长。"
 
-#: includes/pages/gsc-feed-google-sheet.php:157
+msgid "Ok, you deserve it!"
+msgstr "好的，您值得拥有！"
+
+msgid "I already did"
+msgstr "我已经做了"
+
+msgid "I need help"
+msgstr "我需要帮助"
+
+msgid "Maybe Later"
+msgstr "也许稍后"
+
+msgid ""
+"Use advanced features like Manual Authentication and automatic field mapping, no "
+"need to create columns in Google Sheets manually."
+msgstr "使用手动身份验证和自动字段映射等高级功能，无需手动在 Google 表格中创建列。"
+
+msgid ""
+"Choose only the fields you need with simple toggles, use advanced tags, sync past "
+"form entries, and get priority support."
+msgstr ""
+"仅选择您需要的字段，使用简单的切换，使用高级标签，同步过去的表单条目，并获得优先支"
+"持。"
+
+msgid "View License Types"
+msgstr "查看许可证类型"
+
+msgid "Compare Features"
+msgstr "比较功能"
+
+msgid "Enhance Your Setup"
+msgstr "增强您的设置"
+
+msgid "Extend your workflow with our add-ons."
+msgstr "通过我们的附加组件扩展您的工作流程。"
+
+msgid "Discover tools that integrate seamlessly and help you get more done."
+msgstr "发现无缝集成的工具，帮助您完成更多工作。"
+
+msgid "Explore Add-ons"
+msgstr "探索附加组件"
+
+msgid "View Details"
+msgstr "查看详情"
+
+msgid "Google Sheet"
+msgstr "Google 表格"
+
+msgid "Advanced Tools for Easy Spreadsheet Control"
+msgstr "用于轻松控制电子表格的高级工具"
+
+msgid ""
+"Improve your sheet management with smart automation and flexible customization "
+"features."
+msgstr "通过智能自动化和灵活的自定义功能改善您的表格管理。"
+
+msgid "Manually Adding Sheet Name & Tab Name"
+msgstr "手动添加 Sheet 名称和标签名称"
+
+msgid "Automated Sheet Name & Tab Name"
+msgstr "自动化 Sheet 名称和标签名称"
+
+msgid "Send Missed Entries to GSheet"
+msgstr "将未处理的条目发送到 GSheet"
+
+msgid "Custom Ordering"
+msgstr "自定义排序"
+
+msgid "Enable/Disable Sheet Headers"
+msgstr "启用/禁用表头"
+
+msgid "Quick Configuration"
+msgstr "快速配置"
+
+msgid "Excellent Priority Customer Support"
+msgstr "优秀的优先客户支持"
+
+msgid "Comprehensive Documentation"
+msgstr "全面的文档"
+
+msgid "Unlock Role-Based Access Control"
+msgstr "解锁基于角色的访问控制"
+
+msgid "Advanced options are available in PRO"
+msgstr "高级选项在 PRO 中可用"
+
+msgid "Role Permissions"
+msgstr "角色权限"
+
+msgid "Allow specific WordPress roles"
+msgstr "允许特定的 WordPress 角色"
+
+msgid "Enable/disable integration access"
+msgstr "启用/禁用集成访问"
+
+msgid "Control form feed visibility"
+msgstr "控制表单提交可见性"
+
+msgid "Restrict settings management"
+msgstr "限制设置管理"
+
+msgid "Security Control"
+msgstr "安全控制"
+
+msgid "Prevent unauthorized changes"
+msgstr "防止未经授权的更改"
+
+msgid "Secure Google Sheet credentials"
+msgstr "保护 Google Sheet 凭据"
+
+msgid "Role-based configuration control"
+msgstr "基于角色的配置控制"
+
+msgid "Protect integration settings"
+msgstr "保护集成设置"
+
+msgid "Management Benefits"
+msgstr "管理优势"
+
+msgid "Grant access to trusted editors"
+msgstr "授予受信任的编辑者访问权限"
+
+msgid "Hide settings from subscribers"
+msgstr "隐藏订阅者的设置"
+
+msgid "Team-based permission structure"
+msgstr "基于团队的权限结构"
+
+msgid "Improved dashboard security"
+msgstr "改进的仪表板安全性"
+
+msgid "Audit & Monitoring"
+msgstr "审计与监控"
+
+msgid "Track role-based changes"
+msgstr "跟踪基于角色的更改"
+
+msgid "Monitor integration access"
+msgstr "监控集成访问"
+
+msgid "Review permission updates"
+msgstr "审核权限更新"
+
+msgid "Maintain admin accountability"
+msgstr "维护管理员责任"
+
+msgid "Access Management"
+msgstr "访问管理"
+
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr "控制哪些用户角色可以访问和管理您的表单的 Google Sheets 集成。"
+
+msgid "Plugin Access Control"
+msgstr "插件访问控制"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "Permission Guidelines"
+msgstr "权限指南"
+
+msgid "Control which user roles can access the GSheetConnector plugin"
+msgstr "控制哪些用户角色可以访问 GSheetConnector 插件"
+
+msgid "Allow selected users to manage Google Sheets integration settings"
+msgstr "允许选定用户管理 Google Sheets 集成设置"
+
+msgid "Restrict access to sensitive features like feeds, logs, and configurations"
+msgstr "限制对源、日志和配置等敏感功能的访问"
+
+msgid "Recommended: Allow only Administrators and trusted Editors"
+msgstr "推荐：仅允许管理员和可信的编辑者"
+
+msgid "Allow users to configure sheet connections in individual forms"
+msgstr "允许用户在各个表单中配置表连接"
+
+msgid "Prevent unauthorized users from modifying form integrations"
+msgstr "防止未经授权的用户修改表单集成"
+
+msgid "General Settings"
+msgstr "常规设置"
+
+msgid "Version Control"
+msgstr "版本控制"
+
+msgid "Sheet Sync Feeds"
+msgstr "表格同步数据"
+
+msgid "+ Add Form Feed"
+msgstr "+ 添加表单数据"
+
+msgid "- Close Form Feed"
+msgstr "- 关闭表单数据"
+
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions with "
+"Google Sheets in real time."
+msgstr "选择一个表单并为您的数据命名，以开始实时将表单提交与 Google Sheets 同步。"
+
+msgid "Select Form"
+msgstr "选择表单"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Connected Sheet"
+msgstr "已连接的表格"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Are you sure you want to delete this feed? This action cannot be undone."
+msgstr "你确定要删除此源吗？此操作无法撤销。"
+
 msgid "Edit"
 msgstr "编辑"
 
-#: includes/pages/gsc-feed-google-sheet.php:161
 msgid "Delete"
 msgstr "删除"
 
-#: includes/pages/gsc-feed-google-sheet.php:182
-msgid "No Page Add"
-msgstr "无页面添加"
+msgid "View spreadsheet"
+msgstr "查看电子表格"
 
-#: includes/pages/pro-popup.php:9
-#, fuzzy
-#| msgid "GSheetConnector for Formidable Forms"
-msgid "GSheetConnector for Formidable PRO Features"
-msgstr "GSheetConnector 重力形式提要设置"
+msgid "No spreadsheet connected"
+msgstr "没有连接的电子表格"
 
-#: includes/pages/pro-popup.php:10
-msgid ""
-"This features is available in the PRO version of the plugin. To "
-"<strong>Enable the options Upgrade to the PRO</strong> version to unlock all "
-"these awesome features."
-msgstr ""
+msgid "Delete Feed"
+msgstr "删除源"
 
-#: includes/pages/pro-popup.php:12
-#, fuzzy
-#| msgid "Upgrade to PRO"
-msgid "Upgrade To PRO"
-msgstr "升级到专业版"
+msgid "display"
+msgstr "显示"
 
-#: includes/pages/pro-popup.php:16
-msgid ""
-"Bonus: GSheetConnector for Formidable Lite users will get <strong>Special "
-"Discounts</strong> for unlimited site licence, automatically applied at "
-"checkout."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "GSheetConnector For Formidable Forms"
-msgstr "GSheetConnector 重力形式提要设置"
-
-#. Plugin URI of the plugin/theme
-#, fuzzy
-msgid ""
-"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
-msgstr ""
-"https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
-
-#. Description of the plugin/theme
-msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
-msgstr "将您的 Ninja 表单数据发送到 Google 表格电子表格。"
-
-#. Author of the plugin/theme
-msgid "GSheetConnector"
-msgstr "GSheet连接器"
-
-#. Author URI of the plugin/theme
 msgid "https://www.gsheetconnector.com/"
 msgstr "https://www.gsheetconnector.com/"
-
-#~ msgid ""
-#~ "On deactivation, all your data saved with authentication will be removed "
-#~ "and you need to reauthenticate with your google account and configure "
-#~ "sheet name and tab."
-#~ msgstr ""
-#~ "停用后，使用身份验证保存的所有数据都将被删除，您需要使用您的 Google 帐户重"
-#~ "新进行身份验证并配置工作表名称和选项卡。"
-
-#~ msgid "Sheet Name :"
-#~ msgstr "片材名称："
-
-#~ msgid "Sheet ID :"
-#~ msgstr "工作表 ID："
-
-#~ msgid "Tab Name :"
-#~ msgstr "选项卡名称："
-
-#~ msgid "Tab ID :"
-#~ msgstr "选项卡 ID："
-
-#~ msgid "Formidable Forms - "
-#~ msgstr "强大的形式 -"
-
-#~ msgid "Google Sheet Integration"
-#~ msgstr "Google 表格集成"

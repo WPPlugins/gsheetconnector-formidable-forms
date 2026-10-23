@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
-"POT-Creation-Date: 2026-10-13 17:03+0530\n"
+"POT-Creation-Date: 2026-10-21 17:49+0530\n"
 "PO-Revision-Date: 2025-08-07 20:25+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1149,9 +1149,7 @@ msgid "Google Spreadsheet ID"
 msgstr ""
 
 #: includes/pages/edit-feed.php:208
-msgid ""
-"Paste the Spreadsheet ID from your Google Sheet URL: https://docs.google.com/"
-"spreadsheets/d/SPREADSHEET_ID/edit"
+msgid "Paste the Spreadsheet ID from your Google Sheet URL: "
 msgstr ""
 
 #: includes/pages/edit-feed.php:218 includes/pages/edit-feed.php:385
