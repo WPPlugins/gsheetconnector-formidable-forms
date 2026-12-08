@@ -8,7 +8,7 @@
  * Author URI:   https://www.gsheetconnector.com/
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Version:      2.1.0
+ * Version:      2.1.1
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -66,8 +66,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 		do_action('gscfrmd_fs_loaded');
 	}
 }
-define('GSCFRMDFORM_VERSION_VERSION', '2.1.0');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '2.1.0');
+define('GSCFRMDFORM_VERSION_VERSION', '2.1.1');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '2.1.1');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');
@@ -84,9 +84,15 @@ define('GSCFRMDFORM_VERSION_CURRENT_THEME', get_stylesheet_directory());
 if (is_plugin_active('gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php')) {
 	return;
 }
+if (!class_exists('Gscfrmdform_Credential_Crypto')) {
+	include GSCFRMDFORM_VERSION_ROOT . '/includes/class-gscfrmdform-credential-crypto.php';
+}
+// One-time encryption of Existing Method credentials saved as plaintext by older versions.
+add_action('plugins_loaded', array('Gscfrmdform_Credential_Crypto', 'maybe_migrate_credentials_encryption'));
 if (!class_exists('Gscfrmdform_Connector_Free_Utility')) {
 	include GSCFRMDFORM_VERSION_ROOT . '/includes/class-formidable-form-utility.php';
 	// $gscfrmdform_integration = new Gscfrmdform_Connector_Free_Utility();
+	Gscfrmdform_Connector_Free_Utility::register_last_email_hooks();
 }
 if (!class_exists('FormidableForms_Extensions')) {
 	include GSCFRMDFORM_VERSION_ROOT . '/includes/pages/extensions/gs-formidableforms-extension-service.php';
@@ -105,6 +111,11 @@ function gscfrmdform_integration_process()
 require_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
 require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-error-logs.php';
 require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-feed-db.php';
+require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-privacy.php';
+require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-entries-analytics.php';
+if (is_admin()) {
+	require_once GSCFRMDFORM_VERSION_ROOT . '/includes/pages/gsfrmd-free-global-notices.php';
+}
 
 /**
  * Main class GSC FORMS
@@ -205,6 +216,9 @@ class GSCFRMDFORM_Main
 		add_action('admin_notices', array($this, 'formidable_success_notice'));
 
 		add_filter('plugin_action_links_' . GSCFRMDFORM_VERSION_BASE_NAME, [$this, 'plugin_action_links']);
+
+		add_action('admin_init', array($this, 'gsfrmd_ensure_site_setup'));
+		add_action('wp_initialize_site', array($this, 'gsfrmd_setup_new_site'), 99, 1);
 	}
 
 	/**
@@ -565,7 +579,8 @@ class GSCFRMDFORM_Main
 
 		if (get_option('frmgsc_gs_token') != '') {
 
-			$accesstoken = get_option('frmgsc_gs_token');
+			// Stored encrypted; revoke needs the plain token JSON.
+			$accesstoken = Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_token'));
 			$client = new GSCFRMDFORM_Lib();
 			$client->revokeToken_auto($accesstoken);
 
@@ -610,14 +625,14 @@ class GSCFRMDFORM_Main
 			$Code = isset($_POST['code']) ? sanitize_text_field(wp_unslash($_POST['code'])) : '';
 
 			if (!empty($Code)) {
-				update_option('frmgsc_gs_access_code', $Code);
+				update_option('frmgsc_gs_access_code', Gscfrmdform_Credential_Crypto::encrypt($Code));
 			} else {
 				return;
 			}
 
 			if (get_option('frmgsc_gs_access_code') != '') {
 				include_once GSCFRMDFORM_VERSION_ROOT . '/lib/google-sheets.php';
-				GSCFRMDFORM_Lib::preauth(get_option('frmgsc_gs_access_code'));
+				GSCFRMDFORM_Lib::preauth(Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_access_code')));
 				// update_option(''gscfrmdform_verify'', 'valid');
 				wp_send_json_success();
 			} else {
@@ -903,8 +918,8 @@ class GSCFRMDFORM_Main
 	 */
 	public function load_css_and_js_files()
 	{
-		add_action('admin_print_styles', array($this, 'add_css_files'));
-		add_action('admin_print_scripts', array($this, 'add_js_files'));
+		add_action('admin_enqueue_scripts', array($this, 'add_css_files'));
+		add_action('admin_enqueue_scripts', array($this, 'add_js_files'));
 	}
 
 	/**
@@ -928,14 +943,14 @@ class GSCFRMDFORM_Main
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the `page` query arg only to decide whether to enqueue assets; no state change.
 		if (is_admin() && (isset($_GET['page']) && ($_GET['page'] == 'formidable-form-google-sheet-config'))) {
 
-			wp_enqueue_style('frmdform-gs-connector-css', GSCFRMDFORM_VERSION_URL . 'assets/css/formidable-form-gs-connector.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-font', GSCFRMDFORM_VERSION_URL . 'assets/css/fontawesome.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-header', GSCFRMDFORM_VERSION_URL . 'assets/css/header.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-footer', GSCFRMDFORM_VERSION_URL . 'assets/css/footer.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-extra', GSCFRMDFORM_VERSION_URL . 'assets/css/extra-style.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-pro-feature', GSCFRMDFORM_VERSION_URL . 'assets/css/pro-feature.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-global', GSCFRMDFORM_VERSION_URL . 'assets/css/global.css', GSCFRMDFORM_VERSION_VERSION, true);
-			wp_enqueue_style('frmdform-gs-connector-responsive', GSCFRMDFORM_VERSION_URL . 'assets/css/responsive.css', GSCFRMDFORM_VERSION_VERSION, true);
+			wp_enqueue_style('frmdform-gs-connector-css', GSCFRMDFORM_VERSION_URL . 'assets/css/formidable-form-gs-connector.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-font', GSCFRMDFORM_VERSION_URL . 'assets/css/fontawesome.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-header', GSCFRMDFORM_VERSION_URL . 'assets/css/header.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-footer', GSCFRMDFORM_VERSION_URL . 'assets/css/footer.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-extra', GSCFRMDFORM_VERSION_URL . 'assets/css/extra-style.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-pro-feature', GSCFRMDFORM_VERSION_URL . 'assets/css/pro-feature.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-global', GSCFRMDFORM_VERSION_URL . 'assets/css/global.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-connector-responsive', GSCFRMDFORM_VERSION_URL . 'assets/css/responsive.css', array(), GSCFRMDFORM_VERSION_VERSION);
 		}
 	}
 
@@ -949,6 +964,15 @@ class GSCFRMDFORM_Main
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the `page` query arg only to decide whether to enqueue assets; no state change.
 		if (is_admin() && (isset($_GET['page']) && ($_GET['page'] == 'formidable-form-google-sheet-config'))) {
 			wp_enqueue_script('frmdform-gs-connector-js', GSCFRMDFORM_VERSION_URL . 'assets/js/formidable-form-gs-connector.js', array(), GSCFRMDFORM_VERSION_VERSION, true);
+			// Chart.js + "Entries by Status" doughnut on the Dashboard tab.
+			wp_enqueue_script('frmdform-gs-chart-js', GSCFRMDFORM_VERSION_URL . 'assets/js/chart.umd.min.js', array(), '4.4.0', true);
+			wp_enqueue_script('frmdform-gs-charts', GSCFRMDFORM_VERSION_URL . 'assets/js/gsfrmd-charts.js', array('frmdform-gs-chart-js'), GSCFRMDFORM_VERSION_VERSION, true);
+
+			// "GDPR & Privacy Policy" tab: live notice preview, save and form switcher.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the `tab` query arg only to decide whether to enqueue assets.
+			if (isset($_GET['tab']) && 'gdpr_privacy' === sanitize_key(wp_unslash($_GET['tab']))) {
+				wp_enqueue_script('frmdform-gs-gdpr', GSCFRMDFORM_VERSION_URL . 'assets/js/gsfrmd-gdpr.js', array('jquery'), GSCFRMDFORM_VERSION_VERSION, true);
+			}
 		}
 		if (is_admin()) {
 			wp_enqueue_script(
@@ -1135,6 +1159,8 @@ class GSCFRMDFORM_Main
 				'gs_frm_unistall_settings',
 				'gs_woo_sheetId',
 				'gscfrmd_email_account',
+				'gscfrmd_last_connected_email',
+				'gsfrmd_free_notice_auth_time',
 				'gscfrmd_plugin_activated_at',
 				'gscfrmd_pro_notice_dismissed',
 				'gscfrmdform_access_manual_code',
@@ -1298,6 +1324,46 @@ class GSCFRMDFORM_Main
 		} else {
 			echo 'Debug log file not found.';
 		}
+	}
+	/**
+	 * Called on activation.
+	 * Creates the options and DB (required by per site)
+	 */
+	private function gsfrmd_setup_current_site()
+	{
+	
+		if (class_exists('gscfrmdform_error_logs')) {
+			gscfrmdform_error_logs::gscfrmd_create_error_log_table();
+		}
+
+		$this->run_for_site();
+		update_option('gsfrmd_site_db_version', GSCFRMDFORM_VERSION_DB_VERSION, false);
+	}
+	/**
+	 * Called on activation.
+	 * Creates the options and DB (required by per site)
+	 */
+
+	public function gsfrmd_ensure_site_setup()
+	{
+		if (is_network_admin()) {
+			return;
+		}
+		if (get_option('gsfrmd_site_db_version') === GSCFRMDFORM_VERSION_DB_VERSION) {
+			return;
+		}
+		$this->gsfrmd_setup_current_site();
+	}
+
+	public function gsfrmd_setup_new_site($new_site)
+	{
+		if (!is_plugin_active_for_network(GSCFRMDFORM_VERSION_BASE_NAME)) {
+			return;
+		}
+		switch_to_blog((int) $new_site->blog_id);
+		$this->gsfrmd_setup_current_site();
+
+		restore_current_blog();
 	}
 }
 
@@ -1980,7 +2046,7 @@ class gscfrmdform_onsubmit_data
 	/**
 	 * Turns a nested array / object into a flat list of values (no nulls).
 	 */
-	
+
 	private function gsfrmd_flatten_value($value)
 	{
 		$flat = array();

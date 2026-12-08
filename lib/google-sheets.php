@@ -46,7 +46,8 @@ class GSCFRMDFORM_Lib
 				: get_option('formidablegsc_api_creds');
 		}
 
-		return is_array($creds) ? $creds : null;
+		// Stored encrypted; consumers get the plain client id/secret pairs.
+		return is_array($creds) ? Gscfrmdform_Credential_Crypto::decrypt_array($creds) : null;
 	}
 
 	/**
@@ -202,7 +203,7 @@ class GSCFRMDFORM_Lib
 	private function token()
 	{
 		try {
-			$tokenData = json_decode(get_option('frmgsc_gs_token'), true);
+			$tokenData = json_decode((string) Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_token')), true);
 
 			if (empty($tokenData)) {
 				return false;
@@ -234,12 +235,12 @@ class GSCFRMDFORM_Lib
 	 */
 	private function force_refresh_auto_token()
 	{
-		$tokenData = json_decode(get_option('frmgsc_gs_token'), true);
+		$tokenData = json_decode((string) Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_token')), true);
 
 		if (empty($tokenData) || empty($tokenData['refresh_token'])) {
-			$auth_code = get_option('frmgsc_gs_access_code', '');
+			$auth_code = Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_access_code', ''));
 			if (!empty($auth_code) && self::preauth($auth_code)) {
-				$fresh_token = json_decode(get_option('frmgsc_gs_token'), true);
+				$fresh_token = json_decode((string) Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_token')), true);
 				if (!empty($fresh_token['access_token'])) {
 					return $fresh_token['access_token'];
 				}
@@ -255,9 +256,9 @@ class GSCFRMDFORM_Lib
 			return $newToken['access_token'];
 		}
 
-		$auth_code = get_option('frmgsc_gs_access_code', '');
+		$auth_code = Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_access_code', ''));
 		if (!empty($auth_code) && self::preauth($auth_code)) {
-			$fresh_token = json_decode(get_option('frmgsc_gs_token'), true);
+			$fresh_token = json_decode((string) Gscfrmdform_Credential_Crypto::decrypt(get_option('frmgsc_gs_token')), true);
 			if (!empty($fresh_token['access_token'])) {
 				return $fresh_token['access_token'];
 			}
@@ -458,7 +459,7 @@ class GSCFRMDFORM_Lib
 	{
 		if (empty($tokenData['access_token'])) {
 			update_option('gscfrmd_email_account', '');
-			update_option('frmgsc_gs_token', wp_json_encode($tokenData));
+			update_option('frmgsc_gs_token', Gscfrmdform_Credential_Crypto::encrypt(wp_json_encode($tokenData)));
 
 			if (class_exists('gscfrmdform_error_logs')) {
 				gscfrmdform_error_logs::log_to_db(
@@ -507,7 +508,7 @@ class GSCFRMDFORM_Lib
 					}
 				}
 			}
-			update_option('frmgsc_gs_token', wp_json_encode($tokenData));
+			update_option('frmgsc_gs_token', Gscfrmdform_Credential_Crypto::encrypt(wp_json_encode($tokenData)));
 		} catch (Exception $e) {
 			Gscfrmdform_Connector_Free_Utility::frmgsc_debug_log_file($e->getMessage());
 		}
@@ -574,8 +575,8 @@ class GSCFRMDFORM_Lib
 	public static function revokeToken_auto($access_code = '')
 	{
 		try {
-			$tokenJson = $access_code !== '' ? $access_code : get_option('frmgsc_gs_token');
-			$tokenData = json_decode($tokenJson, true);
+			$tokenJson = Gscfrmdform_Credential_Crypto::decrypt($access_code !== '' ? $access_code : get_option('frmgsc_gs_token'));
+			$tokenData = json_decode((string) $tokenJson, true);
 
 			if (!empty($tokenData['access_token'])) {
 				wp_remote_post('https://oauth2.googleapis.com/revoke', array(

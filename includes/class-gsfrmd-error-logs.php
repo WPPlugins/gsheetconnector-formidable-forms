@@ -2,8 +2,7 @@
 
 /**
  * Database-backed error log for GSheetConnector for Formidable Forms.
- *
- * Mirrors the Formidable Forms connector's error-log design: a single custom table
+ *the Formidable Forms connector's error-log design: a single custom table
  * ({prefix}gscfrmd_error_logs) that every Google Sheets error is written to,
  * plus an admin table (Date / Error ID / Code / Message / Details) with
  * Clear Logs, Download CSV and Copy Logs actions.
@@ -59,6 +58,30 @@ if (!class_exists('gscfrmdform_error_logs')) {
 				gscfrmd_create_error_log_table();
 				update_option(self::OPT_SCHEMA_VERSION, self::SCHEMA_VERSION, false);
 			}
+		}
+		/**
+		 * Create the error-log table via dbDelta.
+		 *
+		 * @return void
+		 */
+		public static function gscfrmd_create_error_log_table()
+		{
+			global $wpdb;
+			$table   = gscfrmd_error_log_table_name();
+			$charset = $wpdb->get_charset_collate();
+			$sql = "CREATE TABLE {$table} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			error_id VARCHAR(191) NOT NULL,
+			code INT NOT NULL,
+			message TEXT NOT NULL,
+			details LONGTEXT NULL,
+			created_at DATETIME NOT NULL,
+			PRIMARY KEY (id),
+			KEY error_id (error_id),
+			KEY code (code)
+		) {$charset};";
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+			dbDelta($sql);
 		}
 		/**
 		 * Whether the current user may manage the logs.
@@ -239,7 +262,7 @@ if (!class_exists('gscfrmdform_error_logs')) {
 			}
 
 			$logs = self::get_logs();
-		?>
+?>
 			<div class="error-log-main shadow-box mt-40 p-30">
 				<div class="error-log-head flex-wrap gap-20">
 					<div>
@@ -316,7 +339,7 @@ if (!class_exists('gscfrmdform_error_logs')) {
 					</table>
 				</div>
 			</div>
-		<?php
+<?php
 			wp_enqueue_script(
 				'gscfrmd-error-logs-js',
 				GSCFRMDFORM_VERSION_URL . 'assets/js/gscfrmd-error-logs.js',

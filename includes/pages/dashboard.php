@@ -84,6 +84,7 @@ $gsfrm_feed_db = class_exists('GSFRMD_Feed_DB') ? GSFRMD_Feed_DB::gsfrm_instance
                                     </div>
 
                                 <?php else : ?>
+
                                     <a class="btn btn-primary link-hover-white" href="<?php echo esc_url($gsfrm_base_url . '&tab=integration'); ?>"><?php esc_html_e("Let's Connect", 'gsheetconnector-formidable-forms'); ?></a>
                                 <?php endif; ?>
                             </div>
@@ -300,6 +301,8 @@ $gsfrm_feed_db = class_exists('GSFRMD_Feed_DB') ? GSFRMD_Feed_DB::gsfrm_instance
                     <!--End Support ticket-->
                 </div>
             </div>
+
+            <?php GSFRMD_Entries_Analytics::gsfrm_render_entries_dashboard(); ?>
 
             <div class="pro-container mt-30 welcome-wrapper">
                 <span class="pro-badge"><?php esc_html_e('Amazing Key Features', 'gsheetconnector-formidable-forms'); ?></span>

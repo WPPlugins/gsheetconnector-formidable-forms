@@ -345,9 +345,60 @@ if (!empty($gscfrmdform_token) && 'valid' === $gscfrmdform_verify_status && clas
 									<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfrmdform_plugin_info['version']); ?></td>
 								</tr>
 							<?php endforeach; ?>
+							<?php if ($gscfrmdform_active_plugins_count == 0) {
+								echo esc_html__('No one plugins Activated', 'gsheetconnector-formidable-forms');
+							} ?>
 						</table>
 					</div>
+					<!-- ===== Inactive Plugins ===== -->
+					<?php
+					if (! function_exists('get_plugins')) {
+						require_once ABSPATH . 'wp-admin/includes/plugin.php';
+					}
 
+					$gscfrmdform_inactive_plugins = array();
+					$gscfrmdform_active_list      = (array) get_option('active_plugins', array());
+					$gscfrmdform_network_list     = is_multisite() ? array_keys((array) get_site_option('active_sitewide_plugins', array())) : array();
+
+					foreach (get_plugins() as $gscfrmdform_plugin_file => $gscfrmdform_plugin_info) {
+						if (in_array($gscfrmdform_plugin_file, $gscfrmdform_active_list, true) || in_array($gscfrmdform_plugin_file, $gscfrmdform_network_list, true)) {
+							continue;
+						}
+						$gscfrmdform_inactive_plugins[$gscfrmdform_plugin_file] = array(
+							'name'    => $gscfrmdform_plugin_info['Name'],
+							'version' => $gscfrmdform_plugin_info['Version'],
+						);
+					}
+
+					uasort(
+						$gscfrmdform_inactive_plugins,
+						function ($a, $b) {
+							return strcasecmp($a['name'], $b['name']);
+						}
+					);
+					$gscfrmdform_inactive_plugins_count = count($gscfrmdform_inactive_plugins);
+					?>
+					<div class="mb-20 mt-20">
+						<button id="show-inplug-info-button" class="info-button">
+							<?php esc_html_e('Inactive Plugins', 'gsheetconnector-formidable-forms'); ?>
+							(<?php echo esc_html($gscfrmdform_inactive_plugins_count); ?>)
+							<span class="dashicons dashicons-arrow-down"></span>
+						</button>
+					</div>
+					<div id="inplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+						<?php if (0 === $gscfrmdform_inactive_plugins_count) : ?>
+							<p><?php esc_html_e('No inactive plugins.', 'gsheetconnector-formidable-forms'); ?></p>
+						<?php else : ?>
+							<table>
+								<?php foreach ($gscfrmdform_inactive_plugins as $gscfrmdform_plugin_data) : ?>
+									<tr>
+										<td><?php echo esc_html($gscfrmdform_plugin_data['name']); ?></td>
+										<td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscfrmdform_plugin_data['version']); ?></td>
+									</tr>
+								<?php endforeach; ?>
+							</table>
+						<?php endif; ?>
+					</div>
 					<!-- ===== Server ===== -->
 					<div class="mb-20 mt-20">
 						<button id="gsfrmd-show-server-info-button" class="info-button">
@@ -627,44 +678,38 @@ if (!empty($gscfrmdform_token) && 'valid' === $gscfrmdform_verify_status && clas
 					<div id="ftps-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
 						<p><?php esc_html_e('Shows whether WordPress is able to write to the directories it needs access to.', 'gsheetconnector-formidable-forms'); ?></p>
 						<?php
-						global $gscfrmdform_wp_filesystem;
-						if (!function_exists('WP_Filesystem')) {
+						global $wp_filesystem;
+						if (! function_exists('WP_Filesystem')) {
 							require_once ABSPATH . 'wp-admin/includes/file.php';
 						}
 						WP_Filesystem();
-						$gscfrmdform_upload_dir       = wp_upload_dir();
-						$gscfrmdform_abspath_writable = $gscfrmdform_wp_filesystem ? $gscfrmdform_wp_filesystem->is_writable(ABSPATH) : false;
-						$gscfrmdform_content_writable = $gscfrmdform_wp_filesystem ? $gscfrmdform_wp_filesystem->is_writable(WP_CONTENT_DIR) : false;
-						$gscfrmdform_uploads_writable = $gscfrmdform_wp_filesystem ? $gscfrmdform_wp_filesystem->is_writable($gscfrmdform_upload_dir['basedir']) : false;
-						$gscfrmdform_plugins_writable = $gscfrmdform_wp_filesystem ? $gscfrmdform_wp_filesystem->is_writable(WP_PLUGIN_DIR) : false;
-						$gscfrmdform_themes_writable  = $gscfrmdform_wp_filesystem ? $gscfrmdform_wp_filesystem->is_writable(get_theme_root()) : false;
+
+						$gscfrmdform_upload_dir = wp_upload_dir();
+
+						$gscfrmdform_paths = array(
+							esc_html__('The main WordPress directory', 'gsheetconnector-formidable-forms') => ABSPATH,
+							esc_html__('The wp-content directory', 'gsheetconnector-formidable-forms')     => WP_CONTENT_DIR,
+							esc_html__('The uploads directory', 'gsheetconnector-formidable-forms')        => $gscfrmdform_upload_dir['basedir'],
+							esc_html__('The plugins directory', 'gsheetconnector-formidable-forms')        => WP_PLUGIN_DIR,
+							esc_html__('The themes directory', 'gsheetconnector-formidable-forms')         => get_theme_root(),
+						);
 						?>
 						<table>
-							<tr>
-								<td><?php esc_html_e('The main WordPress directory', 'gsheetconnector-formidable-forms'); ?></td>
-								<td><?php echo esc_html(ABSPATH); ?></td>
-								<td class="fw-600"><?php echo $gscfrmdform_abspath_writable ? esc_html__('Writable', 'gsheetconnector-formidable-forms') : esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?></td>
-							</tr>
-							<tr>
-								<td><?php esc_html_e('The wp-content directory', 'gsheetconnector-formidable-forms'); ?></td>
-								<td><?php echo esc_html(WP_CONTENT_DIR); ?></td>
-								<td class="fw-600"><?php echo $gscfrmdform_content_writable ? esc_html__('Writable', 'gsheetconnector-formidable-forms') : esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?></td>
-							</tr>
-							<tr>
-								<td><?php esc_html_e('The uploads directory', 'gsheetconnector-formidable-forms'); ?></td>
-								<td><?php echo esc_html($gscfrmdform_upload_dir['basedir']); ?></td>
-								<td class="fw-600"><?php echo $gscfrmdform_uploads_writable ? esc_html__('Writable', 'gsheetconnector-formidable-forms') : esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?></td>
-							</tr>
-							<tr>
-								<td><?php esc_html_e('The plugins directory', 'gsheetconnector-formidable-forms'); ?></td>
-								<td><?php echo esc_html(WP_PLUGIN_DIR); ?></td>
-								<td class="fw-600"><?php echo $gscfrmdform_plugins_writable ? esc_html__('Writable', 'gsheetconnector-formidable-forms') : esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?></td>
-							</tr>
-							<tr>
-								<td><?php esc_html_e('The themes directory', 'gsheetconnector-formidable-forms'); ?></td>
-								<td><?php echo esc_html(get_theme_root()); ?></td>
-								<td class="fw-600"><?php echo $gscfrmdform_themes_writable ? esc_html__('Writable', 'gsheetconnector-formidable-forms') : esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?></td>
-							</tr>
+							<?php foreach ($gscfrmdform_paths as $gscfrmdform_label => $gscfrmdform_path) :
+								$gscfrmdform_writable = $wp_filesystem
+									? $wp_filesystem->is_writable($gscfrmdform_path)
+									: wp_is_writable($gscfrmdform_path);
+							?>
+								<tr>
+									<td><?php echo esc_html($gscfrmdform_label); ?></td>
+									<td><?php echo esc_html($gscfrmdform_path); ?></td>
+									<td class="fw-600">
+										<?php echo $gscfrmdform_writable
+											? esc_html__('Writable', 'gsheetconnector-formidable-forms')
+											: esc_html__('Not Writable', 'gsheetconnector-formidable-forms'); ?>
+									</td>
+								</tr>
+							<?php endforeach; ?>
 						</table>
 					</div>
 

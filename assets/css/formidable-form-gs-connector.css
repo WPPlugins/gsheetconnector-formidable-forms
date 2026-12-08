@@ -89,7 +89,16 @@
   height: 1.25rem;
 }
 /*End plugin category section*/
-
+.gsfrmd-free .gsc-preview-wrap button,
+.gsfrmd-free .gsc-preview-wrap .gsfrmd-branding {
+  display: none;
+}
+.gsfrmd-free #gsfrmd_form_preview form {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-bottom: 10px;
+  /* border: 1px solid #e5e7eb; */
+}
 /*Start Video Tutorial Section*/
 .gsfrmd-free .video-grid {
   display: grid;
@@ -3240,4 +3249,143 @@
 }
 .gsfrmd-free .form-feed-col-actions {
   width: 10%;
+}
+
+/* Entries Dashboard — stat cards, charts (last 31 days) */
+.gsfrmd-free .gsfrm-filter-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.gsfrmd-free .gsfrm-filter-form label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.gsfrmd-free .gsfrm-entries-dashboard .gsc-select {
+  min-width: 160px;
+  max-width: 100%;
+}
+
+.gsfrmd-free .gsfrm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.gsfrmd-free .gsfrm-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.gsfrmd-free .gsfrm-stat-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+}
+
+.gsfrmd-free .gsfrm-stat-icon .dashicons {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.gsfrmd-free .gsfrm-stat-icon-total {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.gsfrmd-free .gsfrm-stat-icon-read {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.gsfrmd-free .gsfrm-stat-icon-new {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.gsfrmd-free .gsfrm-stat-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.gsfrmd-free .gsfrm-stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.gsfrmd-free .gsfrm-chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.gsfrmd-free .gsfrm-chart-card-pie canvas {
+  max-height: 220px;
+  display: block;
+  margin: 0 auto;
+}
+
+.gsfrmd-free .gsfrm-chart-canvas-wrap {
+  position: relative;
+}
+
+.gsfrmd-free .gsfrm-chart-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.gsfrmd-free .gsfrm-chart-loading.is-hidden {
+  display: none;
+}
+
+.gsfrmd-free .gsfrm-chart-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6d28d9;
+  border-radius: 50%;
+  animation: gsfrm-spin 0.7s linear infinite;
+}
+
+@keyframes gsfrm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .gsfrmd-free .gsfrm-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gsfrmd-free .gsfrm-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .gsfrmd-free .gsfrm-stat-grid {
+    grid-template-columns: 1fr;
+  }
 }

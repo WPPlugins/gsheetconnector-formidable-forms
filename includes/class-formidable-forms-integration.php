@@ -138,6 +138,10 @@ $gscfrmdform_signin_url   = 'https://oauth.gsheetconnector.com/index.php?clien_a
 									)
 								);
 								?>
+								<?php
+								/* translators: %s: Google account email address. */
+								Gscfrmdform_Connector_Free_Utility::gsfrm_render_connected_email(__('Last connected with %s', 'gsheetconnector-formidable-forms'));
+								?>
 
 							</div>
 						<?php elseif (empty($gscfrmdform_token)) : ?>
@@ -157,6 +161,10 @@ $gscfrmdform_signin_url   = 'https://oauth.gsheetconnector.com/index.php?clien_a
 										<div class="gsc-google-auth-text">
 											<strong><?php esc_html_e('Connect Your Google Account', 'gsheetconnector-formidable-forms'); ?></strong>
 											<p><?php esc_html_e('Securely link your Google account to start syncing form entries automatically.', 'gsheetconnector-formidable-forms'); ?></p>
+											<?php
+											/* translators: %s: Google account email address. */
+											Gscfrmdform_Connector_Free_Utility::gsfrm_render_connected_email(__('Last connected with %s. Sign in with the same account so your existing sheets and feeds keep working.', 'gsheetconnector-formidable-forms'));
+											?>
 										</div>
 									</div>
 									<div class="gsc-google-auth-right">
@@ -210,6 +218,10 @@ $gscfrmdform_signin_url   = 'https://oauth.gsheetconnector.com/index.php?clien_a
 							?>
 								<div class="gsc-msg gsc-error fw-400 text-dark text-center pt-10 pb-10 manual-margin">
 									<?php esc_html_e('Authentication failed. Your Google access token may be expired or invalid. Please deactivate and re-authenticate with the required permissions.', 'gsheetconnector-formidable-forms'); ?>
+									<?php
+									/* translators: %s: Google account email address. */
+									Gscfrmdform_Connector_Free_Utility::gsfrm_render_connected_email(__('Last connected with %s', 'gsheetconnector-formidable-forms'));
+									?>
 								</div>
 						<?php endif;
 						endif; ?>
@@ -617,6 +629,10 @@ $gscfrmdform_signin_url   = 'https://oauth.gsheetconnector.com/index.php?clien_a
 			</div>
 			<div class="gsc-modal-title"><?php esc_html_e('Deactivate Integration', 'gsheetconnector-formidable-forms'); ?></div>
 			<p class="gsc-modal-text"><?php esc_html_e('Are you sure you want to deactivate Google Sheets integration? This will stop syncing your form entries.', 'gsheetconnector-formidable-forms'); ?></p>
+			<?php
+			/* translators: %s: Google account email address. */
+			Gscfrmdform_Connector_Free_Utility::gsfrm_render_connected_email(__('Currently connected as %s. Note this account, you will need to sign in with it again.', 'gsheetconnector-formidable-forms'), 'gsc-modal-text');
+			?>
 			<div class="popup-actions d-flex justify-center gap-10">
 				<button type="button" class="btn deactivate-btn" id="gscfrmdform-deactivate-cancel"><?php esc_html_e('Cancel', 'gsheetconnector-formidable-forms'); ?></button>
 				<button type="button" class="btn btn-primary" id="gscfrmdform-deactivate-confirm"><?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?></button>

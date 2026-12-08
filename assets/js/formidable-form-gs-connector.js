@@ -228,7 +228,7 @@ jQuery(document).ready(function () {
   });
 
   /**
-   * Notification slider (mirrors the Forminator connector): rotate slides with
+   * Notification slider rotate slides with
    * the prev/next arrows, and let each slide be snoozed (15 days) or dismissed.
    */
   (function () {

@@ -42,6 +42,8 @@ if ($active_tab == 'dashboard') {
 	$active_tab_name = esc_html__('Settings', 'gsheetconnector-formidable-forms');
 } elseif ($active_tab == 'system_status') {
 	$active_tab_name = esc_html__('System Status', 'gsheetconnector-formidable-forms');
+} elseif ($active_tab == 'gdpr_privacy') {
+	$active_tab_name = esc_html__('GDPR & Privacy Policy', 'gsheetconnector-formidable-forms');
 } elseif ($active_tab == 'extensions') {
 	$active_tab_name = esc_html__('Extensions', 'gsheetconnector-formidable-forms');
 }
@@ -82,7 +84,7 @@ if (!empty($gsfrm_notice_token) && 'valid' === $gsfrm_notice_verify && class_exi
 	}
 } else {
 
-	$gsfrm_auth = esc_html__('Auth Required', 'gsheetconnector-formidable-forms');
+	$gsfrm_auth = "Auth Required";
 }
 ?>
 <div class="d-none">
@@ -234,6 +236,7 @@ if (!empty($gsfrm_notice_token) && 'valid' === $gsfrm_notice_verify && class_exi
 		'form_feed_settings' => esc_html__('Form Feeds', 'gsheetconnector-formidable-forms'),
 		'settings' => esc_html__('Settings', 'gsheetconnector-formidable-forms'),
 		'system_status' => esc_html__('System Status', 'gsheetconnector-formidable-forms'),
+		'gdpr_privacy' => esc_html__('GDPR & Privacy Policy', 'gsheetconnector-formidable-forms'),
 		'extensions' => esc_html__('Extensions', 'gsheetconnector-formidable-forms')
 
 	);
@@ -245,7 +248,8 @@ if (!empty($gsfrm_notice_token) && 'valid' === $gsfrm_notice_verify && class_exi
 				array(
 					'page' => 'formidable-form-google-sheet-config',
 					'tab' => $tab,
-				)
+				),
+				admin_url('admin.php')
 			)
 		) . '">' . wp_kses($name, $allowed_tags) . '</a>';
 	}
@@ -275,6 +279,9 @@ if (!empty($gsfrm_notice_token) && 'valid' === $gsfrm_notice_verify && class_exi
 			break;
 		case 'system_status':
 			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-forms-integrate-system-info.php';
+			break;
+		case 'gdpr_privacy':
+			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/gdpr-privacy-policy.php';
 			break;
 		case 'extensions':
 			include GSCFRMDFORM_VERSION_PATH . 'includes/pages/extensions/extensions.php';

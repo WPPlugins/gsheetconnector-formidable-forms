@@ -665,7 +665,7 @@ $show_setting   = (!empty($authenticated) && 'valid' === $formidable_per) ? 1 : 
                                                                     ends with </option>
                                                             </select>
 
-                                                            <input type="text" name="gscf-frmn[conditional][0][enable_conditional_logic_rule_value]" value="" placeholder="Enter a value" class="enableConditionalLogic conditional-value" readonly>
+                                                            <input type="text" name="gscf-frmn[conditional][0][enable_conditional_logic_rule_value]" value="" placeholder="Enter a value" class="enableConditionalLogic conditional-value" readonly disabled>
 
                                                             <button type="button" class="add_field_choice circle-plus" title="Add rule" disabled>+</button>
                                                             <button type="button" class="remove_field_choice circle-minus" title="Remove rule" style="display: none;">−</button>
@@ -699,7 +699,14 @@ $show_setting   = (!empty($authenticated) && 'valid' === $formidable_per) ? 1 : 
                                 <div class="toggle-button freeze-header-toggle d-flex align-items-center justify-between mb-15">
                                     <span class="label-text fw-400"><?php esc_html_e('Freeze Header', 'gsheetconnector-formidable-forms'); ?></span>
                                     <label class="switch">
-                                        <input type="checkbox" id="freeze-header-checkbox" name="forminatorform-gs[freeze_header]" value="true" disabled>
+                                        <input type="checkbox" id="freeze-header-checkbox" name="forminatorform-gs[freeze_header]" value="true" disabled checked>
+                                        <span class="slider round button-toggle"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-button freeze-col-toggle d-flex align-items-center justify-between mb-15">
+                                    <span class="label-text fw-400"><?php esc_html_e('Freeze Column', 'gsheetconnector-formidable-forms'); ?></span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="freeze-col-checkbox" name="forminatorform-gs[freeze_header]" value="true" disabled checked>
                                         <span class="slider round button-toggle"></span>
                                     </label>
                                 </div>

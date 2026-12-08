@@ -3,10 +3,10 @@ Contributors: westerndeal, abdullah17
 Author URI: [https://www.gsheetconnector.com/](https://www.gsheetconnector.com/)  
 Tags: Formidable Forms, Google Sheet Integration, Formidable Forms Addon, Google Sheets API, WordPress Plugin
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -132,6 +132,11 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+= 2.1.1 (25-11-2026) =
+- Added: Multisite and multi-language support, dashboard pie chart, GDPR privacy policy content, "Freeze" column, global notifications, and last connected email.
+- Improved: Added encryption and decryption for Existing Method credentials, including automatic migration of previously stored credentials while preserving existing Google authentication connections.
+- Fixed: Extension and system status issues.
 
 = 2.1.0 (23-10-2026) =
 - Updated: Translation files (.po and .mo) with new and revised strings.

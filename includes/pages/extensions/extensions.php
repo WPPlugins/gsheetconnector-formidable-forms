@@ -144,7 +144,7 @@ if (!defined('ABSPATH')) {
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'formidable/formidable.php',
+                    'mainPlugin' => ['formidable/formidable.php', 'formidable-pro/formidable-pro.php'],
                     'theme' => 'formidable',
                     'docs' => 'https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/formidable-forms-google-sheet-connector'
@@ -263,7 +263,7 @@ if (!defined('ABSPATH')) {
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
                     'downloadLink' => '"https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.1.0.8.zip"',
                     'buyLink' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'fluentform/fluentform.php',
+                    'mainPlugin' => ['fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
                     'theme' => '',
                     'docs' => 'https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/fluent-gsheet-connector'
@@ -342,7 +342,7 @@ if (!defined('ABSPATH')) {
                     'freeLink' => '',
                     'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-core-lite.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
-                    'mainPlugin' => ['formidable/formidable.php', 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php'],
+                    'mainPlugin' => ['formidable/formidable.php', 'formidable-pro/formidable-pro.php', 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php'],
                     'theme' => '',
                     'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnector-for-wp-core',
                     'demo' => ''
@@ -386,6 +386,25 @@ if (!defined('ABSPATH')) {
                     'theme' => 'easy-digital-downloads',
                     'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
+                ],
+                'jetformbuilder/jet-form-builder.php' => [
+                    'connector' => 'gsheetconnector-for-jetform/gsheetconnector-for-jetform.php',
+                    'connector-pro' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'name' => __('Jetform Google Sheet Connector', 'gsheetconnector-formidable-forms'),
+                    'link' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'img' => esc_url(GSCFRMDFORM_VERSION_URL) . '/assets/img/gsc-pro-jet-form-f.webp',
+                    'text' => __('Automatically send JetFormBuilder form submissions to Google Sheets. Sync form entries, manage submitted data, and organize your form responses with smooth Google Sheets integration.', 'gsheetconnector-formidable-forms'),
+                    'pro_plugin_active' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'button' => __('Install', 'gsheetconnector-formidable-forms'),
+                    'badge' => __('PRO', 'gsheetconnector-formidable-forms'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-jetform.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'mainPlugin' => 'jetformbuilder/jet-form-builder.php',
+                    'theme' => 'jetformbuilder',
+                    'docs' => 'https://www.gsheetconnector.com/docs/jetformbuilder-google-sheet-connector',
+                    'demo' => 'https://demo.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro/'
                 ],
             ];
             ?>
@@ -481,13 +500,14 @@ if (!defined('ABSPATH')) {
                                                 class="addon-link btn btn-default link-hover-white">
                                                 <?php esc_attr_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
                                             </a>
-                                            <a href="javascript:void(0);"
-                                                class="btn deactivate-btn deactivate-plugin"
-                                                data-download="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>"
-                                                data-plugin="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>">
-                                                <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
-                                            </a>
-
+                                            <?php if (!is_multisite()): ?>
+                                                <a href="javascript:void(0);"
+                                                    class="btn deactivate-btn deactivate-plugin"
+                                                    data-download="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>"
+                                                    data-plugin="<?php echo esc_attr($gsfrm_details['connector-pro']); ?>">
+                                                    <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
+                                                </a>
+                                            <?php endif; ?>
                                             <span class="loading-sign-deactive mt-25"></span>
                                         </div>
                                     </div>
@@ -531,15 +551,16 @@ if (!defined('ABSPATH')) {
                                             <?php esc_attr_e('View Docs', 'gsheetconnector-formidable-forms'); ?>
 
                                         </a>
+                                        <?php if (!is_multisite()): ?>
+                                            <a href="javascript:void(0);"
+                                                class="btn deactivate-btn deactivate-plugin"
+                                                data-download="<?php echo esc_attr($gsfrm_details['connector']); ?>"
+                                                data-plugin="<?php echo esc_attr($gsfrm_details['connector']); ?>">
 
-                                        <a href="javascript:void(0);"
-                                            class="btn deactivate-btn deactivate-plugin"
-                                            data-download="<?php echo esc_attr($gsfrm_details['connector']); ?>"
-                                            data-plugin="<?php echo esc_attr($gsfrm_details['connector']); ?>">
+                                                <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
 
-                                            <?php esc_html_e('Deactivate', 'gsheetconnector-formidable-forms'); ?>
-
-                                        </a>
+                                            </a>
+                                        <?php endif; ?>
                                         <span class="loading-sign-deactive mt-25"></span>
 
                                     </div>
@@ -660,31 +681,40 @@ if (!defined('ABSPATH')) {
                                                     <?php esc_html_e('Already Active', 'gsheetconnector-formidable-forms'); ?>
                                                 </span>
                                             <?php elseif ($gsfrm_is_pro_installed): ?>
-                                                <button class="activate-plugin-btn btn activate button-pro"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-pro"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php elseif ($gsfrm_is_free_installed && !$gsfrm_is_free_active): ?>
-                                                <button class="activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php elseif (!empty($gsfrm_data['downloadLink'])): ?>
-                                                <button class="install-plugin-btn btn btn-default"
-                                                    data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
-                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
-                                                    <?php echo esc_html($gsfrm_data['button']); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="install-plugin-btn btn btn-default"
+                                                        data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
+                                                        data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                        <?php echo esc_html($gsfrm_data['button']); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-install mt-25"></span>
-                                                <button class="activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
-                                                    style="display:none;">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
+                                                        style="display:none;">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php else: ?>
+
                                                 <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank" class="btn activate">
                                                     <?php esc_html_e('Get Pro', 'gsheetconnector-formidable-forms'); ?>
                                                 </a>
@@ -742,29 +772,37 @@ if (!defined('ABSPATH')) {
                                                     <?php esc_html_e('Already Active', 'gsheetconnector-formidable-forms'); ?>
                                                 </span>
                                             <?php elseif ($gsfrm_is_pro_installed): ?>
-                                                <button class="activate-plugin-btn btn activate button-pro"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-pro"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['pro_plugin_active']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php elseif ($gsfrm_is_free_installed && !$gsfrm_is_free_active): ?>
-                                                <button class="activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php elseif (!empty($gsfrm_data['downloadLink'])): ?>
-                                                <button class="install-plugin-btn btn btn-default"
-                                                    data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
-                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
-                                                    <?php echo esc_html($gsfrm_data['button']); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="install-plugin-btn btn btn-default"
+                                                        data-download="<?php echo esc_url($gsfrm_data['downloadLink']); ?>"
+                                                        data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                        <?php echo esc_html($gsfrm_data['button']); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-install mt-25"></span>
-                                                <button class="activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
-                                                    style="display:none;">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()): ?>
+                                                    <button class="activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($gsfrm_data['connector']); ?>"
+                                                        style="display:none;">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-formidable-forms'); ?>
+                                                    </button>
+                                                <?php endif; ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php else: ?>
                                                 <a href="<?php echo esc_url($gsfrm_data['buyLink']); ?>" target="_blank" class="btn activate">

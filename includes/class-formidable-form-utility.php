@@ -17,9 +17,119 @@ if (!defined('ABSPATH')) {
 class Gscfrmdform_Connector_Free_Utility
 {
 
+  /**
+   * Option holding the last connected Google account email. It survives
+   * disconnects so the user knows which account to sign in with again.
+   *
+   * @since 2.1.1
+   */
+  const LAST_EMAIL_OPTION = 'gscfrmd_last_connected_email';
+
+  /**
+   * Live email option kept in sync by the Google lib.
+   *
+   * @since 2.1.1
+   */
+  const LIVE_EMAIL_OPTION = 'gscfrmd_email_account';
+
   public function __construct()
   {
     // Do Nothing
+  }
+
+  /**
+   * Hooks the live email option so its value is remembered before it is cleared.
+   *
+   * @since 2.1.1
+   * @return void
+   */
+  public static function register_last_email_hooks()
+  {
+    add_filter('pre_update_option_' . self::LIVE_EMAIL_OPTION, array(__CLASS__, 'keep_email_on_update'), 10, 2);
+    add_action('delete_option', array(__CLASS__, 'keep_email_on_delete'));
+  }
+
+  /**
+   * @since 2.1.1
+   * @param mixed $value     New value.
+   * @param mixed $old_value Current value.
+   * @return mixed Unchanged new value.
+   */
+  public static function keep_email_on_update($value, $old_value)
+  {
+    self::remember_connected_email(is_string($value) && '' !== trim($value) ? $value : $old_value);
+
+    return $value;
+  }
+
+  /**
+   * @since 2.1.1
+   * @param string $option_name Option about to be deleted.
+   * @return void
+   */
+  public static function keep_email_on_delete($option_name)
+  {
+    if (self::LIVE_EMAIL_OPTION === $option_name) {
+      self::remember_connected_email(get_option(self::LIVE_EMAIL_OPTION));
+    }
+  }
+
+  /**
+   * @since 2.1.1
+   * @param mixed $email Email address.
+   * @return void
+   */
+  private static function remember_connected_email($email)
+  {
+    $email = is_string($email) ? sanitize_email($email) : '';
+
+    if ('' === $email) {
+      return;
+    }
+
+    if (get_option(self::LAST_EMAIL_OPTION) !== $email) {
+      update_option(self::LAST_EMAIL_OPTION, $email, false);
+    }
+  }
+
+  /**
+   * Email of the Google account connected, or the one last connected.
+   *
+   * @since 2.1.1
+   * @return string Email, or an empty string when none is known.
+   */
+  public static function gsfrm_get_connected_email()
+  {
+    $email = trim((string) get_option(self::LIVE_EMAIL_OPTION, ''));
+
+    if ('' === $email) {
+      $email = trim((string) get_option(self::LAST_EMAIL_OPTION, ''));
+    }
+
+    return $email;
+  }
+
+  /**
+   * Prints a line naming the connected Google account, if one is known.
+   *
+   * @since 2.1.1
+   * @param string $message Translated message with one %s for the email.
+   * @param string $class   Extra CSS classes.
+   * @return void
+   */
+  public static function gsfrm_render_connected_email($message, $class = '')
+  {
+    $email = self::gsfrm_get_connected_email();
+
+    if ('' === $email) {
+      return;
+    }
+
+    printf(
+      '<p class="gsfrm-connected-email %1$s">%2$s</p>',
+      esc_attr($class),
+      wp_kses(sprintf($message, '<strong>' . esc_html($email) . '</strong>'), array('strong' => array()))
+    );
   }
   /**
    * Get the singleton instance of the Gscfrmdform_Connector_Free_Utility class
@@ -146,10 +256,10 @@ class Gscfrmdform_Connector_Free_Utility
         $api_creds = wp_parse_args($decoded_response->api_creds);
         if (is_multisite()) {
           // If it's a multisite, update the site option (network-wide)
-          update_site_option('formidablegsc_api_creds', $api_creds);
+          update_site_option('formidablegsc_api_creds', Gscfrmdform_Credential_Crypto::encrypt_array($api_creds));
         } else {
           // If it's not a multisite, update the regular option
-          update_option('formidablegsc_api_creds', $api_creds);
+          update_option('formidablegsc_api_creds', Gscfrmdform_Credential_Crypto::encrypt_array($api_creds));
         }
       }
     }

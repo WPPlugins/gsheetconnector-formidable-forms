@@ -90,6 +90,7 @@ jQuery(document).ready(function ($) {
     "#active-info-container",
     "#netplug-info-container",
     "#acplug-info-container",
+    "#inplug-info-container",
     "#server-info-container",
     "#database-info-container",
     "#wrcons-info-container",
@@ -124,6 +125,10 @@ jQuery(document).ready(function ($) {
 
   $("#gsfrmd-show-acplug-info-button").on("click", function () {
     toggleSection("#acplug-info-container");
+  });
+
+  $("#show-inplug-info-button").on("click", function () {
+    toggleSection("#inplug-info-container");
   });
 
   $("#gsfrmd-show-server-info-button").on("click", function () {
