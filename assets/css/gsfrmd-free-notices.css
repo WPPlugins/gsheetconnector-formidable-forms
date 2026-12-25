@@ -147,19 +147,3 @@
   font-size: 18px;
   color: #787c82;
 }
-
-@media (max-width: 782px) {
-  .gsfrmd-free .gsfrmd-activate-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .gsfrmd-free .gsfrmd-activate-logo img {
-    max-width: 160px;
-  }
-
-  .gsfrmd-free .gsfrmd-review-banner {
-    align-items: flex-start;
-  }
-}

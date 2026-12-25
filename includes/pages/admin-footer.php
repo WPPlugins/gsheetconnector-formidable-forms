@@ -9,15 +9,13 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-// Replace WordPress' default admin footer text on our settings screen.
+// Render our footer inside WordPress' #wpfooter, in place of the default footer
+// text, so it sits flush at the bottom of the screen.
 if (!function_exists('gscfrmdform_admin_footer_text')) {
 	function gscfrmdform_admin_footer_text()
 	{
-		return '';
-	}
-}
-add_filter('admin_footer_text', 'gscfrmdform_admin_footer_text');
-?>
+		ob_start();
+		?>
 <!--Start Footer Section-->
 <div class="gsfrmd-free">
 	<div class="gsc-admin-footer-bar">
@@ -87,3 +85,8 @@ add_filter('admin_footer_text', 'gscfrmdform_admin_footer_text');
 	</div>
 </div>
 <!--End Footer Section-->
+		<?php
+		return ob_get_clean();
+	}
+}
+add_filter('admin_footer_text', 'gscfrmdform_admin_footer_text', 999);

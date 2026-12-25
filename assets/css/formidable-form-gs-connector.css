@@ -412,8 +412,32 @@
   font-size: 16px;
   color: #6b7280;
 }
+/* Connected sheet link in the feeds list */
+.gsfrmd-free .gsfrmd-sheet-link {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+.gsfrmd-free .gsfrmd-sheet-link:hover {
+  text-decoration: underline;
+}
+.gsfrmd-free .row-disabled .gsfrmd-sheet-link {
+  color: #9ca3af;
+}
 .gsfrmd-free .gsfrmd-to-gsheet {
   background: #f1f5f9 !important;
+  flex: 0 1 35%;
+  min-width: 280px;
+  max-width: 560px;
+}
+.gsfrmd-free .gsfrmd-to-gsheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Keep the content beside the image; wraps only on narrow screens */
+.gsfrmd-free .common-section-gsc-promo-wrapper .common-section-gsc-promo-content {
+  flex: 1 1 480px;
+  min-width: 0;
 }
 /* Card Positions */
 .gsfrmd-free .gsc-card-1 {
@@ -1863,7 +1887,11 @@
   background-color: #f6f7f7;
   opacity: 0.6;
 }
-.gsfrmd-free .row-disabled td:not(.status-col) {
+.gsfrmd-free .row-disabled td {
+  cursor: pointer;
+}
+/* Block the cell contents, not the cell, so the cursor above still applies. */
+.gsfrmd-free .row-disabled td:not(.status-col) > * {
   pointer-events: none;
 }
 .gsfrmd-free .row-disabled .status-col {
@@ -3372,20 +3400,39 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .gsfrmd-free .gsfrm-chart-grid {
-    grid-template-columns: 1fr;
-  }
+/* Import / export feed */
+.gsfrmd-free #formidableformtable .form-feed-col-actions {
+  width: 150px;
+}
+.gsfrmd-free .import-form-feed-table {
+  background-color: #fff;
+  color: var(--primary, #199436) !important;
+  border-color: var(--primary, #199436);
+  margin-left: 5px;
+}
+.gsfrmd-free .import-form-feed-table svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.gsfrmd-free .actions-col .export-feed svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
 }
 
-@media (max-width: 900px) {
-  .gsfrmd-free .gsfrm-stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.gsfrmd-free #gsfrmd-import-popup .gsfrm-popup {
+  max-width: 460px;
 }
 
-@media (max-width: 560px) {
-  .gsfrmd-free .gsfrm-stat-grid {
-    grid-template-columns: 1fr;
-  }
+/* Outlined Import button: must outrank ".btn { color: #fff !important }" from extra-style.css, which loads later. */
+.gsfrmd-free .btn.import-form-feed-table {
+  color: var(--primary, #199436) !important;
+}
+.gsfrmd-free .actions-col .export-feed {
+  margin-right: 12px;
+  top: 4px;
+  position: relative;
 }

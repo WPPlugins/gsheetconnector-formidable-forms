@@ -1,6 +1,6 @@
 /***Start Footer Section***/
 #wpfooter {
-  padding: 0;
+  padding: 0 !important;
   position: unset !important;
 }
 #wpfooter p {
@@ -11,10 +11,6 @@
   display: none;
 }
 .gsfrmd-free .gsc-admin-footer-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

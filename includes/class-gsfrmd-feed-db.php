@@ -370,7 +370,7 @@ class GSFRMD_Feed_DB
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT f.id, f.form_id, f.feed_name, f.status, f.created_at, f.source_action_id,
-				        s.sheet_id, s.tab_id
+				        s.sheet_id, s.tab_id, s.sheet_name, s.sheet_tab_name
 				 FROM %i f
 				 LEFT JOIN %i s ON s.feed_id = f.id
 				 ORDER BY f.created_at DESC, f.id DESC",
@@ -450,9 +450,13 @@ class GSFRMD_Feed_DB
 						));
 						$gsfrm_sheet_id   = isset($gsfrm_config['sheet-id']) ? (string) $gsfrm_config['sheet-id'] : '';
 						$gsfrm_tab_id     = isset($gsfrm_config['tab-id']) ? (string) $gsfrm_config['tab-id'] : '';
-						$gsfrm_sheet_name = isset($gsfrm_config['sheet-name']) && '' !== $gsfrm_config['sheet-name']
-							? $gsfrm_config['sheet-name']
-							: $gsfrm_sheet_id;
+						// "Spreadsheet Name - Tab Name"; the sheet ID stands in for a missing name, and an unknown tab name is left out.
+						$gsfrm_sheet_label = implode(' - ', array_filter(array(
+							isset($gsfrm_config['sheet-name']) && '' !== trim((string) $gsfrm_config['sheet-name'])
+								? trim((string) $gsfrm_config['sheet-name'])
+								: $gsfrm_sheet_id,
+							isset($gsfrm_config['sheet-tab-name']) ? trim((string) $gsfrm_config['sheet-tab-name']) : '',
+						), 'strlen'));
 						$gsfrm_edit_url = add_query_arg(array(
 							'page'    => 'formidable-form-google-sheet-config',
 							'tab'     => 'form_feed_settings',
@@ -474,7 +478,7 @@ class GSFRMD_Feed_DB
 								<?php if ('' !== $gsfrm_sheet_id) : ?>
 									<a target="_blank" rel="noopener noreferrer"
 										href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($gsfrm_sheet_id) . '/edit#gid=' . rawurlencode($gsfrm_tab_id)); ?>">
-										<?php echo esc_html($gsfrm_sheet_name); ?>
+										<?php echo esc_html($gsfrm_sheet_label); ?>
 									</a>
 								<?php else : ?>
 									<?php echo $not_connected; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 

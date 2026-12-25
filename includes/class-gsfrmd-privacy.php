@@ -36,16 +36,16 @@ class GSFRMD_Privacy
 	private static $previewing = false;
 
 	/**
-	 * Default option value (everything enabled, default texts).
+	 * Default option value (all three toggles off, default texts).
 	 *
 	 * @return array
 	 */
 	public static function gsfrmd_defaults()
 	{
 		return array(
-			'privacy'  => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-			'gdpr'     => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-			'branding' => array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1),
+			'privacy'  => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+			'gdpr'     => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+			'branding' => array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1),
 		);
 	}
 
@@ -209,7 +209,7 @@ class GSFRMD_Privacy
 			return '';
 		}
 
-		$rel = !empty($branding['nofollow']) ? 'nofollow' : '';
+		$rel = !empty($branding['nofollow']) ? 'noopener nofollow' : 'noopener';
 
 		return '<p class="gsfrmd-branding">'
 			. esc_html__('Powered by', 'gsheetconnector-formidable-forms') . ' '

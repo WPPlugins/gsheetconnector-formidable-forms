@@ -8,7 +8,7 @@
  * Author URI:   https://www.gsheetconnector.com/
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Version:      2.1.1
+ * Version:      2.1.2
  * Text Domain:  gsheetconnector-formidable-forms
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -66,8 +66,8 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 		do_action('gscfrmd_fs_loaded');
 	}
 }
-define('GSCFRMDFORM_VERSION_VERSION', '2.1.1');
-define('GSCFRMDFORM_VERSION_DB_VERSION', '2.1.1');
+define('GSCFRMDFORM_VERSION_VERSION', '2.1.2');
+define('GSCFRMDFORM_VERSION_DB_VERSION', '2.1.2');
 define('GSCFRMDFORM_VERSION_ROOT', __DIR__);
 define('GSCFRMDFORM_VERSION_URL', plugins_url('/', __FILE__));
 define('GSCFRMDFORM_VERSION_BASE_FILE', basename(__DIR__) . '/gsheetconnector-formidable-forms.php');
@@ -113,6 +113,12 @@ require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-error-logs.php';
 require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-feed-db.php';
 require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-privacy.php';
 require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-entries-analytics.php';
+// Webhook feeds (storage, AJAX handlers, sending on form submission).
+require_once GSCFRMDFORM_VERSION_ROOT . '/includes/webhook/class-gsfrmd-free-webhook.php';
+GSFRMD_Free_Webhook::instance();
+// Feed import / export.
+require_once GSCFRMDFORM_VERSION_ROOT . '/includes/class-gsfrmd-free-feed-import-export.php';
+GSFRMD_Free_Feed_Import_Export::register();
 if (is_admin()) {
 	require_once GSCFRMDFORM_VERSION_ROOT . '/includes/pages/gsfrmd-free-global-notices.php';
 }
@@ -414,6 +420,10 @@ class GSCFRMDFORM_Main
 		// Nonce check
 		check_ajax_referer('gs-ajax-nonce', 'security');
 
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+		}
+
 		// Validate required fields
 		if (
 			!isset($_POST['feed_name'], $_POST['formidableForms']) ||
@@ -448,6 +458,10 @@ class GSCFRMDFORM_Main
 	{
 		try {
 			check_ajax_referer('gs-ajax-nonce', 'security');
+
+			if (!current_user_can('manage_options')) {
+				wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+			}
 
 			// Ensure feed_id exists in the POST data
 			if (isset($_POST['feed_id'])) {
@@ -487,6 +501,14 @@ class GSCFRMDFORM_Main
 			wp_send_json_error(__('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms'));
 		}
 
+		// A feed without a connected spreadsheet cannot be enabled.
+		if ($status) {
+			$settings = GSFRMD_Feed_DB::gsfrm_instance()->get_config($feed_id);
+			if (empty($settings['sheet-id'])) {
+				wp_send_json_error(__('Connect this feed to a Google Sheet before changing its status to enabled.', 'gsheetconnector-formidable-forms'));
+			}
+		}
+
 		if (GSFRMD_Feed_DB::gsfrm_instance()->gsfrm_set_status($feed_id, $status)) {
 			wp_send_json_success(array(
 				'status'  => $status ? 1 : 0,
@@ -510,6 +532,10 @@ class GSCFRMDFORM_Main
 	{
 		// nonce check
 		check_ajax_referer('gs-ajax-nonce', 'security');
+
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+		}
 
 		global $wp_filesystem;
 
@@ -547,6 +573,10 @@ class GSCFRMDFORM_Main
 			// Nonce check
 			check_ajax_referer('gs-ajax-nonce', 'security');
 
+			if (!current_user_can('manage_options')) {
+				wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+			}
+
 			// Validate and sanitize input
 			if (isset($_POST['method_api_gscfrmdform'])) {
 				$method = sanitize_text_field(wp_unslash($_POST['method_api_gscfrmdform']));
@@ -577,6 +607,10 @@ class GSCFRMDFORM_Main
 		// nonce check
 		check_ajax_referer('gs-ajax-nonce', 'security');
 
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+		}
+
 		if (get_option('frmgsc_gs_token') != '') {
 
 			// Stored encrypted; revoke needs the plain token JSON.
@@ -605,6 +639,10 @@ class GSCFRMDFORM_Main
 		try {
 			// nonce checksave_gs_settings
 			check_ajax_referer('gs-ajax-nonce', 'security');
+
+			if (!current_user_can('manage_options')) {
+				wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+			}
 
 			// Anti-CSRF: the shared OAuth broker's client id/secret/redirect_uri
 			// are identical for every install of this plugin, so a `code` is not
@@ -711,6 +749,10 @@ class GSCFRMDFORM_Main
 	{
 		// nonce check.
 		check_ajax_referer('gs-ajax-nonce', 'security');
+
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'gsheetconnector-formidable-forms')));
+		}
 
 		// Initialize the WP_Filesystem
 		if (!function_exists('WP_Filesystem')) {
@@ -951,6 +993,7 @@ class GSCFRMDFORM_Main
 			wp_enqueue_style('frmdform-gs-connector-pro-feature', GSCFRMDFORM_VERSION_URL . 'assets/css/pro-feature.css', array(), GSCFRMDFORM_VERSION_VERSION);
 			wp_enqueue_style('frmdform-gs-connector-global', GSCFRMDFORM_VERSION_URL . 'assets/css/global.css', array(), GSCFRMDFORM_VERSION_VERSION);
 			wp_enqueue_style('frmdform-gs-connector-responsive', GSCFRMDFORM_VERSION_URL . 'assets/css/responsive.css', array(), GSCFRMDFORM_VERSION_VERSION);
+			wp_enqueue_style('frmdform-gs-webhook', GSCFRMDFORM_VERSION_URL . 'assets/css/gsfrmd-webhook.css', array('frmdform-gs-connector-responsive'), GSCFRMDFORM_VERSION_VERSION . '.' . filemtime(GSCFRMDFORM_VERSION_PATH . 'assets/css/gsfrmd-webhook.css'));
 		}
 	}
 
@@ -964,6 +1007,7 @@ class GSCFRMDFORM_Main
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the `page` query arg only to decide whether to enqueue assets; no state change.
 		if (is_admin() && (isset($_GET['page']) && ($_GET['page'] == 'formidable-form-google-sheet-config'))) {
 			wp_enqueue_script('frmdform-gs-connector-js', GSCFRMDFORM_VERSION_URL . 'assets/js/formidable-form-gs-connector.js', array(), GSCFRMDFORM_VERSION_VERSION, true);
+			wp_enqueue_script('frmdform-gs-webhook', GSCFRMDFORM_VERSION_URL . 'assets/js/gsfrmd-webhook.js', array('jquery'), GSCFRMDFORM_VERSION_VERSION . '.' . filemtime(GSCFRMDFORM_VERSION_PATH . 'assets/js/gsfrmd-webhook.js'), true);
 			// Chart.js + "Entries by Status" doughnut on the Dashboard tab.
 			wp_enqueue_script('frmdform-gs-chart-js', GSCFRMDFORM_VERSION_URL . 'assets/js/chart.umd.min.js', array(), '4.4.0', true);
 			wp_enqueue_script('frmdform-gs-charts', GSCFRMDFORM_VERSION_URL . 'assets/js/gsfrmd-charts.js', array('frmdform-gs-chart-js'), GSCFRMDFORM_VERSION_VERSION, true);
@@ -1172,6 +1216,8 @@ class GSCFRMDFORM_Main
 				'gscfrmdform_verify_manual',
 				'gscfrmdform_auth_method_service_account_json',
 				'is_new_client_secret_frmgsc',
+				'gsfrmd_webhooks',
+				'gsfrmd_webhook_next_id',
 			);
 			if (class_exists('GSFRMD_Feed_DB')) {
 				$gscfrmd_options_to_delete[] = GSFRMD_Feed_DB::OPT_SCHEMA_VERSION;

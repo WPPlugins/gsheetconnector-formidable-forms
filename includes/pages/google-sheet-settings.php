@@ -18,6 +18,7 @@ switch ($active_tab) {
             'general_settings' => esc_html__('General Settings', 'gsheetconnector-formidable-forms'),
             'role_settings'    => esc_html__('Role Permissions', 'gsheetconnector-formidable-forms'),
             'beta_version'     => esc_html__('Version Control', 'gsheetconnector-formidable-forms'),
+            'webhook'          => esc_html__('Webhooks', 'gsheetconnector-formidable-forms'),
         );
         foreach ($sub_tabs as $sub => $label) {
             $class = ($sub === $sub_tab) ? 'gsc-tab active' : 'gsc-tab';
@@ -32,6 +33,13 @@ switch ($active_tab) {
                 break;
             case 'beta_version':
                 include GSCFRMDFORM_VERSION_PATH . 'includes/pages/formidable-beta-version.php';
+                break;
+            case 'webhook':
+                echo '<div class="wrap w-100 m-0"><div class="inner-wrap w-100 bg-white p-40">';
+                include GSCFRMDFORM_VERSION_PATH . (absint(isset($_GET['webhook_id']) ? wp_unslash($_GET['webhook_id']) : 0)
+                    ? 'includes/pages/gsfrmd-edit-webhook.php'
+                    : 'includes/pages/gsfrmd-webhook.php');
+                echo '</div></div>';
                 break;
             case 'general_settings':
             default:

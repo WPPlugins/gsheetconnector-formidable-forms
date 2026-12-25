@@ -1,0 +1,2413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GSheetConnector For Formidable Forms\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-13 17:03+0530\n"
+"PO-Revision-Date: 2026-12-25 16:37+0530\n"
+"Last-Translator: POForge <noreply@poforge.com>\n"
+"Language-Team: ja <noreply@poforge.com>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.9\n"
+
+msgid ""
+"Settings were not saved: Sheet Name, Sheet ID, Tab Name and Tab ID are all "
+"required."
+msgstr ""
+"設定が保存されませんでした: シート名、シートID、タブ名、タブIDはすべて必須です。"
+
+msgid ""
+"Settings were not saved: the feed storage was not ready. Please reload this page "
+"and try again."
+msgstr ""
+"設定が保存されませんでした: フィードストレージが準備できていませんでした。このペー"
+"ジを再読み込みして、再試行してください。"
+
+msgid "Settings were not saved. Please try again."
+msgstr "設定が保存されませんでした。もう一度お試しください。"
+
+msgid "Failed to update status. Please try again."
+msgstr "ステータスの更新に失敗しました。もう一度お試しください。"
+
+msgid ""
+"Your Google sign-in session has expired. Please click \"Sign in with Google\" "
+"again."
+msgstr ""
+"あなたのGoogleサインインセッションは期限切れです。再度「Googleでサインイン」をク"
+"リックしてください。"
+
+msgid "Missing key."
+msgstr "キーが不足しています。"
+
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration) "
+msgstr "既存のクライアント/シークレットキーを使用（自動Google API設定）"
+
+msgid "View Google Sheet"
+msgstr "Googleシートを表示"
+
+msgid "Select how Formidable Forms should authenticate with Google Sheets."
+msgstr "Formidable FormsがGoogle Sheetsで認証する方法を選択してください。"
+
+msgid ""
+"Sign in with your Google account to connect Formidable Forms with Google Sheets. "
+"Once connected, your data syncs based on your settings. Learn more in the "
+"documentation"
+msgstr ""
+"あなたのGoogleアカウントでサインインして、Formidable FormsをGoogle Sheetsに接続しま"
+"す。接続後、あなたのデータは設定に基づいて同期されます。詳細はドキュメントで確認し"
+"てください。"
+
+msgid ""
+"Authentication failed. Your Google access token may be expired or invalid. Please "
+"deactivate and re-authenticate with the required permissions."
+msgstr ""
+"認証に失敗しました。あなたのGoogleアクセストークンは期限切れか無効かもしれません。"
+"必要な権限で無効にして再認証してください。"
+
+msgid ""
+"We do not store any of the data from your Google account on our servers - "
+"everything is processed and stored on your server. We take your privacy extremely "
+"seriously and ensure it is never misused."
+msgstr ""
+"私たちはあなたのGoogleアカウントのデータをサーバーに保存しません - すべてはあなたの"
+"サーバー上で処理され、保存されます。私たちはあなたのプライバシーを非常に重視してお"
+"り、それが誤用されることはありません。"
+
+msgid ""
+"Connect Formidable Forms to Google Sheets using your own Google Cloud project. "
+"Ideal for advanced users who need full API control, custom OAuth setup, and "
+"independent credential management."
+msgstr ""
+"あなた自身のGoogle Cloudプロジェクトを使用してFormidable FormsをGoogle Sheetsに接続"
+"します。完全なAPI制御、カスタムOAuth設定、独立した資格情報管理が必要な高度なユー"
+"ザーに最適です。"
+
+msgid ""
+"Authenticate directly with Google using a secure authentication flow without third-"
+"party dependency."
+msgstr ""
+"サードパーティの依存関係なしで、セキュアな認証フローを使用してGoogleと直接認証しま"
+"す。"
+
+msgid ""
+"Securely connect Formidable Forms to Google Sheets using a Google Cloud Service "
+"Account JSON key. Ideal for automated server-to-server syncing without requiring "
+"manual Google login."
+msgstr ""
+"Google CloudサービスアカウントJSONキーを使用してFormidable FormsをGoogle Sheetsに安"
+"全に接続します。手動でGoogleにログインすることなく、自動サーバー間同期に最適です。"
+
+msgid ""
+"Paste the Spreadsheet ID from your Google Sheet URL: https://docs.google.com/"
+"spreadsheets/d/SPREADSHEET_ID/edit"
+msgstr ""
+"あなたのGoogleシートURLからスプレッドシートIDを貼り付けてください: https://"
+"docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit"
+
+msgid "Active Plugins (%d)"
+msgstr "アクティブプラグイン (%d)"
+
+msgid ""
+"You're using GSheetConnector for Formidable Forms. To unlock more features "
+"consider "
+msgstr ""
+"あなたはFormidable FormsのためにGSheetConnectorを使用しています。より多くの機能を解"
+"除するには、"
+
+msgid "Your connection has expired or has not been set up yet."
+msgstr "あなたの接続は期限切れか、まだ設定されていません。"
+
+msgid ""
+"Please reauthenticate with your Google account to continue syncing data without "
+"interruptions."
+msgstr ""
+"データの同期を中断することなく続行するために、あなたのGoogleアカウントで再認証して"
+"ください。"
+
+msgid "Unlock Advance Features of Formidable Forms Pro version 🚀"
+msgstr "Formidable Forms Proバージョンの高度な機能を解除します 🚀"
+
+msgid ""
+"Control who can configure Google Sheets integration inside Contact Formidables "
+"forms."
+msgstr ""
+"Contact Formidablesのフォーム内でGoogle Sheets統合を設定できる人を制御します。"
+
+msgid ""
+"Only one active feed per form on the free plan - upgrade to PRO to enable more."
+msgstr ""
+"無料プランではフォームごとに1つのアクティブフィードのみ - PROにアップグレードしてよ"
+"り多くを有効にします。"
+
+msgid "Are you sure you want to delete this feed?"
+msgstr "このフィードを削除してもよろしいですか？"
+
+msgid ""
+"With PRO, you can create multiple feeds for a form and connect them to different "
+"Google Sheets."
+msgstr ""
+"PROでは、フォームに複数のフィードを作成し、異なるGoogle Sheetsに接続できます。"
+
+msgid "GSheetConnector For Formidable Forms"
+msgstr "GSheetConnector For Formidable Forms"
+
+msgid "Upgrade to Pro"
+msgstr "Proにアップグレード"
+
+msgid "Google Sheets"
+msgstr "Googleシート"
+
+msgid "Settings saved successfully."
+msgstr "設定が正常に保存されました。"
+
+msgid "Invalid nonce"
+msgstr "無効なノンス"
+
+msgid "You do not have permission to perform this action."
+msgstr "このアクションを実行する権限がありません。"
+
+msgid "Feed activated."
+msgstr "フィードがアクティブになりました。"
+
+msgid "Feed deactivated."
+msgstr "フィードが非アクティブになりました。"
+
+msgid ""
+"GSheetConnector Add-on requires Formidable Form plugin to be installed and "
+"activated."
+msgstr ""
+"GSheetConnectorアドオンは、Formidable Formプラグインがインストールされ、有効化され"
+"ていることを要求します。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "GSheetConnector for Formidable Forms"
+msgstr "GSheetConnector for Formidable Forms"
+
+msgid "Send Your Forms Data To Google Sheet"
+msgstr "あなたのフォームデータをGoogle Sheetsに送信する"
+
+msgid "Use Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "手動クライアント/シークレットキーを使用する（Google API設定を使用）"
+
+msgid "Authentication Required:"
+msgstr "認証が必要です："
+
+msgid "You must have to"
+msgstr "次のことが必要です"
+
+msgid "Authenticate using your Google Account"
+msgstr "Googleアカウントを使用して認証"
+
+msgid ""
+"along with Google Drive and Google Sheets Permissions in order to enable the "
+"settings for configuration."
+msgstr "設定の構成を有効にするために、Google DriveとGoogle Sheetsの権限も必要です。"
+
+msgid "Sheet Name"
+msgstr "シート名"
+
+msgid "Sheet ID"
+msgstr "シート ID"
+
+msgid "Tab Name"
+msgstr "タブ名"
+
+msgid "Tab ID"
+msgstr "タブ ID"
+
+msgid "Google Sheets Link"
+msgstr "Google Sheetsリンク"
+
+msgid "There's something wrong with your code..."
+msgstr "コードに何か問題があります..."
+
+msgid "Google Sheets Integration for Formidable Forms"
+msgstr "Formidable FormsのGoogle Sheets統合"
+
+msgid "Choose Google API Setting"
+msgstr "Google API設定を選択"
+
+msgid "Existing Client / Secret Key (Auto Setup)"
+msgstr "既存のクライアント/シークレットキー（自動セットアップ）"
+
+msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
+msgstr "手動クライアント/シークレットキー（Google API設定を使用）"
+
+msgid "Service Account (Recommended)"
+msgstr "サービスアカウント（推奨）"
+
+msgid "Google Account Connection"
+msgstr "Googleアカウント接続"
+
+msgid "Auto Setup"
+msgstr "自動セットアップ"
+
+msgid "click here"
+msgstr "ここをクリック"
+
+msgid "Authenticate with Your Google Account"
+msgstr "Googleアカウントで認証する"
+
+msgid "Click on the <strong>Sign in with Google</strong> button."
+msgstr "<strong>Googleでサインイン</strong>ボタンをクリックします。"
+
+msgid "Log in using your Google account."
+msgstr "Googleアカウントを使用してログインします。"
+
+msgid "Select the Google account where your Sheets are stored."
+msgstr "シートが保存されているGoogleアカウントを選択します。"
+
+msgid "Grant access to:"
+msgstr "アクセスを許可する:"
+
+msgid "Google Drive"
+msgstr "Googleドライブ"
+
+msgid "Click <strong>Allow</strong> to finish authorization."
+msgstr "<strong>許可</strong>をクリックして認証を完了します。"
+
+msgid "Save the authentication code if prompted."
+msgstr "プロンプトが表示された場合は、認証コードを保存してください。"
+
+msgid "This allows the plugin to securely sync your form data with Google Sheets."
+msgstr "これにより、プラグインはGoogle Sheetsと安全にフォームデータを同期できます。"
+
+msgid ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> and <strong>Google "
+"Sheets</strong> permissions were not granted during authentication with Google.</"
+"p>\n"
+"                                            <p class=\"fw-400 text-"
+"dark\"><strong>Refer to Step 4 in the Connection Guide shown alongside.</"
+"strong><br> Then, deactivate the connection and re-authorize it, ensuring both "
+"Google Drive and Google Sheets permissions are enabled.</p>"
+msgstr ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> と <strong>Google "
+"Sheets</strong> の権限が Google との認証中に付与されませんでした。</p>\n"
+"                                            <p class=\"fw-400 text-dark\"><strong>"
+"隣に表示されている接続ガイドのステップ 4 を参照してください。</strong><br> その後、"
+"接続を無効にして再認証し、Google Drive と Google Sheets の権限が有効になっているこ"
+"とを確認してください。</p>"
+
+msgid "Connect Your Google Account"
+msgstr "Googleアカウントを接続する"
+
+msgid ""
+"Securely link your Google account to start syncing form entries automatically."
+msgstr "安全にGoogleアカウントをリンクして、フォームエントリの自動同期を開始します。"
+
+msgid "Sign in with Google"
+msgstr "Google でサインイン"
+
+msgid "Client Token"
+msgstr "クライアントトークン"
+
+msgid "Save Client Token"
+msgstr "クライアントトークンを保存"
+
+msgid "Connected Email Account"
+msgstr "接続されたメールアカウント"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Deactivate"
+msgstr "無効化"
+
+msgid "Learn more."
+msgstr "詳細を学ぶ。"
+
+msgid "Connection Status & Next Steps"
+msgstr "接続状況と次のステップ"
+
+msgid ""
+"Your Google account has been successfully connected. You are now ready to sync "
+"your form submissions with Google Sheets securely and automatically."
+msgstr ""
+"あなたのGoogleアカウントは正常に接続されました。これで、Google Sheetsと安全かつ自動"
+"的にフォーム送信を同期する準備が整いました。"
+
+msgid "Create New Feed"
+msgstr "新しいフィードを作成"
+
+msgid "Select Google Spreadsheet"
+msgstr "Google スプレッドシートを選択"
+
+msgid "Add Labels in Sheet Headers Manually"
+msgstr "シートヘッダーにラベルを手動で追加"
+
+msgid "Enable Fields to Sync"
+msgstr "同期するフィールドを有効にする"
+
+msgid "PRO"
+msgstr "PRO"
+
+msgid "Customize the Headers Appearance"
+msgstr "ヘッダーの外観をカスタマイズ"
+
+msgid "Use Sync Settings (Past Entries)"
+msgstr "同期設定を使用する（過去のエントリ）"
+
+msgid "Upgrade to unlock"
+msgstr "アップグレードしてロックを解除"
+
+msgid "Connection Guide"
+msgstr "接続ガイド"
+
+msgid "Step-by-Step"
+msgstr "ステップバイステップ"
+
+msgid ""
+"Follow these steps to connect your Google account and start syncing your form data "
+"with Google Sheets."
+msgstr ""
+"これらの手順に従って、Googleアカウントを接続し、フォームデータをGoogle Sheetsと同期"
+"させます。"
+
+msgid "Step-1 Connect Your Google Account"
+msgstr "ステップ1 Googleアカウントを接続"
+
+msgid ""
+"Sign in with your Google account to start the automatic Google Sheets integration."
+msgstr "Googleアカウントでサインインして、自動Google Sheets統合を開始します。"
+
+msgid "Step-2 Choose Google Account"
+msgstr "ステップ2 Googleアカウントを選択"
+
+msgid "Choose the Google account where your Sheets are stored."
+msgstr "Sheetsが保存されているGoogleアカウントを選択します。"
+
+msgid "check our detailed guideline"
+msgstr "詳細なガイドラインを確認してください"
+
+msgid "Step-3 Review Access Information"
+msgstr "ステップ3 アクセス情報を確認"
+
+msgid "Google will show what information the plugin can access."
+msgstr "Googleは、プラグインがアクセスできる情報を表示します。"
+
+msgid "Step-4 Grant Required Permissions"
+msgstr "ステップ4 必要な権限を付与"
+
+msgid "Allow required permissions for Google Sheets and Drive access."
+msgstr "Google SheetsとDriveへのアクセスに必要な権限を許可します。"
+
+msgid "Step-5 Save Authentication Code"
+msgstr "ステップ5 認証コードを保存"
+
+msgid "Save the authentication code to complete the Google account connection."
+msgstr "Googleアカウント接続を完了するために認証コードを保存します。"
+
+msgid "Step-6 Integration Completed"
+msgstr "ステップ6 統合完了"
+
+msgid "Your Google account is now successfully connected."
+msgstr "あなたのGoogleアカウントは正常に接続されました。"
+
+msgid "Manual Google Sheets Integration"
+msgstr "手動Google Sheets統合"
+
+msgid "Custom API Credentials"
+msgstr "カスタムAPI資格情報"
+
+msgid ""
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
+msgstr ""
+"完全な認証制御のために独自のGoogle CloudクライアントIDとクライアントシークレットを"
+"使用して接続します。"
+
+msgid "Secure Authentication"
+msgstr "安全な認証"
+
+msgid "Advanced Configuration"
+msgstr "高度な設定"
+
+msgid ""
+"Set custom Redirect URIs, manage scopes, and configure API settings based on your "
+"project needs."
+msgstr ""
+"プロジェクトのニーズに基づいてカスタムリダイレクトURIを設定し、スコープを管理し、"
+"API設定を構成します。"
+
+msgid "Priority Technical Support"
+msgstr "優先技術サポート"
+
+msgid ""
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
+msgstr ""
+"セットアップ、トラブルシューティング、最適化のために、専門チームから迅速な支援を受"
+"けます。"
+
+msgid "Upgrade to Unlock"
+msgstr "アップグレードしてロックを解除"
+
+msgid "View Pro Features"
+msgstr "プロ機能を見る"
+
+msgid "Service Account Google Sheets Integration"
+msgstr "サービスアカウントGoogleシート統合"
+
+msgid "Secure JSON Authentication"
+msgstr "安全なJSON認証"
+
+msgid ""
+"Authenticate using a secure Google Cloud JSON key file for direct and encrypted "
+"communication with Google Sheets."
+msgstr ""
+"Google Sheetsとの直接かつ暗号化された通信のために、安全なGoogle Cloud JSONキーファ"
+"イルを使用して認証します。"
+
+msgid "No Authentication Login Required"
+msgstr "認証ログインは必要ありません"
+
+msgid ""
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
+msgstr ""
+"セットアップ中にGoogleアカウントのサインインを必要とせず、自動バックグラウンド同期"
+"を有効にします。"
+
+msgid "Direct Spreadsheet Access"
+msgstr "直接スプレッドシートアクセス"
+
+msgid ""
+"Share your Google Sheet with the service account email to enable automatic data "
+"transfer."
+msgstr ""
+"自動データ転送を有効にするために、サービスアカウントのメールアドレスでGoogleシート"
+"を共有してください。"
+
+msgid "Production-Ready & Reliable"
+msgstr "プロダクション準備完了 & 信頼性の高い"
+
+msgid ""
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
+msgstr ""
+"プロフェッショナルで高トラフィックな環境での安定した中断のない同期のために構築され"
+"ています。"
+
+msgid "Deactivate Integration"
+msgstr "統合を無効にする"
+
+msgid ""
+"Are you sure you want to deactivate Google Sheets integration? This will stop "
+"syncing your form entries."
+msgstr ""
+"Google Sheetsの統合を無効にしてもよろしいですか？これにより、フォームエントリの同期"
+"が停止します。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Formidable Forms Google Sheets Error"
+msgstr "Formidable Forms Google Sheetsエラー"
+
+msgid "Error log table not found."
+msgstr "エラーログテーブルが見つかりません。"
+
+msgid "Error Log"
+msgstr "エラーログ"
+
+msgid ""
+"Error logs are saved in the database. Please clear them regularly to avoid "
+"increasing the database size."
+msgstr ""
+"エラーログはデータベースに保存されています。データベースのサイズが増加しないよう"
+"に、定期的にクリアしてください。"
+
+msgid "Clear Logs"
+msgstr "ログをクリア"
+
+msgid "Download CSV"
+msgstr "CSVをダウンロード"
+
+msgid "Copy Logs"
+msgstr "ログをコピー"
+
+msgid "Copied successfully."
+msgstr "正常にコピーされました。"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Error ID"
+msgstr "エラーID"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "No logs found."
+msgstr "ログが見つかりませんでした。"
+
+msgid "Invalid security token."
+msgstr "無効なセキュリティトークンです。"
+
+msgid "JavaScript Error"
+msgstr "JavaScriptエラー"
+
+msgid "Logs are cleared."
+msgstr "ログがクリアされました。"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Form Name"
+msgstr "フォーム名"
+
+msgid "Feed Name"
+msgstr "フィード名"
+
+msgid "Sheet URL"
+msgstr "シート URL"
+
+msgid "No Formidable Forms are connected with Google Sheets."
+msgstr "Google Sheetsに接続されているFormidable Formsはありません。"
+
+msgid "Feed name already exists in the list, Please enter unique name of feed."
+msgstr "フィード名はリストに既に存在します。ユニークなフィード名を入力してください。"
+
+msgid "Could not create the feed."
+msgstr "フィードを作成できませんでした。"
+
+msgid "Feed not found."
+msgstr "フィードが見つかりません。"
+
+msgid "A feed with this name already exists. Please choose another name."
+msgstr "この名前のフィードはすでに存在します。別の名前を選択してください。"
+
+msgid "Please rate"
+msgstr "評価してください"
+
+msgid "on"
+msgstr "オン"
+
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+msgid "to help us spread the word."
+msgstr "私たちが情報を広める手助けをするために。"
+
+msgid "Version:"
+msgstr "バージョン:"
+
+msgid "GSheetConnector Support"
+msgstr "GSheetConnectorサポート"
+
+msgid "Docs"
+msgstr "ドキュメント"
+
+msgid "Plugins"
+msgstr "プラグイン"
+
+msgid "Support"
+msgstr "サポート"
+
+msgid "Auth Required"
+msgstr "認証が必要"
+
+msgid "Welcome To GSheetConnector"
+msgstr "GSheetConnectorへようこそ"
+
+msgid ""
+"GSheetConnector is a powerful automation plugin that syncs WordPress data with "
+"Google Sheets in real time. It supports WooCommerce, Easy Digital Downloads, and "
+"popular form plugins such as Contact Form 7, Gravity Forms, Elementor Forms, along "
+"with 10+ additional WordPress integrations for efficient data management."
+msgstr ""
+"GSheetConnectorは、WordPressデータをリアルタイムでGoogleシートと同期する強力な自動"
+"化プラグインです。WooCommerce、Easy Digital Downloads、およびContact Form 7、"
+"Gravity Forms、Elementor Formsなどの人気のあるフォームプラグインをサポートし、効率"
+"的なデータ管理のために10以上の追加のWordPress統合を提供します。"
+
+msgid "Let's Connect"
+msgstr "接続しましょう"
+
+msgid "Setup Guide & Troubleshooting"
+msgstr "セットアップガイドとトラブルシューティング"
+
+msgid ""
+"Sync Formidable Forms data with Google Sheets in real-time effortlessly and "
+"accurately."
+msgstr ""
+"Formidable FormsのデータをGoogle Sheetsとリアルタイムで容易かつ正確に同期します。"
+
+msgid "Getting Started"
+msgstr "始めに"
+
+msgid "Installation Process"
+msgstr "インストールプロセス"
+
+msgid "Integration with Google (Existing Method)"
+msgstr "Googleとの統合（既存の方法）"
+
+msgid "Plugin Settings"
+msgstr "プラグイン設定"
+
+msgid "Docs & Troubleshooting"
+msgstr "ドキュメントとトラブルシューティング"
+
+msgid "Licence Management"
+msgstr "ライセンス管理"
+
+msgid "Renew Subscription"
+msgstr "サブスクリプションを更新"
+
+msgid "Cancel Subscription"
+msgstr "サブスクリプションをキャンセル"
+
+msgid "Upgrade Plugin"
+msgstr "プラグインをアップグレード"
+
+msgid "How to Enable Debugging in WordPress"
+msgstr "WordPressでデバッグを有効にする方法"
+
+msgid "Invalid OAuth2 token"
+msgstr "無効なOAuth2トークン"
+
+msgid "Change Date/Time Format and Time Zone in Google Sheets"
+msgstr "Google Sheetsで日付/時刻形式とタイムゾーンを変更する"
+
+msgid "Additional Resources"
+msgstr "追加リソース"
+
+msgid "Integration with Google (Manual Method)"
+msgstr "Googleとの統合（手動の方法）"
+
+msgid "Integration with Google (Service Method)"
+msgstr "Googleとの統合（サービスの方法）"
+
+msgid "Plugin Feed Pro Settings"
+msgstr "プラグインフィードプロ設定"
+
+msgid "System Status"
+msgstr "システムステータス"
+
+msgid "Role Settings"
+msgstr "ロール設定"
+
+msgid "Plugins by Category"
+msgstr "カテゴリ別プラグイン"
+
+msgid "Find the perfect connector for your WordPress workflow."
+msgstr "あなたのWordPressワークフローに最適なコネクタを見つけましょう。"
+
+msgid "Contact Form Connectors"
+msgstr "コンタクトフォームコネクタ"
+
+msgid "6 plugins available"
+msgstr "利用可能なプラグインは6個"
+
+msgid "eCommerce Connectors"
+msgstr "eコマースコネクタ"
+
+msgid "2 plugins available"
+msgstr "利用可能なプラグインは2個"
+
+msgid "Page Builder Forms"
+msgstr "ページビルダーフォーム"
+
+msgid "3 plugins available"
+msgstr "利用可能なプラグインは3個"
+
+msgid "WP Core Connector"
+msgstr "WPコアコネクタ"
+
+msgid "1 plugin available"
+msgstr "利用可能なプラグインは1個"
+
+msgid "Free Plugins"
+msgstr "無料プラグイン"
+
+msgid "12 plugins available"
+msgstr "利用可能なプラグインは12個"
+
+msgid "Need more support? We're here to help."
+msgstr "さらにサポートが必要ですか？私たちが助けます。"
+
+msgid "Submit a Support Ticket"
+msgstr "サポートチケットを提出する"
+
+msgid "Our fast and friendly support team is always happy to help!"
+msgstr ""
+"私たちの迅速でフレンドリーなサポートチームは、いつでもお手伝いすることを喜んでいま"
+"す！"
+
+msgid "Amazing Key Features"
+msgstr "驚くべき主な機能"
+
+msgid "Everything You Need to Sync Data"
+msgstr "データを同期するために必要なすべて"
+
+msgid ""
+"Common features shared across every GSheetConnector Pro add-on - built for "
+"reliability, flexibility, and scale."
+msgstr ""
+"全てのGSheetConnector Proアドオンに共通する機能 - 信頼性、柔軟性、スケールのために"
+"構築されています。"
+
+msgid "Google Sheets API v4"
+msgstr "Google Sheets API v4"
+
+msgid "One-Click Authentication"
+msgstr "ワンクリック認証"
+
+msgid "Authenticated Email Display"
+msgstr "認証済みメール表示"
+
+msgid "Click & Fetch Automation"
+msgstr "クリック＆フェッチ自動化"
+
+msgid "Create New Spreadsheet"
+msgstr "新しいスプレッドシートを作成"
+
+msgid "Image / PDF Attachment Link"
+msgstr "画像 / PDF 添付リンク"
+
+msgid "Manual Sheet / Tab Name"
+msgstr "手動シート / タブ名"
+
+msgid "Automated Sheet & Tab"
+msgstr "自動シート＆タブ"
+
+msgid "Multiple Feeds to Sheets"
+msgstr "複数のフィードをシートに"
+
+msgid "Drag-and-Drop Column Order"
+msgstr "ドラッグ＆ドロップ列順"
+
+msgid "Headers On / Off + Rename"
+msgstr "ヘッダーのオン / オフ + 名前変更"
+
+msgid "Freeze & Color Headers"
+msgstr "ヘッダーを固定＆色付け"
+
+msgid "Cron Schedule"
+msgstr "Cronスケジュール"
+
+msgid "Sync Past Entries"
+msgstr "過去のエントリーを同期"
+
+msgid "Scheduled Cron Sync"
+msgstr "スケジュールされたCron同期"
+
+msgid "Role Management"
+msgstr "役割管理"
+
+msgid "Multi-Language Support"
+msgstr "多言語サポート"
+
+msgid "Multi-Site Support"
+msgstr "マルチサイトサポート"
+
+msgid "Latest WP & PHP Support"
+msgstr "最新のWP＆PHPサポート"
+
+msgid "View Full Features"
+msgstr "すべての機能を見る"
+
+msgid "Form"
+msgstr "フォーム"
+
+msgid "Processing"
+msgstr "処理中"
+
+msgid "Sheet"
+msgstr "シート"
+
+msgid "Instant"
+msgstr "インスタント"
+
+msgid "Real-time updates"
+msgstr "リアルタイム更新"
+
+msgid "100%"
+msgstr "100%"
+
+msgid "Accuracy"
+msgstr "精度"
+
+msgid "Flexible"
+msgstr "柔軟な"
+
+msgid "Custom mapping"
+msgstr "カスタムマッピング"
+
+msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
+msgstr "既存のクライアント/シークレットキーを使用する（自動Google API構成）"
+
+msgid "Google Sheets Setup Required"
+msgstr "Google Sheets の設定が必要です"
+
+msgid "Your selected method is:"
+msgstr "選択した方法は次のとおりです:"
+
+msgid ""
+"To start sending form entries to Google Sheets, connect your Google account first."
+msgstr ""
+"Google Sheetsにフォームの入力を送信するには、まずGoogleアカウントを接続してくださ"
+"い。"
+
+msgid "Click the Sign in with Google button"
+msgstr "Googleでサインインボタンをクリック"
+
+msgid "Log in using your Google account"
+msgstr "Googleアカウントを使用してログイン"
+
+msgid "Select the Google account where your Sheets are stored"
+msgstr "シートが保存されているGoogleアカウントを選択"
+
+msgid "Grant access to Google Drive & Google Sheets"
+msgstr "Google DriveとGoogle Sheetsへのアクセスを付与"
+
+msgid "Save the authentication code if prompted"
+msgstr "プロンプトが表示された場合は、認証コードを保存してください"
+
+msgid "Go to Integration Setup"
+msgstr "統合設定に移動"
+
+msgid "Not Connected"
+msgstr "未接続"
+
+msgid "Back to Feeds List"
+msgstr "フィードリストに戻る"
+
+msgid "Feed Details"
+msgstr "フィードの詳細"
+
+msgid ""
+"Displays the form and feed information used for Google Sheets synchronization."
+msgstr "Google Sheetsの同期に使用されるフォームとフィードの情報を表示します。"
+
+msgid "Form ID"
+msgstr "フォームID"
+
+msgid "Timestamp"
+msgstr "タイムスタンプ"
+
+msgid "Manual Google Sheets Configuration"
+msgstr "手動 Google Sheets 設定"
+
+msgid "Connect your Google Sheet by entering the required sheet information."
+msgstr "必要なシート情報を入力して、Google シートを接続します。"
+
+msgid "Google Spreadsheet Name"
+msgstr "Googleスプレッドシート名"
+
+msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
+msgstr ""
+"Google スプレッドシートの正確な名前を入力してください（Google シートに表示されてい"
+"る通り）。"
+
+msgid "Please fill out this field"
+msgstr "このフィールドを入力してください"
+
+msgid "Google Spreadsheet ID"
+msgstr "GoogleスプレッドシートID"
+
+msgid "Google Spreadsheet Tab Name"
+msgstr "Google スプレッドシートタブ名"
+
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr ""
+"Google スプレッドシートの下部から正確なシートタブ名（例：Sheet1）を入力してくださ"
+"い。"
+
+msgid "Google Spreadsheet Tab ID"
+msgstr "GoogleスプレッドシートタブID"
+
+msgid "Get the Tab ID from your sheet URL after gid=."
+msgstr "gid=の後にあるシート URL からタブ ID を取得してください。"
+
+msgid "View Spreadsheet"
+msgstr "スプレッドシートを表示"
+
+msgid "Spreadsheet Download (PRO)"
+msgstr "スプレッドシートダウンロード (PRO)"
+
+msgid "Save Settings"
+msgstr "設定を保存"
+
+msgid "Unlock Advanced Features with Form Feeds"
+msgstr "フォームフィードで高度な機能をアンロック"
+
+msgid "FREE users get special upgrade pricing"
+msgstr "無料ユーザーは特別なアップグレード価格を受け取ります"
+
+msgid "Automatic Google Sheet Configuration"
+msgstr "自動 Google シート構成"
+
+msgid "Auto fetch Google Sheets list"
+msgstr "Google シートリストを自動取得"
+
+msgid "Auto detect sheet tabs"
+msgstr "シートタブを自動検出"
+
+msgid "One-click configuration"
+msgstr "ワンクリック設定"
+
+msgid "Real-time entry sync"
+msgstr "リアルタイムエントリー同期"
+
+msgid "Select Fields to Sync & Conditional Logic"
+msgstr "同期するフィールドと条件付きロジックを選択"
+
+msgid "Drag & drop field reordering"
+msgstr "ドラッグ＆ドロップフィールドの並べ替え"
+
+msgid "Rename column headers"
+msgstr "列ヘッダーの名前を変更"
+
+msgid "Select specific fields to sync"
+msgstr "同期する特定のフィールドを選択"
+
+msgid "Apply rules based on form values"
+msgstr "フォームの値に基づいてルールを適用"
+
+msgid "Sync data only when conditions match"
+msgstr "条件が一致した場合のみデータを同期"
+
+msgid "Header Settings & Sheet Sorting"
+msgstr "ヘッダー設定とシートの並べ替え"
+
+msgid "Freeze header row"
+msgstr "ヘッダー行を固定"
+
+msgid "Custom font styling"
+msgstr "カスタムフォントスタイリング"
+
+msgid "Header & row color control"
+msgstr "ヘッダーと行の色の制御"
+
+msgid "Sort by any column"
+msgstr "任意の列でソート"
+
+msgid "Google Sheets Data Sync & Cron Schedule"
+msgstr "Google Sheets データ同期と Cron スケジュール"
+
+msgid "Bulk sync past entries"
+msgstr "過去のエントリを一括同期"
+
+msgid "Date range sync"
+msgstr "日付範囲の同期"
+
+msgid "Automatic scheduled re-sync"
+msgstr "自動スケジュール再同期"
+
+msgid "Recurring, weekly or one-time runs"
+msgstr "定期的、週ごと、または一度の実行"
+
+msgid "Set-and-forget background sync"
+msgstr "設定して忘れるバックグラウンド同期"
+
+msgid "Real-time entry updates"
+msgstr "リアルタイムのエントリ更新"
+
+msgid "Automatic Google Sheets Configuration"
+msgstr "自動Google Sheets設定"
+
+msgid ""
+"Automatic configure your Google Sheets and start syncing form submissions in real "
+"time."
+msgstr ""
+"Google Sheetsを自動的に設定し、フォームの送信をリアルタイムで同期し始めます。"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Create New"
+msgstr "新規作成"
+
+msgid "Fetch Sheets"
+msgstr "シートを取得"
+
+msgid "Spreadsheet Name and URL not showing?"
+msgstr "スプレッドシート名とURLが表示されない？"
+
+msgid "Click Here"
+msgstr "ここをクリック"
+
+msgid "to fetch sheets."
+msgstr "シートを取得するため。"
+
+msgid "Select Fields to Sync"
+msgstr "同期するフィールドを選択"
+
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if needed."
+msgstr ""
+"Google Sheetsに送信したいフィールドを有効にし、必要に応じて列名を変更してください。"
+
+msgid "Field List"
+msgstr "フィールドリスト"
+
+msgid "Submission Info"
+msgstr "提出情報"
+
+msgid "Select All Fields"
+msgstr "すべてのフィールドを選択"
+
+msgid "Entry ID"
+msgstr "エントリーID"
+
+msgid "Conditional Logic"
+msgstr "条件付きロジック"
+
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"フィールド設定の「条件付きロジックを有効にする」オプションを使用すると、値に基づい"
+"て Google シートへの送信を動的に表示または非表示にするルールを作成できます。"
+
+msgid "Process this feed if"
+msgstr "このフィードを処理する場合"
+
+msgid "Header Settings"
+msgstr "ヘッダー設定"
+
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for better "
+"readability and organization."
+msgstr ""
+"シートのヘッダーと行の外観と動作をカスタマイズして、読みやすさと整理を向上させま"
+"す。"
+
+msgid "Header Behavior"
+msgstr "ヘッダーの動作"
+
+msgid "Freeze Header"
+msgstr "ヘッダーを固定"
+
+msgid "Sheet Sorting"
+msgstr "シートの並べ替え"
+
+msgid "Sort Column"
+msgstr "ソート列"
+
+msgid "Select Column"
+msgstr "列を選択"
+
+msgid "Header Style"
+msgstr "ヘッダースタイル"
+
+msgid "Header Appearance"
+msgstr "ヘッダーの外観"
+
+msgid "Font Color"
+msgstr "フォントカラー"
+
+msgid "Row Style"
+msgstr "行スタイル"
+
+msgid "Header Background"
+msgstr "ヘッダーの背景"
+
+msgid "Odd Row Color"
+msgstr "奇数行の色"
+
+msgid "Even Row Color"
+msgstr "偶数行の色"
+
+msgid "Row Appearance"
+msgstr "行の外観"
+
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+msgid "Google Sheets Data Sync"
+msgstr "Google Sheets データ同期"
+
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a date "
+"range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+"過去のフォーム送信を接続されたGoogleシートに簡単に同期できます。日付範囲を選択し、"
+"スプレッドシートが完全で最新の状態を保つことを確認してください。"
+
+msgid " Sync All Submissions"
+msgstr "すべての提出を同期"
+
+msgid " Sync by Date Range"
+msgstr "日付範囲で同期"
+
+msgid "From Date"
+msgstr "開始日"
+
+msgid "To Date"
+msgstr "終了日"
+
+msgid "Sync Entries"
+msgstr "エントリを同期"
+
+msgid ""
+"Automatically re-sync this feed to Google Sheets on a schedule - every few "
+"minutes, weekly, or once at a chosen date and time."
+msgstr ""
+"選択したスケジュールでこのフィードを Google Sheets に自動で再同期します - 数分ご"
+"と、週ごと、または選択した日付と時間に一度。"
+
+msgid "Automatic Scheduling"
+msgstr "自動スケジューリング"
+
+msgid "Not Scheduled"
+msgstr "スケジュールされていません"
+
+msgid "Schedule Recurrence"
+msgstr "スケジュールの繰り返し"
+
+msgid "Every week on…"
+msgstr "毎週…に"
+
+msgid "One time run at…"
+msgstr "一度だけ…で実行"
+
+msgid "Every Ten Minutes"
+msgstr "毎10分"
+
+msgid "Every Thirty Minutes"
+msgstr "毎30分"
+
+msgid "Once Daily"
+msgstr "毎日1回"
+
+msgid "Twice Daily"
+msgstr "毎日2回"
+
+msgid "Every Fifteen Days"
+msgstr "毎15日"
+
+msgid "Monthly"
+msgstr "月間"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Pick Date"
+msgstr "日付を選択"
+
+msgid "Pick Time"
+msgstr "時間を選択"
+
+msgid "About GSheetConnector"
+msgstr "GSheetConnectorについて"
+
+msgid "Built by Experts. Trusted by Thousands."
+msgstr "専門家によって構築され、何千人もの信頼を得ています。"
+
+msgid ""
+"Led by experienced developers and powered by a passionate team, GSheetConnector "
+"helps WordPress users automate their workflows with confidence."
+msgstr ""
+"経験豊富な開発者によって主導され、情熱的なチームによって支えられるGSheetConnector"
+"は、WordPressユーザーが自信を持ってワークフローを自動化するのを助けます。"
+
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you can "
+"spend less time managing data."
+msgstr ""
+"私たちは、迅速で安全、かつ使いやすいツールの構築に注力しています。これにより、デー"
+"タ管理にかかる時間を短縮できます。"
+
+msgid "WordPress Plugin Founder"
+msgstr "WordPressプラグイン創設者"
+
+msgid "Product Lead & Visionary"
+msgstr "プロダクトリード & ビジョナリー"
+
+msgid "Abdullah Kaludi"
+msgstr "アブドゥラ・カルディ"
+
+msgid "Founder & Lead Developer"
+msgstr "創設者 & リード開発者"
+
+msgid "Meet Our Core Team"
+msgstr "私たちのコアチームに会いましょう"
+
+msgid "Our Mission"
+msgstr "私たちの使命"
+
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for every "
+"WordPress user - from beginners to enterprise teams."
+msgstr ""
+"私たちの使命は、すべてのWordPressユーザーにとって、フォームの自動化をシンプルで安"
+"全、かつ信頼できるものにすることです。初心者から企業チームまで。"
+
+msgid "Fast & Reliable Data Sync"
+msgstr "迅速かつ信頼性の高いデータ同期"
+
+msgid "100% Secure Authentication"
+msgstr "100%安全な認証"
+
+msgid "Real-Time Google Sheets Updates"
+msgstr "リアルタイムのGoogle Sheets更新"
+
+msgid "Easy Setup & Configuration"
+msgstr "簡単なセットアップと構成"
+
+msgid "Dedicated Support Team"
+msgstr "専任サポートチーム"
+
+msgid "Forms Successfully Synced"
+msgstr "フォームが正常に同期されました"
+
+msgid "Trusted by Active Users"
+msgstr "アクティブユーザーに信頼されています"
+
+msgid "Reliable Uptime"
+msgstr "信頼性のある稼働時間"
+
+msgid "Dedicated Support"
+msgstr "専任サポート"
+
+msgid "Add-ons & Extensions"
+msgstr "アドオン & 拡張機能"
+
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, manage, and "
+"activate extensions to unlock advanced features."
+msgstr ""
+"強力なアドオンでGoogle Sheets統合を拡張します。拡張機能をインストール、管理、アク"
+"ティブ化して、先進的な機能をアンロックします。"
+
+msgid "Formidable Forms Google Sheet Connector"
+msgstr "Formidable Forms Google シートコネクタ"
+
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track "
+"submissions, and simplify data reporting with real-time integration."
+msgstr ""
+"Formidable Forms のエントリーを Google シートに自動的に同期します。リードを管理し、"
+"提出を追跡し、リアルタイム統合でデータ報告を簡素化します。"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Free"
+msgstr "無料"
+
+msgid "CF7 Google Sheet Connector"
+msgstr "CF7 Google シートコネクタ"
+
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data efficiently "
+"without manual export."
+msgstr ""
+"Contact Form 7をGoogle Sheetsに簡単に接続し、フォームの送信をリアルタイムで自動的に"
+"同期します。すべてのエントリーは選択したスプレッドシートに即座に追加され、リード、"
+"問い合わせ、顧客データを手動でエクスポートせずに効率的に管理できます。"
+
+msgid "WPForms Google Sheet Connector"
+msgstr "WPForms Google シートコネクタ"
+
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+"WPFormsをGoogle Sheetsと統合し、フォームのエントリーをスプレッドシートに直接自動送"
+"信します。リードを追跡し、顧客データを管理し、シームレスなGoogle Sheets統合とリアル"
+"タイム同期でレポートを効率化します。"
+
+msgid "Gravity Forms Google Sheet Connector"
+msgstr "Gravity Forms Google シートコネクタ"
+
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form submissions to "
+"your spreadsheet. Simplify data management, improve workflow automation, and keep "
+"all entries organized in one secure location."
+msgstr ""
+"Gravity FormsをGoogle Sheetsに接続し、フォームの送信をスプレッドシートに自動的に"
+"プッシュします。データ管理を簡素化し、ワークフローの自動化を改善し、すべてのエント"
+"リーを1つの安全な場所に整理します。"
+
+msgid "Ninja Forms Google Sheet Connector"
+msgstr "Ninja Forms Google シートコネクタ"
+
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently with "
+"instant spreadsheet updates and easy reporting."
+msgstr ""
+"Ninja Formsの送信をワンクリック統合でGoogle Sheetsに自動同期します。リードをキャッ"
+"チし、応答を監視し、即時のスプレッドシート更新と簡単なレポートでデータを効率的に管"
+"理します。"
+
+msgid "Forminator Forms Google Sheet Connector"
+msgstr "Forminator Forms Google シートコネクタ"
+
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form entries "
+"in your spreadsheet. Eliminate manual data entry and ensure accurate, real-time "
+"syncing for better data tracking and analysis."
+msgstr ""
+"Forminator FormsをGoogle Sheetsと統合し、フォームのエントリーをスプレッドシートに自"
+"動的に保存します。手動データ入力を排除し、正確でリアルタイムの同期を確保して、デー"
+"タの追跡と分析を向上させます。"
+
+msgid "Fluent Forms Google Sheet Connector"
+msgstr "Fluent Forms Google シートコネクタ"
+
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every "
+"form entry is instantly added to your selected spreadsheet, helping you manage "
+"leads, customer inquiries, and business data without manual export. Streamline "
+"your workflow, improve reporting accuracy, and keep all submissions organized with "
+"seamless Google Sheets integration."
+msgstr ""
+"Fluent Formsの送信をリアルタイムでGoogle Sheetsに自動的に同期します。すべてのフォー"
+"ムエントリーは即座に選択したスプレッドシートに追加され、リード、顧客の問い合わせ、"
+"ビジネスデータを手動でエクスポートすることなく管理できます。ワークフローを合理化"
+"し、報告の正確性を向上させ、すべての送信を整理された状態で保つためにシームレスな"
+"Google Sheets統合を実現します。"
+
+msgid "Elementor Forms Google Sheet Connector"
+msgstr "Elementor Forms Google シートコネクタ"
+
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new form "
+"submissions to your spreadsheet, manage leads efficiently, and simplify reporting "
+"with real-time data synchronization."
+msgstr ""
+"Elementor Forms を Google シートと瞬時に同期します。新しいフォームの提出を自動的に"
+"スプレッドシートに追加し、リードを効率的に管理し、リアルタイムデータ同期で報告を簡"
+"素化します。"
+
+msgid "Avada Forms Google Sheet Connector"
+msgstr "Avada Forms Google シートコネクタ"
+
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries to "
+"your spreadsheet. Streamline lead management, automate data collection, and "
+"improve business reporting with seamless integration."
+msgstr ""
+"Avada Forms を Google シートに接続し、フォームエントリーを自動的にスプレッドシート"
+"に転送します。リード管理を効率化し、データ収集を自動化し、シームレスな統合でビジネ"
+"ス報告を改善します。"
+
+msgid "Available PRO Version"
+msgstr "利用可能な PRO バージョン"
+
+msgid "Divi Forms Google Sheet Connector"
+msgstr "Divi Forms Google シートコネクタ"
+
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions in real-"
+"time. Store customer data securely, track inquiries efficiently, and eliminate "
+"manual spreadsheet updates."
+msgstr ""
+"Divi Forms を Google シートと統合し、リアルタイムで提出を自動的に同期します。顧客"
+"データを安全に保存し、問い合わせを効率的に追跡し、手動のスプレッドシート更新を排除"
+"します。"
+
+msgid "WP Core Google Sheet Connector"
+msgstr "WP Core Google シートコネクタ"
+
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) to "
+"Google Sheets. Simplify website data tracking, automate record keeping, and "
+"centralize important information in one organized spreadsheet."
+msgstr ""
+"WordPress コアデータ（コメントやカスタム提出など）を Google シートに自動的に送信し"
+"ます。ウェブサイトのデータ追跡を簡素化し、記録管理を自動化し、重要な情報を整理され"
+"たスプレッドシートに集中させます。"
+
+msgid "WooCommerce Google Sheet Connector"
+msgstr "WooCommerce Google シートコネクタ"
+
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order details, "
+"customer information, and transaction data in real-time for easy reporting, "
+"accounting, and business analysis."
+msgstr ""
+"WooCommerce の注文を Google シートと自動的に同期します。注文の詳細、顧客情報、取引"
+"データをリアルタイムで保存し、報告、会計、ビジネス分析を容易にします。"
+
+msgid "Easy Digital Downloads Google Sheet Connector"
+msgstr "Easy Digital Downloads Google シートコネクタ"
+
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. "
+"Track digital product sales, monitor transactions, and manage customer data "
+"effortlessly with real-time spreadsheet integration."
+msgstr ""
+"Easy Digital Downloads (EDD) の注文詳細を Google シートに自動的に送信します。デジタ"
+"ル製品の販売を追跡し、取引を監視し、リアルタイムのスプレッドシート統合で顧客データ"
+"を簡単に管理します。"
+
+msgid "Installed & Active Plugins"
+msgstr "インストール済み & アクティブなプラグイン"
+
+msgid ""
+"View and manage all currently installed and active connectors on your site. You "
+"can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+"現在インストールされているすべてのコネクタを表示および管理します。ここからプラグイ"
+"ンをアクティブ化、非アクティブ化、またはアップグレードできます。"
+
+msgid "Pro"
+msgstr "プロ"
+
+msgid "View Docs"
+msgstr "ドキュメントを見る"
+
+msgid "Recommended Plugins"
+msgstr "推奨プラグイン"
+
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get more "
+"value from your Google Sheets integration."
+msgstr ""
+"ワークフローを強化し、Google Sheets統合からより多くの価値を得るための推奨プラグイン"
+"を見つけましょう。"
+
+msgid "Pro Active"
+msgstr "プロアクティブ"
+
+msgid "Already Active"
+msgstr "すでにアクティブ"
+
+msgid "Activate"
+msgstr "有効化"
+
+msgid "Get Pro"
+msgstr "プロを取得"
+
+msgid "Explore More Plugins"
+msgstr "さらにプラグインを探す"
+
+msgid "Discover the right connector for your workflow and automate data syncing."
+msgstr "ワークフローに適したコネクタを見つけて、データの同期を自動化しましょう。"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Forms"
+msgstr "フォーム"
+
+msgid "Page Builders"
+msgstr "ページビルダー"
+
+msgid "eCommerce"
+msgstr "eコマース"
+
+msgid "View Demo"
+msgstr "デモを見る"
+
+msgid "Deactivate Plugin"
+msgstr "プラグインを無効化"
+
+msgid "Are you sure you want to deactivate this plugin?"
+msgstr "このプラグインを無効化してもよろしいですか？"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Unlock Beta Version Control"
+msgstr "ベータ版コントロールを解除"
+
+msgid "Test upcoming features before official release"
+msgstr "公式リリース前に今後の機能をテスト"
+
+msgid "Early Access"
+msgstr "早期アクセス"
+
+msgid "Get updates before public release"
+msgstr "公開リリース前に更新を取得"
+
+msgid "Test new features in advance"
+msgstr "新機能を事前にテスト"
+
+msgid "Try improvements early"
+msgstr "改善を早期に試す"
+
+msgid "Stay ahead with new changes"
+msgstr "新しい変更に先んじる"
+
+msgid "Testing Purpose"
+msgstr "テスト目的"
+
+msgid "Features may still be under testing"
+msgstr "機能はまだテスト中の可能性があります"
+
+msgid "Some options may change later"
+msgstr "いくつかのオプションは後で変更される可能性があります"
+
+msgid "Minor issues may occur"
+msgstr "軽微な問題が発生する可能性があります"
+
+msgid "Used for feedback and improvements"
+msgstr "フィードバックと改善のために使用されます"
+
+msgid "Safety Notice"
+msgstr "安全通知"
+
+msgid "Recommended for staging sites"
+msgstr "ステージングサイトに推奨"
+
+msgid "Avoid enabling on live websites"
+msgstr "ライブウェブサイトでの有効化は避けてください"
+
+msgid "Take backup before testing"
+msgstr "テスト前にバックアップを取ってください"
+
+msgid "Disable anytime if needed"
+msgstr "必要に応じていつでも無効にできます"
+
+msgid "Update Control"
+msgstr "更新コントロール"
+
+msgid "Receive beta notifications"
+msgstr "ベータ通知を受け取る"
+
+msgid "Updates are not installed automatically"
+msgstr "更新は自動的にインストールされません"
+
+msgid "You control when to update"
+msgstr "更新のタイミングはあなたが決めます"
+
+msgid "Switch on/off anytime"
+msgstr "いつでもオン/オフを切り替え"
+
+msgid "Beta Program Access"
+msgstr "ベータプログラムアクセス"
+
+msgid ""
+"Get early access to upcoming features and improvements before they are officially "
+"released. Beta versions may include experimental updates and should be used for "
+"testing purposes only."
+msgstr ""
+"正式にリリースされる前に、今後の機能や改善に早期アクセスを取得します。ベータ版には"
+"実験的な更新が含まれる場合があり、テスト目的のみで使用する必要があります。"
+
+msgid "Enable Beta Updates"
+msgstr "ベータ更新を有効にする"
+
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be installed "
+"automatically."
+msgstr ""
+"通知を受け取り、ベータリリースにアクセスします。更新は自動的にインストールされませ"
+"ん。"
+
+msgid "Beta Usage Notice"
+msgstr "ベータ使用通知"
+
+msgid "Beta versions may include unfinished or experimental features"
+msgstr "ベータ版には未完成または実験的な機能が含まれる場合があります"
+
+msgid "Some features may change or be removed in future updates"
+msgstr "将来の更新で一部の機能が変更されたり削除されたりする可能性があります"
+
+msgid "Minor bugs or performance issues may occur"
+msgstr "軽微なバグやパフォーマンスの問題が発生する可能性があります"
+
+msgid "We recommend enabling beta only on test or staging sites"
+msgstr "テストまたはステージングサイトでのみベータを有効にすることをお勧めします"
+
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live production "
+"websites without proper backups."
+msgstr ""
+"ベータ版はテスト目的で使用されます。適切なバックアップなしに本番のライブウェブサイ"
+"トで有効にしないでください。"
+
+msgid "Formidable Forms feeds connected with Google Sheets."
+msgstr "Google Sheetsに接続されたFormidable Forms。"
+
+msgid "You do not have permission to access this page."
+msgstr "このページにアクセスする権限がありません。"
+
+msgid "System Information"
+msgstr "システム情報"
+
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support."
+msgstr ""
+"トラブルシューティングとサポートのために、プラグイン、サーバー、および WordPress 設"
+"定に関する詳細情報を表示します。"
+
+msgid "Copy System Info"
+msgstr "システム情報をコピー"
+
+msgid "GSheetConnector"
+msgstr "GSheetConnector"
+
+msgid "Plugin name"
+msgstr "プラグイン名"
+
+msgid "Plugin Version"
+msgstr "プラグインバージョン"
+
+msgid "Plugin Subscription Plan"
+msgstr "プラグインサブスクリプションプラン"
+
+msgid "Integration Method"
+msgstr "統合方法"
+
+msgid "Google Drive Permission"
+msgstr "Google Driveの権限"
+
+msgid "Google Sheet Permission"
+msgstr "Google Sheetの権限"
+
+msgid "WordPress Info"
+msgstr "WordPress 情報"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Site Language"
+msgstr "サイト言語"
+
+msgid "Debug Mode"
+msgstr "デバッグモード"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Home URL"
+msgstr "ホーム URL"
+
+msgid "Site URL"
+msgstr "サイト URL"
+
+msgid "Permalink Structure"
+msgstr "パーマリンク構造"
+
+msgid "Is this site using HTTPS?"
+msgstr "このサイトは HTTPS を使用していますか？"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Is this a multisite?"
+msgstr "これはマルチサイトですか？"
+
+msgid "Can anyone register on this site?"
+msgstr "誰でもこのサイトに登録できますか？"
+
+msgid "Is this site discouraging search engines?"
+msgstr "このサイトは検索エンジンを抑制していますか？"
+
+msgid "Default Comment Status"
+msgstr "デフォルトコメントステータス"
+
+msgid "Environment Type"
+msgstr "環境タイプ"
+
+msgid "User Count"
+msgstr "ユーザー数"
+
+msgid "Communication with WordPress.org"
+msgstr "WordPress.org との通信"
+
+msgid "Active Theme"
+msgstr "アクティブテーマ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Author"
+msgstr "著者"
+
+msgid "Author Website"
+msgstr "著者ウェブサイト"
+
+msgid "Theme Directory Location"
+msgstr "テーマディレクトリの場所"
+
+msgid "Network Active Plugins"
+msgstr "ネットワークアクティブプラグイン"
+
+msgid "Server"
+msgstr "サーバー"
+
+msgid ""
+"The options shown below relate to your server setup. If changes are required, you "
+"may need your web host's assistance."
+msgstr ""
+"以下に表示されるオプションは、サーバー設定に関連しています。変更が必要な場合は、"
+"ウェブホストの支援が必要です。"
+
+msgid "Server Architecture"
+msgstr "サーバーアーキテクチャ"
+
+msgid "Web Server"
+msgstr "ウェブサーバー"
+
+msgid "PHP Version"
+msgstr "PHP バージョン"
+
+msgid "PHP SAPI"
+msgstr "PHP SAPI"
+
+msgid "PHP Max Input Variables"
+msgstr "PHP 最大入力変数"
+
+msgid "PHP Time Limit"
+msgstr "PHP タイムリミット"
+
+msgid "%d seconds"
+msgstr "%d秒"
+
+msgid "PHP Memory Limit"
+msgstr "PHP メモリ制限"
+
+msgid "Max Input Time"
+msgstr "最大入力時間"
+
+msgid "Upload Max Filesize"
+msgstr "アップロード最大ファイルサイズ"
+
+msgid "PHP Post Max Size"
+msgstr "PHPポスト最大サイズ"
+
+msgid "cURL Version"
+msgstr "cURLバージョン"
+
+msgid "Not Installed"
+msgstr "未インストール"
+
+msgid "Is SUHOSIN Installed?"
+msgstr "SUHOSINはインストールされていますか？"
+
+msgid "Is the Imagick Library Available?"
+msgstr "Imagickライブラリは利用可能ですか？"
+
+msgid "Are Pretty Permalinks Supported?"
+msgstr "プレティパーマリンクはサポートされていますか？"
+
+msgid ".htaccess Rules"
+msgstr ".htaccessルール"
+
+msgid "Writable"
+msgstr "書き込み可能"
+
+msgid "Non Writable"
+msgstr "書き込み不可"
+
+msgid "Current Time"
+msgstr "現在の時間"
+
+msgid "Current UTC Time"
+msgstr "現在のUTC時間"
+
+msgid "Current Server Time"
+msgstr "現在のサーバー時間"
+
+msgid "Database"
+msgstr "データベース"
+
+msgid "Extension"
+msgstr "拡張"
+
+msgid "Server Version"
+msgstr "サーバーバージョン"
+
+msgid "Client Version"
+msgstr "クライアントバージョン"
+
+msgid "Database Username"
+msgstr "データベースユーザー名"
+
+msgid "Database Host"
+msgstr "データベースホスト"
+
+msgid "Database Name"
+msgstr "データベース名"
+
+msgid "Table Prefix"
+msgstr "テーブルプレフィックス"
+
+msgid "Database Charset"
+msgstr "データベース文字セット"
+
+msgid "Database Collation"
+msgstr "データベース照合"
+
+msgid "Max Allowed Packet Size"
+msgstr "最大許可パケットサイズ"
+
+msgid "Max Connections Number"
+msgstr "最大接続数"
+
+msgid "WordPress Constants"
+msgstr "WordPress定数"
+
+msgid "Filesystem Permission"
+msgstr "ファイルシステムの権限"
+
+msgid ""
+"Shows whether WordPress is able to write to the directories it needs access to."
+msgstr "WordPressが必要なディレクトリに書き込むことができるかどうかを示します。"
+
+msgid "The main WordPress directory"
+msgstr "メインのWordPressディレクトリ"
+
+msgid "Not Writable"
+msgstr "書き込み不可"
+
+msgid "The wp-content directory"
+msgstr "wp-contentディレクトリ"
+
+msgid "The uploads directory"
+msgstr "uploadsディレクトリ"
+
+msgid "The plugins directory"
+msgstr "pluginsディレクトリ"
+
+msgid "The themes directory"
+msgstr "themesディレクトリ"
+
+msgid "Debug Log"
+msgstr "デバッグログ"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "No error logs found."
+msgstr "エラーログは見つかりませんでした。"
+
+msgid "Plugin Preferences"
+msgstr "プラグインの設定"
+
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is uninstalled."
+msgstr "プラグインがアンインストールされたときの設定とデータの取り扱いを管理します。"
+
+msgid "Delete Plugin Data on Uninstall"
+msgstr "アンインストール時にプラグインデータを削除"
+
+msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
+msgstr ""
+"プラグインが削除されると、すべてのプラグインデータ（オプション、メタデータ）が削除"
+"されます。"
+
+msgid "Uninstall Data Notice"
+msgstr "アンインストールデータ通知"
+
+msgid "Enable this option only if you want a complete cleanup"
+msgstr "完全なクリーンアップを希望する場合のみこのオプションを有効にしてください"
+
+msgid "All plugin settings and data will be permanently removed"
+msgstr "すべてのプラグイン設定とデータが永久に削除されます"
+
+msgid "Incorrect settings can delete all sensitive form and user data"
+msgstr ""
+"不正な設定により、すべての機密フォームおよびユーザーデータが削除される可能性があり"
+"ます"
+
+msgid "Plugin preferences updated successfully."
+msgstr "プラグインの設定が正常に更新されました。"
+
+msgid "Confirm Data Deletion"
+msgstr "データ削除の確認"
+
+msgid ""
+"Enabling this option will permanently delete all plugin data, including settings "
+"and integrations, when the plugin is uninstalled."
+msgstr ""
+"このオプションを有効にすると、プラグインがアンインストールされるときに設定や統合を"
+"含むすべてのプラグインデータが永久に削除されます。"
+
+msgid ""
+"If you plan to upgrade from Free to Pro, you may lose your existing configuration "
+"data."
+msgstr ""
+"無料版からプロ版にアップグレードする予定がある場合、既存の設定データが失われる可能"
+"性があります。"
+
+msgid "Proceed only if you want a complete cleanup. This action cannot be undone."
+msgstr ""
+"完全なクリーンアップを希望する場合のみ進めてください。この操作は元に戻せません。"
+
+msgid "Enable Deletion"
+msgstr "削除を有効にする"
+
+msgid "Rich Text Fields Format Settings"
+msgstr "リッチテキストフィールド形式設定"
+
+msgid ""
+"Choose whether to preserve HTML formatting when importing content from Rich Text "
+"Fields into Google Sheets."
+msgstr ""
+"リッチテキストフィールドからGoogle Sheetsにコンテンツをインポートする際にHTMLフォー"
+"マットを保持するかどうかを選択します。"
+
+msgid "Enable HTML Formatting for Rich Text Fields"
+msgstr "リッチテキストフィールド用のHTMLフォーマットを有効にする"
+
+msgid ""
+"Preserve HTML formatting in Rich Text Field content when importing data into "
+"Google Sheets."
+msgstr ""
+"Google Sheetsにデータをインポートする際にリッチテキストフィールドコンテンツのHTML"
+"フォーマットを保持します。"
+
+msgid "HTML Formatting Guide"
+msgstr "HTMLフォーマットガイド"
+
+msgid ""
+"Enable this option to allow HTML content in Product Description and Short "
+"Description fields."
+msgstr ""
+"商品説明と短い説明フィールドにHTMLコンテンツを許可するためにこのオプションを有効に"
+"します。"
+
+msgid ""
+"When enabled, HTML tags from the sheet (e.g., &lt;p&gt;, &lt;br&gt;, "
+"&lt;strong&gt;) will be imported as is."
+msgstr ""
+"有効にされると、シートからのHTMLタグ（例：&lt;p&gt;、&lt;br&gt;、&lt;strong&gt;）は"
+"そのままインポートされます。"
+
+msgid "Disable this option to import plain text without HTML formatting."
+msgstr ""
+"このオプションを無効にすると、HTMLフォーマットなしでプレーンテキストがインポートさ"
+"れます。"
+
+msgid "Use this option only if your sheet contains valid HTML content."
+msgstr ""
+"シートに有効なHTMLコンテンツが含まれている場合のみこのオプションを使用してくださ"
+"い。"
+
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+msgid "Integration"
+msgstr "統合"
+
+msgid "Form Feeds"
+msgstr "フォームフィード"
+
+msgid "Extensions"
+msgstr "拡張機能"
+
+msgid "Existing"
+msgstr "既存"
+
+msgid "upgrading to Pro"
+msgstr "Pro にアップグレードする"
+
+msgid "Dismiss this message"
+msgstr "このメッセージを無視する"
+
+msgid "Authenticate Now"
+msgstr "今すぐ認証する"
+
+msgid "Learn How"
+msgstr "方法を学ぶ"
+
+msgid "Enjoying the Plugin?"
+msgstr "プラグインを楽しんでいますか？"
+
+msgid ""
+"If you are enjoying the plugin, please consider leaving a 5-star review. Your "
+"support helps us improve and grow."
+msgstr ""
+"プラグインを楽しんでいる場合は、5つ星のレビューを残すことを検討してください。あなた"
+"のサポートが私たちの改善と成長に役立ちます。"
+
+msgid "Ok, you deserve it!"
+msgstr "はい、あなたはそれに値します！"
+
+msgid "I already did"
+msgstr "私はすでにしました"
+
+msgid "I need help"
+msgstr "助けが必要です"
+
+msgid "Maybe Later"
+msgstr "後で"
+
+msgid ""
+"Use advanced features like Manual Authentication and automatic field mapping, no "
+"need to create columns in Google Sheets manually."
+msgstr ""
+"手動認証や自動フィールドマッピングなどの高度な機能を使用し、Google シートで手動で列"
+"を作成する必要はありません。"
+
+msgid ""
+"Choose only the fields you need with simple toggles, use advanced tags, sync past "
+"form entries, and get priority support."
+msgstr ""
+"必要なフィールドだけをシンプルなトグルで選択し、高度なタグを使用し、過去のフォーム"
+"エントリーを同期し、優先サポートを受けます。"
+
+msgid "View License Types"
+msgstr "ライセンスタイプを見る"
+
+msgid "Compare Features"
+msgstr "機能を比較する"
+
+msgid "Enhance Your Setup"
+msgstr "設定を強化"
+
+msgid "Extend your workflow with our add-ons."
+msgstr "アドオンでワークフローを拡張しましょう。"
+
+msgid "Discover tools that integrate seamlessly and help you get more done."
+msgstr "シームレスに統合され、より多くの作業を行うのに役立つツールを見つけましょう。"
+
+msgid "Explore Add-ons"
+msgstr "アドオンを探る"
+
+msgid "View Details"
+msgstr "詳細を見る"
+
+msgid "Documentation"
+msgstr "ドキュメント"
+
+msgid "Changelog"
+msgstr "変更ログ"
+
+msgid "Google Sheet"
+msgstr "Google シート"
+
+msgid "Advanced Tools for Easy Spreadsheet Control"
+msgstr "簡単なスプレッドシート管理のための高度なツール"
+
+msgid ""
+"Improve your sheet management with smart automation and flexible customization "
+"features."
+msgstr "スマートな自動化と柔軟なカスタマイズ機能でシート管理を改善します。"
+
+msgid "Manually Adding Sheet Name & Tab Name"
+msgstr "手動でシート名とタブ名を追加"
+
+msgid "Automated Sheet Name & Tab Name"
+msgstr "自動シート名とタブ名"
+
+msgid "Send Missed Entries to GSheet"
+msgstr "GSheetに未送信のエントリーを送信"
+
+msgid "Custom Ordering"
+msgstr "カスタム順序"
+
+msgid "Enable/Disable Sheet Headers"
+msgstr "シートヘッダーを有効/無効にする"
+
+msgid "Dynamic Fields & Advanced Fields"
+msgstr "動的フィールドおよび高度なフィールド"
+
+msgid "Quick Configuration"
+msgstr "クイック設定"
+
+msgid "Excellent Priority Customer Support"
+msgstr "優れた優先顧客サポート"
+
+msgid "Comprehensive Documentation"
+msgstr "包括的なドキュメント"
+
+msgid "Upgrad Now"
+msgstr "今すぐアップグレード"
+
+msgid "Free vs Pro"
+msgstr "無料対Pro"
+
+msgid "Unlock Role-Based Access Control"
+msgstr "ロールベースのアクセス制御を解除"
+
+msgid "Advanced options are available in PRO"
+msgstr "高度なオプションはPROで利用可能です"
+
+msgid "Role Permissions"
+msgstr "役割の権限"
+
+msgid "Allow specific WordPress roles"
+msgstr "特定のWordPressロールを許可"
+
+msgid "Enable/disable integration access"
+msgstr "統合アクセスの有効化/無効化"
+
+msgid "Control form feed visibility"
+msgstr "フォームフィードの可視性を制御"
+
+msgid "Restrict settings management"
+msgstr "設定管理を制限"
+
+msgid "Security Control"
+msgstr "セキュリティ制御"
+
+msgid "Prevent unauthorized changes"
+msgstr "不正な変更を防止"
+
+msgid "Secure Google Sheet credentials"
+msgstr "Googleシートの資格情報を保護"
+
+msgid "Role-based configuration control"
+msgstr "役割ベースの設定管理"
+
+msgid "Protect integration settings"
+msgstr "統合設定を保護する"
+
+msgid "Management Benefits"
+msgstr "管理の利点"
+
+msgid "Grant access to trusted editors"
+msgstr "信頼できる編集者にアクセスを許可する"
+
+msgid "Hide settings from subscribers"
+msgstr "購読者から設定を隠す"
+
+msgid "Team-based permission structure"
+msgstr "チームベースの権限構造"
+
+msgid "Improved dashboard security"
+msgstr "改善されたダッシュボードのセキュリティ"
+
+msgid "Audit & Monitoring"
+msgstr "監査とモニタリング"
+
+msgid "Track role-based changes"
+msgstr "役割ベースの変更を追跡する"
+
+msgid "Monitor integration access"
+msgstr "統合アクセスを監視する"
+
+msgid "Review permission updates"
+msgstr "権限の更新をレビューする"
+
+msgid "Maintain admin accountability"
+msgstr "管理者の責任を維持する"
+
+msgid "Access Management"
+msgstr "アクセス管理"
+
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr ""
+"フォームのGoogle Sheets統合にアクセスし管理することが許可されているユーザーロールを"
+"制御します。"
+
+msgid "Plugin Access Control"
+msgstr "プラグインアクセス制御"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Editor"
+msgstr "編集者"
+
+msgid "Contributor"
+msgstr "寄稿者"
+
+msgid "Permission Guidelines"
+msgstr "権限ガイドライン"
+
+msgid "Control which user roles can access the GSheetConnector plugin"
+msgstr "GSheetConnectorプラグインにアクセスできるユーザーロールを制御します。"
+
+msgid "Allow selected users to manage Google Sheets integration settings"
+msgstr "選択したユーザーがGoogle Sheets統合設定を管理できるようにします。"
+
+msgid "Restrict access to sensitive features like feeds, logs, and configurations"
+msgstr "フィード、ログ、および設定などの機密機能へのアクセスを制限します。"
+
+msgid "Only enabled roles will see the plugin menu or dashboard widget"
+msgstr ""
+"有効化された役割のみがプラグインメニューまたはダッシュボードウィジェットを表示しま"
+"す。"
+
+msgid "Recommended: Allow only Administrators and trusted Editors"
+msgstr "推奨：管理者と信頼できる編集者のみを許可"
+
+msgid "Form Permission"
+msgstr "フォームの権限"
+
+msgid "Control who can configure Google Sheets integration inside Formidable forms."
+msgstr "Formidableフォーム内でGoogle Sheets統合を設定できる人を制御します。"
+
+msgid ""
+"Control which user roles can access Google Sheet settings inside Formidable Forms"
+msgstr ""
+"Formidable Forms内でGoogle Sheets設定にアクセスできるユーザーの役割を制御します。"
+
+msgid "Allow users to configure sheet connections in individual forms"
+msgstr "ユーザーが個々のフォームでシート接続を構成できるようにする"
+
+msgid "Manage access to \"Google Sheet Pro\" tab in Formidable Forms editor"
+msgstr "Formidable Formsエディターで「Google Sheet Pro」タブへのアクセスを管理する"
+
+msgid "Prevent unauthorized users from modifying form integrations"
+msgstr "不正なユーザーがフォームの統合を変更できないようにする"
+
+msgid "Recommended: Allow only Administrators and trusted Editor"
+msgstr "推奨：管理者と信頼できるエディターのみを許可"
+
+msgid "General Settings"
+msgstr "一般設定"
+
+msgid "Version Control"
+msgstr "バージョン管理"
+
+msgid "Sheet Sync Feeds"
+msgstr "シート同期フィード"
+
+msgid ""
+"Create, connect, and manage how your form submissions are automatically synced to "
+"Google Sheets in real time."
+msgstr ""
+"フォームの提出が自動的にリアルタイムで Google Sheets に同期されるように作成、接続、"
+"管理します。"
+
+msgid "+ Add Form Feed"
+msgstr "+ フォームフィードを追加"
+
+msgid "- Close Form Feed"
+msgstr "- フォームフィードを閉じる"
+
+msgid "Create Sheet Sync Feed"
+msgstr "シート同期フィードを作成"
+
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions with "
+"Google Sheets in real time."
+msgstr ""
+"フォームを選択し、フィードに名前を付けて、フォームの送信をリアルタイムで Google "
+"シートと同期し始めます。"
+
+msgid "Select Form"
+msgstr "フォームを選択"
+
+msgid "Submit"
+msgstr "送信"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "Connected Sheet"
+msgstr "接続されたシート"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid ""
+"This feed is linked to a GSheetConnector Action on this form's Actions & "
+"Notifications tab. Deleting it will also remove that Action - this cannot be "
+"undone."
+msgstr ""
+"このフィードは、このフォームのアクションと通知タブのGSheetConnectorアクションにリン"
+"クされています。これを削除するとそのアクションも削除されます - 元に戻すことはできま"
+"せん。"
+
+msgid "Are you sure you want to delete this feed? This action cannot be undone."
+msgstr "このフィードを削除してもよろしいですか？この操作は元に戻せません。"
+
+msgid "Form ID :"
+msgstr "フォームID："
+
+msgid "Feed Name :"
+msgstr "フィード名："
+
+msgid "Form Name :"
+msgstr "フォーム名："
+
+msgid "Timestamp :"
+msgstr "タイムスタンプ："
+
+msgid "Actions :"
+msgstr "アクション："
+
+msgid "Preview form"
+msgstr "フォームをプレビュー"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Connected Sheet :"
+msgstr "接続されたシート："
+
+msgid "View spreadsheet"
+msgstr "スプレッドシートを見る"
+
+msgid "No spreadsheet connected"
+msgstr "接続されたスプレッドシートはありません"
+
+msgid "Status :"
+msgstr "ステータス："
+
+msgid "Active"
+msgstr "アクティブ"
+
+msgid "Inactive"
+msgstr "非アクティブ"
+
+msgid "Prev"
+msgstr "前"
+
+msgid "Next"
+msgstr "次"
+
+msgid "Delete Feed"
+msgstr "フィードを削除"
+
+msgid ""
+"This form already has a feed. To create an additional feed for the same form, "
+"please upgrade to the PRO version."
+msgstr ""
+"このフォームにはすでにフィードがあります。同じフォームの追加フィードを作成するに"
+"は、PRO バージョンにアップグレードしてください。"
+
+msgid "display"
+msgstr "表示"
+
+msgid "https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro"
+
+msgid "Send your Formidable Forms data to your Google Sheets spreadsheet."
+msgstr "あなたのFormidable FormsデータをGoogle Sheetsスプレッドシートに送信します。"
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

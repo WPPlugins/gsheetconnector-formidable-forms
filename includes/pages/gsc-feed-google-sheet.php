@@ -108,8 +108,51 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
                         <button class="btn btn-primary mt-20" id="close-feed" style="display:none;">
                             <?php esc_html_e('- Close Form Feed', 'gsheetconnector-formidable-forms'); ?>
                         </button>
+                <button type="button" class="btn mt-20 import-form-feed-table" id="gsfrmd-open-import">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+                        <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32zM512 128c17.664 0 32 16.768 32 37.376v434.56l183.744-183.68 3.264-2.88a32 32 0 0 1 41.984 48.128L535.04 699.52l-3.2 2.88a32 32 0 0 1-42.048-2.88L251.776 461.44l-2.88-3.264a32 32 0 0 1 2.88-41.984l3.2-2.88a32 32 0 0 1 42.048 2.88L480 599.296v-433.92C480 144.768 494.336 128 512 128z" />
+                    </svg>
+                    <?php esc_html_e('Import', 'gsheetconnector-formidable-forms'); ?>
+                </button>
                     </div>
 
+            <div id="gsfrmd-import-popup" class="gsfrm-popup-overlay d-none">
+                <div class="gsfrm-popup text-center">
+                    <div class="gsc-modal-title"><?php esc_html_e('Import Feed', 'gsheetconnector-formidable-forms'); ?></div>
+                    <p class="gsc-modal-text mb-15"><?php esc_html_e('Upload a GSheetConnector for Formidable Forms feed file to import.', 'gsheetconnector-formidable-forms'); ?></p>
+                    <form id="gsfrmd-import-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                        <input type="hidden" name="action" value="<?php echo esc_attr(GSFRMD_Free_Feed_Import_Export::ACTION_IMPORT); ?>">
+                        <?php wp_nonce_field(GSFRMD_Free_Feed_Import_Export::ACTION_IMPORT); ?>
+                        <select name="gsfrmd_target_form" class="form-control w-100" required>
+                            <option value=""><?php esc_html_e('Select Form', 'gsheetconnector-formidable-forms'); ?></option>
+                            <?php if (!empty($formidable_forms)) : foreach ($formidable_forms as $gsfrm_import_form) : ?>
+                                    <option value="<?php echo esc_attr($gsfrm_import_form->id); ?>"><?php echo esc_html(!empty($gsfrm_import_form->name) ? $gsfrm_import_form->name : '(No Title: ' . $gsfrm_import_form->id . ')'); ?></option>
+                            <?php endforeach;
+                            endif; ?>
+                        </select>
+                        <small class="gsc-upload-help text-left"><?php esc_html_e('Select the form to import this feed into.', 'gsheetconnector-formidable-forms'); ?></small>
+                        <input type="file" id="gsfrmd_import_file" name="gsfrmd_import_file" accept=".json,application/json" class="d-none" required>
+                        <label for="gsfrmd_import_file" class="gsc-upload-box justify-center mt-20">
+                            <span class="gsc-upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+                                    <path d="M12 16V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                    <path d="M8 8L12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M4 16V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                </svg>
+                            </span>
+                            <div class="gsc-upload-text">
+                                <strong><?php esc_html_e('Upload JSON File', 'gsheetconnector-formidable-forms'); ?></strong>
+                                <span id="gsfrmd-import-file-name"><?php esc_html_e('Click to select your .json file', 'gsheetconnector-formidable-forms'); ?></span>
+                            </div>
+                        </label>
+                        <div id="gsfrmd-import-msg" class="gsc-msg fw-400 text-dark text-center pt-10 pb-10 mt-15 d-none" role="alert" aria-live="polite"></div>
+                        <div class="popup-actions d-flex justify-center gap-10 mt-20">
+                            <button type="button" class="btn deactivate-btn gsfrmd-import-close"><?php esc_html_e('Cancel', 'gsheetconnector-formidable-forms'); ?></button>
+                            <button type="submit" id="gsfrmd-import-submit" class="btn btn-primary"><?php esc_html_e('Import', 'gsheetconnector-formidable-forms'); ?></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
                     <div class="add-feed-form shadow-box mt-50 p-30" style="display:none;">
                         <div class="heading mt-0"><?php esc_html_e('Create Sheet Sync Feed', 'gsheetconnector-formidable-forms'); ?></div>
                         <p><?php esc_html_e('Select a form and give your feed a name to start syncing form submissions with Google Sheets in real time.', 'gsheetconnector-formidable-forms'); ?></p>
@@ -181,6 +224,8 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
 
                                 $gsfrm_sheet_id = !empty($value->sheet_id) ? $value->sheet_id : '';
                                 $gsfrm_tab_id   = isset($value->tab_id) ? $value->tab_id : '';
+                                // A feed can only be enabled once it has a spreadsheet and tab.
+                                $gsfrm_connected = ('' !== trim((string) $gsfrm_sheet_id) && '' !== trim((string) $gsfrm_tab_id));
 
                                 $gsfrm_timestamp = '';
                                 if (!empty($value->created_at) && '0000-00-00 00:00:00' !== $value->created_at) {
@@ -207,7 +252,7 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
                                     ? esc_attr__('This feed is linked to a GSheetConnector Action on this form\'s Actions & Notifications tab. Deleting it will also remove that Action - this cannot be undone.', 'gsheetconnector-formidable-forms')
                                     : esc_attr__('Are you sure you want to delete this feed? This action cannot be undone.', 'gsheetconnector-formidable-forms');
                             ?>
-                                <tr id="feed-<?php echo esc_attr($gsfrm_feed_id); ?>" class="<?php echo $gsfrm_active ? '' : 'row-disabled'; ?> <?php echo $gsfrm_is_locked ? 'row-disabled' : ''; ?>">
+                                <tr id="feed-<?php echo esc_attr($gsfrm_feed_id); ?>" class="<?php echo ($gsfrm_is_locked || ($gsfrm_connected && !$gsfrm_active)) ? 'row-disabled' : ''; ?>">
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left" data-label="<?php esc_attr_e('Form ID :', 'gsheetconnector-formidable-forms'); ?>"><?php echo esc_html($gsfrm_form_id); ?></td>
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left" data-label="<?php esc_attr_e('Feed Name :', 'gsheetconnector-formidable-forms'); ?>">
                                         <span class="feed-title"><?php echo esc_html($value->feed_name); ?></span>
@@ -215,12 +260,25 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left" data-label="<?php esc_attr_e('Form Name :', 'gsheetconnector-formidable-forms'); ?>"><?php echo esc_html($form_name ? $form_name : '#' . $gsfrm_form_id); ?></td>
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left" data-label="<?php esc_attr_e('Timestamp :', 'gsheetconnector-formidable-forms'); ?>"><?php echo $gsfrm_timestamp ? esc_html($gsfrm_timestamp) : '&mdash;'; ?></td>
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left actions-col" data-label="<?php esc_attr_e('Actions :', 'gsheetconnector-formidable-forms'); ?>">
-                                        <a href="<?php echo esc_url($preview_url); ?>" target="_blank" title="<?php esc_attr_e('Preview form', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-eye"></i></a><a href="<?php echo esc_url($edit_url); ?>" title="<?php esc_attr_e('Edit', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-pen-to-square"></i></a><a href="#" class="delete delete-feed" data-feed-id="<?php echo esc_attr($gsfrm_feed_id); ?>" data-delete-message="<?php echo esc_attr($gsfrm_delete_message); ?>" title="<?php esc_attr_e('Delete', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-trash-can"></i></a>
+                                        <a href="<?php echo esc_url($preview_url); ?>" target="_blank" title="<?php esc_attr_e('Preview form', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-eye"></i></a><a href="<?php echo esc_url($edit_url); ?>" title="<?php esc_attr_e('Edit', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-pen-to-square"></i></a><a class="export-feed text-primary" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . GSFRMD_Free_Feed_Import_Export::ACTION_EXPORT . '&feed_id=' . $gsfrm_feed_id), GSFRMD_Free_Feed_Import_Export::ACTION_EXPORT . '_' . $gsfrm_feed_id)); ?>" title="<?php esc_attr_e('Export Feed', 'gsheetconnector-formidable-forms'); ?>" aria-label="<?php esc_attr_e('Export Feed', 'gsheetconnector-formidable-forms'); ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+                                        <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32z m-322.688-528.64l3.264 2.88 238.08 238.08a32 32 0 0 1-42.048 48.064l-3.2-2.88L544 235.136v441.728c0 20.608-14.336 37.376-32 37.376s-32-16.768-32-37.376V235.776l-183.04 183.04a32 32 0 0 1-41.92 2.88l-3.264-2.88a32 32 0 0 1-2.88-41.984l2.88-3.2 237.952-238.08a32 32 0 0 1 41.984-2.816z" />
+                                    </svg></a>
+                                        <a href="#" class="delete delete-feed" data-feed-id="<?php echo esc_attr($gsfrm_feed_id); ?>" data-delete-message="<?php echo esc_attr($gsfrm_delete_message); ?>" title="<?php esc_attr_e('Delete', 'gsheetconnector-formidable-forms'); ?>"><i class="fa-regular fa-trash-can"></i></a>
                                         <span class="loading-sign-delete-feed loading-sign-delete-feed-elegs<?php echo esc_attr($gsfrm_feed_id); ?>"></span>
                                     </td>
                                     <td class="pt-15 pb-15 pl-20 pr-20 text-left" data-label="<?php esc_attr_e('Connected Sheet :', 'gsheetconnector-formidable-forms'); ?>">
                                         <?php if ('' !== $gsfrm_sheet_id) : ?>
-                                            <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($gsfrm_sheet_id) . '/edit#gid=' . rawurlencode($gsfrm_tab_id)); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('View spreadsheet', 'gsheetconnector-formidable-forms'); ?></a>
+                                            <?php
+                                            // "Spreadsheet Name - Tab Name"; whichever part is unknown is left out.
+                                            $gsfrm_sheet_label = implode(' - ', array_filter(array(
+                                                trim((string) $value->sheet_name),
+                                                trim((string) $value->sheet_tab_name),
+                                            ), 'strlen'));
+                                            if ('' === $gsfrm_sheet_label) {
+                                                $gsfrm_sheet_label = __('View spreadsheet', 'gsheetconnector-formidable-forms');
+                                            }
+                                            ?>
+                                            <a class="gsfrmd-sheet-link" href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($gsfrm_sheet_id) . '/edit#gid=' . rawurlencode($gsfrm_tab_id)); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($gsfrm_sheet_label); ?></a>
                                         <?php else : ?>
                                             <?php esc_html_e('No spreadsheet connected', 'gsheetconnector-formidable-forms'); ?>
                                         <?php endif; ?>
@@ -239,7 +297,9 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
                                                 data-nonce="<?php echo esc_attr(wp_create_nonce('gscfrmd_toggle_status_' . $gsfrm_feed_id)); ?>"
                                                 data-active-text="<?php echo esc_attr__('Active', 'gsheetconnector-formidable-forms'); ?>"
                                                 data-inactive-text="<?php echo esc_attr__('Inactive', 'gsheetconnector-formidable-forms'); ?>"
-                                                <?php checked($gsfrm_is_locked ? false : $gsfrm_active); ?>
+                                                data-sheet-connected="<?php echo $gsfrm_connected ? '1' : '0'; ?>"
+                                                data-feed-url="<?php echo esc_url($edit_url); ?>"
+                                                <?php checked(!$gsfrm_is_locked && $gsfrm_connected && $gsfrm_active); ?>
                                                 <?php disabled($gsfrm_is_locked); ?> />
                                             <span class="button-toggle"></span>
                                         </label>
@@ -308,6 +368,18 @@ $integration_url   = admin_url('admin.php?page=formidable-form-google-sheet-conf
                         <button type="button" class="btn btn-primary" id="gsfrm-delete-popup-confirm">
                             <?php echo esc_html__('Delete', 'gsheetconnector-formidable-forms'); ?>
                         </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Feed not connected popup ===== -->
+            <div id="gsfrmd-feed-not-connected-popup" class="gsfrm-popup-overlay d-none">
+                <div class="gsfrm-popup text-center">
+                    <div class="gsc-modal-title"><?php esc_html_e('Google Sheet Connection Required', 'gsheetconnector-formidable-forms'); ?></div>
+                    <p class="gsc-modal-text"><?php esc_html_e('Connect this feed to a Google Sheet before changing its status to enabled.', 'gsheetconnector-formidable-forms'); ?></p>
+                    <div class="popup-actions d-flex justify-center gap-10">
+                        <button type="button" class="btn deactivate-btn gsfrmd-feed-not-connected-close"><?php esc_html_e('Close', 'gsheetconnector-formidable-forms'); ?></button>
+                        <a id="gsfrmd-connect-feed-link" class="btn btn-primary text-decoration-none link-hover-white" href="#"><?php esc_html_e('Connect Feed', 'gsheetconnector-formidable-forms'); ?></a>
                     </div>
                 </div>
             </div>

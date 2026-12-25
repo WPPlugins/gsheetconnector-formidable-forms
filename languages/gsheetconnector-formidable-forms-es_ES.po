@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Formidable Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:02+0530\n"
-"PO-Revision-Date: 2026-11-25 13:06+0530\n"
+"POT-Creation-Date: 2026-12-25 16:27+0530\n"
+"PO-Revision-Date: 2026-12-25 16:37+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: es_ES <noreply@poforge.com>\n"
 "Language: es_ES\n"
@@ -13,23 +13,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-msgid ""
-"GSheetConnector for Formidable Forms: your saved Google credentials are currently "
-"stored without encryption because the PHP OpenSSL extension (AES-256-GCM) is not "
-"available on this server. The plugin keeps working, but please ask your host to "
-"enable OpenSSL."
-msgstr ""
-"GSheetConnector para Formidable Forms: tus credenciales de Google guardadas se "
-"almacenan actualmente sin cifrado porque la extensión PHP OpenSSL (AES-256-GCM) "
-"no está disponible en este servidor. El plugin sigue funcionando, pero por favor, "
-"pide a tu proveedor de hosting que habilite OpenSSL."
+msgid "Upload a GSheetConnector for Formidable Forms feed file to import."
+msgstr "Sube un archivo GSheetConnector para importar el feed de Formidable Forms."
+
+msgid "Select Formidable Form"
+msgstr "Seleccionar formulario de Formidable"
+
+msgid "Send Formidable form data to external services with webhooks."
+msgstr "Envía datos del formulario de Formidable a servicios externos con webhooks."
+
+msgid "Configure webhook feeds to send your Formidable submissions"
+msgstr "Configura feeds de webhook para enviar tus envíos de Formidable"
 
 msgid ""
-"If you are enjoying <strong>GSheetConnector for Formidable Forms</strong> please "
-"consider leaving a 5-star review. Your support helps us improve and grow."
+"Create a webhook by entering a webhook name and selecting the Formidable form you "
+"want to connect."
 msgstr ""
-"Si disfrutas de <strong>GSheetConnector para Formidable Forms</strong>, por favor "
-"considera dejar una reseña de 5 estrellas. Tu apoyo nos ayuda a mejorar y crecer."
+"Crea un webhook introduciendo un nombre de webhook y seleccionando el formulario "
+"de Formidable que deseas conectar."
+
+msgid "Formidable Form"
+msgstr "Formulario de Formidable"
+
+msgid "(No Title: %d)"
+msgstr "(Sin título: %d)"
+
+msgid "Line 1"
+msgstr "Línea 1"
+
+msgid "Line 2"
+msgstr "Línea 2"
+
+msgid "Please enter a Webhook name and select a Formidable form."
+msgstr ""
+"Por favor, introduce un nombre de Webhook y selecciona un formulario de "
+"Formidable."
 
 msgid "Upgrade to Pro"
 msgstr "Actualizar a Pro"
@@ -57,11 +75,15 @@ msgstr ""
 msgid "Settings were not saved. Please try again."
 msgstr "La configuración no se guardó. Por favor, inténtelo de nuevo."
 
+msgid "You do not have permission to perform this action."
+msgstr "No tienes permiso para realizar esta acción."
+
 msgid "Invalid nonce"
 msgstr "Nonce inválido"
 
-msgid "You do not have permission to perform this action."
-msgstr "No tienes permiso para realizar esta acción."
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr ""
+"Conecta este feed a una hoja de Google antes de cambiar su estado a habilitado."
 
 msgid "Feed activated."
 msgstr "Feed activado."
@@ -504,6 +526,17 @@ msgstr ""
 msgid "Cancel"
 msgstr "Cancelar"
 
+msgid ""
+"GSheetConnector for Formidable Forms: your saved Google credentials are currently "
+"stored without encryption because the PHP OpenSSL extension (AES-256-GCM) is not "
+"available on this server. The plugin keeps working, but please ask your host to "
+"enable OpenSSL."
+msgstr ""
+"GSheetConnector para Formidable Forms: tus credenciales de Google guardadas se "
+"almacenan actualmente sin cifrado porque la extensión PHP OpenSSL (AES-256-GCM) "
+"no está disponible en este servidor. El plugin sigue funcionando, pero por favor, "
+"pide a tu proveedor de hosting que habilite OpenSSL."
+
 msgid "Permission denied."
 msgstr "Permiso denegado."
 
@@ -626,6 +659,29 @@ msgstr "Feed no encontrado."
 
 msgid "A feed with this name already exists. Please choose another name."
 msgstr "Ya existe un feed con este nombre. Por favor, elija otro nombre."
+
+msgid "Not allowed."
+msgstr "No permitido."
+
+msgid "The form for this feed could not be found."
+msgstr "No se pudo encontrar el formulario para este feed."
+
+msgid "%d feed imported."
+msgstr "%d feed importado."
+
+msgid "%d feed skipped."
+msgstr "%d feed omitido."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr ""
+"Tus campos no coinciden con este formulario. Faltante en el formulario "
+"seleccionado: %s"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "No se pudo guardar el feed. Por favor, inténtalo de nuevo."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "El archivo de importación es inválido o no se pudo cargar."
 
 msgid "Privacy Policy"
 msgstr "Política de privacidad"
@@ -2638,6 +2694,9 @@ msgstr "Configuraciones Generales"
 msgid "Version Control"
 msgstr "Control de Versiones"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "Sheet Sync Feeds"
 msgstr "Feeds de Sincronización de Hoja"
 
@@ -2654,6 +2713,24 @@ msgstr "+ Agregar Form Feed"
 msgid "- Close Form Feed"
 msgstr "- Cerrar Form Feed"
 
+msgid "Import"
+msgstr "Importar"
+
+msgid "Import Feed"
+msgstr "Importar Feed"
+
+msgid "Select Form"
+msgstr "Seleccionar Formulario"
+
+msgid "Select the form to import this feed into."
+msgstr "Selecciona el formulario para importar este feed."
+
+msgid "Upload JSON File"
+msgstr "Subir Archivo JSON"
+
+msgid "Click to select your .json file"
+msgstr "Haz clic para seleccionar tu archivo .json"
+
 msgid "Create Sheet Sync Feed"
 msgstr "Crear feed de sincronización de hoja"
 
@@ -2663,9 +2740,6 @@ msgid ""
 msgstr ""
 "Selecciona un formulario y dale un nombre a tu feed para comenzar a sincronizar "
 "envíos de formularios con Google Sheets en tiempo real."
-
-msgid "Select Form"
-msgstr "Seleccionar Formulario"
 
 msgid "Submit"
 msgstr "Enviar"
@@ -2713,6 +2787,9 @@ msgstr "Vista previa del formulario"
 msgid "Edit"
 msgstr "Editar"
 
+msgid "Export Feed"
+msgstr "Exportar Feed"
+
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -2752,6 +2829,12 @@ msgstr "Eliminar Feed"
 msgid "Are you sure you want to delete this feed?"
 msgstr "¿Está seguro de que desea eliminar este feed?"
 
+msgid "Google Sheet Connection Required"
+msgstr "Conexión de Google Sheet requerida"
+
+msgid "Connect Feed"
+msgstr "Conectar feed"
+
 msgid ""
 "This form already has a feed. To create an additional feed for the same form, "
 "please upgrade to the PRO version."
@@ -2765,6 +2848,131 @@ msgid ""
 msgstr ""
 "Con PRO, puede crear múltiples feeds para un formulario y conectarlos a "
 "diferentes Google Sheets."
+
+msgid "The requested webhook could not be found."
+msgstr "No se pudo encontrar el webhook solicitado."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "No se pudo cargar el formulario para este webhook."
+
+msgid "Form Field"
+msgstr "Campo del formulario"
+
+msgid "Select a field"
+msgstr "Selecciona un campo"
+
+msgid "Webhook Key"
+msgstr "Clave del webhook"
+
+msgid "Something went wrong. Please try again."
+msgstr "Algo salió mal. Por favor, inténtalo de nuevo."
+
+msgid "Back to List"
+msgstr "Volver a la lista"
+
+msgid "Edit Webhook Feed"
+msgstr "Editar Feed de Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Elige un formulario y establece a dónde se envían sus entradas."
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Introduce el nombre y la URL del webhook para habilitar este webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Habilitar Feed de Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Activa para enviar datos del formulario a la URL del webhook."
+
+msgid "Webhook Name"
+msgstr "Nombre del Webhook"
+
+msgid "Enter webhook name"
+msgstr "Introduce el nombre del webhook"
+
+msgid "Webhook URL"
+msgstr "URL del Webhook"
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Form Field Mapping"
+msgstr "Mapeo de campo del formulario"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Coincide cada campo del formulario con la clave que tu webhook espera."
+
+msgid "Maps to"
+msgstr "Se mapea a"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Notas del Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "Mantén la URL de tu webhook privada."
+
+msgid "The webhook URL must start with https://"
+msgstr "La URL del webhook debe comenzar con https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Selecciona un formulario antes de mapear sus campos."
+
+msgid "Each webhook key should be unique."
+msgstr "Cada clave de webhook debe ser única."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Activa Habilitar Webhook, o las entradas no se enviarán. Asegúrate de que la URL "
+"del Webhook no esté en blanco, de lo contrario no podrás activarlo."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"Envía la entrada como datos estructurados en formato JSON. Úsalo para "
+"herramientas de automatización y plataformas CRM. No utilices WordWrap con estos, "
+"porque los datos se enviarán en blanco."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Divide el texto largo en líneas más cortas, para que sea más fácil de leer. Úsalo "
+"para mensajes de texto en plataformas de mensajería."
+
+msgid "To Test:"
+msgstr "Para probar:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Pega una URL de %s, luego envía el formulario."
+
+msgid "Sending..."
+msgstr "Enviando..."
+
+msgid "Send Test Data"
+msgstr "Enviar datos de prueba"
+
+msgid "Saving..."
+msgstr "Guardando..."
 
 msgid "Your connection has expired or hasn’t been set up yet."
 msgstr "Tu conexión ha expirado o aún no se ha configurado."
@@ -2781,8 +2989,150 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Descartar"
 
+msgid ""
+"If you are enjoying <strong>GSheetConnector for Formidable Forms</strong> please "
+"consider leaving a 5-star review. Your support helps us improve and grow."
+msgstr ""
+"Si disfrutas de <strong>GSheetConnector para Formidable Forms</strong>, por favor "
+"considera dejar una reseña de 5 estrellas. Tu apoyo nos ayuda a mejorar y crecer."
+
 msgid "Dismiss review notice"
 msgstr "Desechar aviso de reseña"
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Feed de webhook eliminado con éxito."
+
+msgid "Webhooks Integrations"
+msgstr "Integraciones de Webhooks"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Añadir Feed de Webhook"
+
+msgid "- Close"
+msgstr "- Cerrar"
+
+msgid "Enter Webhook Name"
+msgstr "Ingresa el nombre del webhook"
+
+msgid "Please select this field"
+msgstr "Por favor, selecciona este campo"
+
+msgid "No webhooks found."
+msgstr "No se encontraron webhooks."
+
+msgid "URL not set"
+msgstr "URL no establecida"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Establece la URL del webhook para habilitar este webhook."
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Desbloquear múltiples feeds de webhook"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"La versión gratuita incluye un feed de webhook. Actualiza a Pro para conectar más "
+"formularios y enviar entradas a múltiples servicios de integración."
+
+msgid "Delete Webhook Feed"
+msgstr "Eliminar Feed de Webhook"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "¿Estás seguro de que deseas eliminar este Feed de webhook?"
+
+msgid "First"
+msgstr "Primero"
+
+msgid "Middle"
+msgstr "Medio"
+
+msgid "Last"
+msgstr "Último"
+
+msgid "City"
+msgstr "Ciudad"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "ZIP"
+msgstr "Código postal"
+
+msgid "Country"
+msgstr "País"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "No tienes permiso para gestionar webhooks."
+
+msgid "Webhook feed not found."
+msgstr "Feed de webhook no encontrado."
+
+msgid "Invalid webhook ID."
+msgstr "ID de webhook no válido."
+
+msgid "The selected form could not be loaded."
+msgstr "El formulario seleccionado no se pudo cargar."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Se requiere el nombre y la URL del Feed de Webhook."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Introduce una URL pública HTTPS válida."
+
+msgid "Choose a supported webhook format."
+msgstr "Elige un formato de webhook compatible."
+
+msgid "Invalid field mapping data."
+msgstr "Datos de mapeo de campo no válidos."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"Elige un campo del formulario e introduce una clave de webhook para cada mapeo."
+
+msgid "Each webhook key must be unique."
+msgstr "Cada clave de webhook debe ser única."
+
+msgid "Each form field can only be mapped once."
+msgstr "Cada campo del formulario solo se puede mapear una vez."
+
+msgid "Add at least one form field mapping."
+msgstr "Añade al menos un mapeo de campo del formulario."
+
+msgid "The selected form does not exist."
+msgstr "El formulario seleccionado no existe."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"La versión gratuita admite solo un feed de webhook. Actualiza a la versión Pro "
+"para crear múltiples feeds de webhook."
+
+msgid "Webhook feed saved successfully."
+msgstr "Feed de webhook guardado correctamente."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Feed de webhook actualizado con éxito."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Activa Habilitar Feed de Webhook para enviar datos de prueba."
+
+msgid "Sample value for %s"
+msgstr "Valor de muestra para %s"
+
+msgid "Test data sent successfully."
+msgstr "Datos de prueba enviados con éxito."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Establece la URL del webhook antes de habilitar este webhook."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "La URL del webhook devolvió el estado HTTP %d."
 
 msgid "display"
 msgstr "mostrar"

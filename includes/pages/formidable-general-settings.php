@@ -175,7 +175,7 @@ $gscfrmdform_uninstall_saved_value = get_option('gs_frm_unistall_settings', 'No'
 		</div>
 
 		<div class="text-right mt-30">
-			<span class="loading-uninstall"></span>
+			<span class="loading-	rich-text"></span>
 
 			<!-- Button starts disabled until a setting changes. -->
 			<input

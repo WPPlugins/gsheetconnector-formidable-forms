@@ -6,7 +6,7 @@ Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: formidable
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 
@@ -132,6 +132,13 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+
+= 2.1.2 (25-12-2026) =
+- Added: Feed import/export functionality.
+- Added: Feed status control. The toggle remains OFF when no Google Sheet is connected, and a popup message is displayed.
+- Added: Webhook functionality to send form submissions to Make, Slack, and Zapier.
+- Fixed: GDPR, Credit, and Privacy Policy toggles were enabled by default. They are now OFF by default.
 
 = 2.1.1 (25-11-2026) =
 - Added: Multisite and multi-language support, dashboard pie chart, GDPR privacy policy content, "Freeze" column, global notifications, and last connected email.

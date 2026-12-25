@@ -924,7 +924,7 @@ $show_setting   = (!empty($authenticated) && 'valid' === $formidable_per) ? 1 : 
                             <span class="pro-ver"><?php esc_html_e('PRO', 'gsheetconnector-formidable-forms'); ?></span>
                         </div>
                         <label class="switch" for="sheet_cron_formatting-row-checkbox">
-                            <input type="checkbox" id="sheet_cron_formatting-row-checkbox" name="formidable-gs[sheet_cron_formatting_row]" value="1" disabled>
+                            <input type="checkbox" id="sheet_cron_formatting-row-checkbox" name="formidable-gs[sheet_cron_formatting_row]" value="1" disabled checked>
                             <span class="slider round button-toggle"></span>
                         </label>
                     </div>
